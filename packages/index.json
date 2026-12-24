@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "FYMS 音乐插件",
+  "plugins": [
+    {
+      "id": "fyms.netease-link",
+      "name": "网易云歌单导入",
+      "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 7064,
+          "urls": [
+            "fyms.netease-link-0.1.1.fyp"
+          ],
+          "sha256": "1fcd37a0908a9b728e833d6f994deb6d1201f2951d5a9ac97df3fc72e91517f6",
+          "changelog": "- 在 FYMS 里显示的来源名改成「网易云音乐」。"
+        }
+      ]
+    },
+    {
+      "id": "fyms.qqmusic",
+      "name": "QQ 音乐",
+      "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.2",
+          "size": 112705,
+          "urls": [
+            "fyms.qqmusic-0.1.3.fyp"
+          ],
+          "sha256": "2afa3347baa025c724cdbdedc3b56424046ec33f51aabf7f945a033ce10a34d6",
+          "changelog": "- QQ 音乐账号自己的歌单改叫「账号里的歌单」，免得和 FYMS 的歌单混淆。"
+        }
+      ]
+    }
+  ]
+}
