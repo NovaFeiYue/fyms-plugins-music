@@ -3,6 +3,42 @@
   "name": "FYMS 音乐插件",
   "plugins": [
     {
+      "id": "fyms.audius",
+      "name": "Audius",
+      "description": "听独立音乐人的歌：搜索、热门榜、歌单和整首播放，不用登录",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.2",
+          "size": 17026,
+          "urls": [
+            "fyms.audius-0.1.0.fyp"
+          ],
+          "sha256": "c5e1b17f4560e0dc78a320b6a80c9c754868df841b12b351fa1007771344455e",
+          "changelog": "第一个版本。搜索、热门榜、热门歌单和专辑、歌手、相似歌曲、链接和播放。"
+        }
+      ]
+    },
+    {
+      "id": "fyms.internet-archive",
+      "name": "Internet Archive",
+      "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.2",
+          "size": 17956,
+          "urls": [
+            "fyms.internet-archive-0.1.0.fyp"
+          ],
+          "sha256": "8b7c924a34e79a4ceb99e04bec4ded6c3f7ce40dfaf740759d6aaa7400d95d80",
+          "changelog": "第一个版本。搜索和浏览现场录音、网络厂牌、78 转老唱片，链接和播放。"
+        }
+      ]
+    },
+    {
       "id": "fyms.lrclib",
       "name": "LRCLIB 歌词",
       "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
