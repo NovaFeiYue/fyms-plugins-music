@@ -7,11 +7,13 @@
 | [QQ 音乐](./plugins/qqmusic/README.md) | 搜索、排行榜、歌单、歌手、逐字歌词和播放。要登录你自己的账号 |
 | [汽水音乐](./plugins/qishui/README.md) | 搜索、排行榜、歌单、逐字歌词和播放。不用登录，也不能登录；热门歌大多只有 30 到 60 秒试听 |
 | [YouTube Music](./plugins/ytmusic/README.md) | 搜索、排行榜、歌手、歌单、电台、歌词和播放。不用登录；能不能播放要看服务器的网络 |
+| [Audius](./plugins/audius/README.md) | 独立音乐人的歌：搜索、热门榜、歌单和播放。不用登录，没有地区限制 |
+| [Internet Archive](./plugins/internet-archive/README.md) | 现场录音、网络厂牌和 78 转老唱片，按专辑搜。不用登录，没有地区限制 |
 | [LRCLIB 歌词](./plugins/lrclib/README.md) | 给没有歌词的歌补歌词，有的带逐字时间。不用登录 |
 | [国外歌单导入](./plugins/playlist-link/README.md) | 粘贴 Spotify、Apple Music、Deezer 的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录 |
 | [网易云歌单导入](./plugins/netease-link/README.md) | 粘贴网易云音乐的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录，也不从网易云播放 |
 
-> 这些插件都不是官方出品，与腾讯音乐、抖音集团、YouTube、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
+> 这些插件都不是官方出品，与腾讯音乐、抖音集团、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
 
 ## 需要什么
 

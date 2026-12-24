@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "fyms.internet-archive",
+  "name": "Internet Archive",
+  "version": "0.1.0",
+  "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
+  "author": "FYMS",
+  "homepage": "https://archive.org/details/audio",
+  "runtime": "js",
+  "engines": { "host": ">=1.2" },
+  "instances": "multiple",
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "internet_archive",
+        "label": "Internet Archive",
+        "types": ["track", "album"],
+        "search": ["album"],
+        "browse": [
+          { "node": "home", "label": "推荐" },
+          { "node": "albums", "label": "全部录音" }
+        ],
+        "links": ["archive.org", "www.archive.org"],
+        "maxCache": { "audioDays": 30, "imageDays": 90, "catalogHours": 24 }
+      }
+    }
+  ],
+  "permissions": {
+    "http": [{ "hosts": ["archive.org", "*.archive.org"], "reason": "搜索、浏览、取封面和歌曲文件" }],
+    "store": { "maxMb": 20 }
+  },
+  "limits": {
+    "memoryMb": 128,
+    "buckets": { "default": { "everyMs": 300, "burst": 6 } }
+  },
+  "settings": [
+    {
+      "key": "lossless", "type": "bool", "label": "放无损的 FLAC", "default": false,
+      "help": "关着时放 MP3，点开就响。FLAC 一首常有几十到一百多 MB，archive.org 下载慢，容易卡。打开后仍按各人选的音质来，没有 FLAC 的照样放 MP3"
+    }
+  ],
+  "dataVersion": 1
+}
