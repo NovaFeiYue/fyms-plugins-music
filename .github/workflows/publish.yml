@@ -1,0 +1,46 @@
+name: 发布
+
+# 合并后给还没发布过的版本打包，更新索引，发布到 GitHub Pages。
+# 要先在 Settings → Pages 里把来源选成 GitHub Actions。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 打包新版本
+        run: bash .github/plugins.sh pack
+      - name: 保存新的安装包
+        run: |
+          git add packages
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "发布新版本"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: packages
+      - id: deploy
+        uses: actions/deploy-pages@v4

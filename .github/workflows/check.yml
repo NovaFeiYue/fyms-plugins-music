@@ -1,0 +1,25 @@
+name: 检查
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: 已发布的安装包不能改
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$GITHUB_BASE_REF"
+          if ! git diff --quiet FETCH_HEAD HEAD -- packages; then
+            echo "packages/ 由自动发布生成，请不要在 PR 里改"
+            exit 1
+          fi
+      - name: 检查插件
+        run: bash .github/plugins.sh check

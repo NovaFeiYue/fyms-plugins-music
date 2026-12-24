@@ -1,0 +1,3 @@
+settings.local.json
+*.fyp
+!packages/*.fyp
