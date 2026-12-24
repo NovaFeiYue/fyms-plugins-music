@@ -3,6 +3,24 @@
   "name": "FYMS 音乐插件",
   "plugins": [
     {
+      "id": "fyms.lrclib",
+      "name": "LRCLIB 歌词",
+      "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.3",
+          "size": 10929,
+          "urls": [
+            "fyms.lrclib-0.1.0.fyp"
+          ],
+          "sha256": "7bd902764fb0aac72943a60ae758dd81a4d2d92651e72e4ef809132815f1a668",
+          "changelog": "第一个版本。给没有歌词的歌补歌词，支持逐字。"
+        }
+      ]
+    },
+    {
       "id": "fyms.netease-link",
       "name": "网易云歌单导入",
       "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
@@ -21,6 +39,42 @@
       ]
     },
     {
+      "id": "fyms.playlist-link",
+      "name": "国外歌单导入",
+      "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.3",
+          "size": 17611,
+          "urls": [
+            "fyms.playlist-link-0.1.0.fyp"
+          ],
+          "sha256": "aa5286589a0fde5fbb865a43f73c5a9c4851563bc92031b5e9ba631965fcf448",
+          "changelog": "第一个版本。能导入 Spotify、Apple Music、Deezer 的歌单、专辑和单曲。"
+        }
+      ]
+    },
+    {
+      "id": "fyms.qishui",
+      "name": "汽水音乐",
+      "description": "搜索、榜单、歌单、逐字歌词，不用登录就能放免费的歌",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.2",
+          "size": 39781,
+          "urls": [
+            "fyms.qishui-0.1.0.fyp"
+          ],
+          "sha256": "aae59e3ca8490cbfd7231d8aeb0d9202c3c7aa76261169eb95b037e961d61a81",
+          "changelog": "第一个版本：搜索、排行榜、歌单、歌手、专辑、逐字歌词，免费的歌最高 256k。"
+        }
+      ]
+    },
+    {
       "id": "fyms.qqmusic",
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
@@ -35,6 +89,24 @@
           ],
           "sha256": "2afa3347baa025c724cdbdedc3b56424046ec33f51aabf7f945a033ce10a34d6",
           "changelog": "- QQ 音乐账号自己的歌单改叫「账号里的歌单」，免得和 FYMS 的歌单混淆。"
+        }
+      ]
+    },
+    {
+      "id": "fyms.ytmusic",
+      "name": "YouTube Music",
+      "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
+      "author": "FYMS",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "host": ">=1.2",
+          "size": 46176,
+          "urls": [
+            "fyms.ytmusic-0.1.0.fyp"
+          ],
+          "sha256": "419025751b6fbe80f0af5b19d53a5fc4d043312cc6b5e5173f73510fe4793f98",
+          "changelog": "第一个版本。不用登录：搜索、排行榜、歌手、专辑、歌单、电台、歌词、链接和播放。"
         }
       ]
     }
