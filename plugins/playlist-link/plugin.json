@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "fyms.playlist-link",
+  "name": "国外歌单导入",
+  "version": "0.1.0",
+  "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
+  "author": "FYMS",
+  "homepage": "https://github.com/NovaFeiYue/fyms-plugins-music",
+  "runtime": "js",
+  "engines": { "host": ">=1.3" },
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "playlist_link",
+        "label": "Spotify、Apple、Deezer",
+        "types": [],
+        "links": ["open.spotify.com", "spotify.link", "music.apple.com", "itunes.apple.com", "www.deezer.com", "deezer.com", "link.deezer.com"]
+      }
+    }
+  ],
+  "permissions": {
+    "http": [
+      { "hosts": ["open.spotify.com", "music.apple.com", "api.deezer.com"], "reason": "读歌单里的歌名和歌手" },
+      { "hosts": ["spotify.link", "link.deezer.com"], "reason": "打开分享用的短链接" },
+      { "hosts": ["*.scdn.co", "*.mzstatic.com", "*.dzcdn.net"], "reason": "取歌单封面" }
+    ],
+    "store": { "maxMb": 1 }
+  },
+  "limits": { "memoryMb": 128, "buckets": { "default": { "everyMs": 500, "burst": 6 } } },
+  "settings": [],
+  "dataVersion": 1
+}

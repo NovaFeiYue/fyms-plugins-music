@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "fyms.lrclib",
+  "name": "LRCLIB 歌词",
+  "version": "0.1.0",
+  "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
+  "author": "FYMS",
+  "homepage": "https://lrclib.net",
+  "runtime": "js",
+  "engines": { "host": ">=1.3" },
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "lrclib",
+        "label": "LRCLIB",
+        "fillOnly": true,
+        "types": ["track"],
+        "lyrics": { "timing": ["none", "line", "word"], "roles": ["original"] },
+        "maxCache": { "lyricsDays": 90, "catalogHours": 24 }
+      }
+    }
+  ],
+  "permissions": {
+    "http": [{ "hosts": ["lrclib.net"], "reason": "按歌名、歌手和时长找歌词" }],
+    "store": { "maxMb": 5 }
+  },
+  "limits": { "memoryMb": 128, "buckets": { "default": { "everyMs": 700, "burst": 5 } } },
+  "settings": [
+    { "key": "server", "type": "url", "label": "服务器地址", "advanced": true, "placeholder": "https://lrclib.net", "help": "自己搭了 LRCLIB 才要填，不填就用官方的" }
+  ],
+  "dataVersion": 1
+}
