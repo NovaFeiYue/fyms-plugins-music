@@ -449,13 +449,24 @@
     {
       "id": "fyms.ytmusic",
       "name": "YouTube Music",
-      "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
+      "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放。不登录就能用，登录后能用自己的歌单和收藏",
       "author": "FYMS",
-      "icon": "icons/fyms.ytmusic-0.1.2.png",
+      "icon": "icons/fyms.ytmusic-0.2.0.png",
       "provides": [
-        "music"
+        "music",
+        "account"
       ],
       "versions": [
+        {
+          "version": "0.2.0",
+          "host": ">=1.2",
+          "size": 96200,
+          "urls": [
+            "fyms.ytmusic-0.2.0.fyp"
+          ],
+          "sha256": "7bc876baf68d08f03d957d101b19762138cd6aa4fb5a3f40daea6434ce22205b",
+          "changelog": "- 可以登录了，不登录照旧能用。手机扫码最省事，长期有效：我喜欢、我的歌单、收藏的专辑、关注的歌手、每日推荐、猜你喜欢，收藏能同步到账号。\n- 有 Premium 会员的，粘贴 Cookie 并填一个「解算服务」以后可以听 256k，也能放有年龄限制的歌。用不了时自动放普通音质。\n- 私密的歌单登录后能打开。"
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
