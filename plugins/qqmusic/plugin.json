@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.qqmusic",
   "name": "QQ 音乐",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
   "author": "FYMS",
   "homepage": "https://y.qq.com",
@@ -52,6 +52,7 @@
       { "hosts": ["y.gtimg.cn"], "reason": "取专辑封面和歌手头像" },
       { "hosts": ["*.qlogo.cn"], "reason": "显示登录账号的头像" },
       { "hosts": ["api.tencentmusic.com"], "reason": "申请手机 App 身份要用的设备标识" },
+      { "hosts": ["mu.y.qq.com"], "reason": "QQ 音乐扫码登录，等手机确认", "ws": true },
       { "hosts": ["ssl.ptlogin2.qq.com", "ssl.ptlogin2.graph.qq.com", "graph.qq.com"], "reason": "QQ 扫码登录" },
       { "hosts": ["open.weixin.qq.com", "lp.open.weixin.qq.com"], "reason": "微信扫码登录" }
     ],

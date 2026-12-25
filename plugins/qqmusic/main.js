@@ -17,6 +17,12 @@ function int(value) {
 }
 function list(value) { return Array.isArray(value) ? value : [] }
 
+// exact 用在请求里的账号编号：微信账号的有 19 位，转成数字就变成别人的了。这里做个记号，发出去之前换成原样的数字。
+function exact(value) {
+  const digits = text(value)
+  return /^\d{16,20}$/.test(digits) ? '\u0001' + digits : int(digits)
+}
+
 // rowsOf 和 countOf 读一定该有的列表和总数。少了就是没有取到，不能当成空的：FYMS 会以为歌单里的歌都删了。
 // 列表是 null、总数又写明是 0 的，才是真的没有。
 function rowsOf(data, field, total) {
@@ -395,7 +401,7 @@ function send(requests, as, login, bucket, extra) {
     const [module, method, param] = requests[name]
     payload[name] = { module, method, param }
   }
-  const body = JSON.stringify(payload)
+  const body = JSON.stringify(payload).replace(/"\\u0001(\d{16,20})"/g, '$1') // 见 exact
   const headers = {
     'Content-Type': 'application/json', 'User-Agent': as === 'app' ? APP_AGENT : WEB_AGENT, Referer: 'https://y.qq.com/',
   }
@@ -1813,7 +1819,7 @@ function playlistRemove(q) { return changeSongs(ownDir(q.ref, '修改'), int(q.r
 
 // ---- 登录 ----
 //
-// 三种方式：QQ 扫码、微信扫码、粘贴凭据。扫码的中间状态放在 state 里由 FYMS 保管，不写进 store。
+// 四种方式：QQ 音乐 App 扫码、QQ 扫码、微信扫码、粘贴凭据。扫码的中间状态放在 state 里由 FYMS 保管，不写进 store。
 
 const QQ_APP = '716027609', QQ_DAID = '383', QQ_CLIENT = '100497308'
 const QQ_REFERER = 'https://xui.ptlogin2.qq.com/'
@@ -1822,15 +1828,20 @@ const WX_APP = 'wx48db31d50e334801'
 const REDIRECT_PAGE = 'https://y.qq.com/portal/wx_redirect.html'
 
 const LOGIN_METHODS = [
+  { id: 'app', label: 'QQ 音乐扫码', kind: 'qrcode', help: '用手机上的 QQ 音乐 App 扫码，在手机上确认' },
   { id: 'qq', label: 'QQ 扫码', kind: 'qrcode', help: '用手机 QQ 扫码' },
   { id: 'wechat', label: '微信扫码', kind: 'qrcode', help: '用微信扫码' },
   { id: 'paste', label: '粘贴凭据', kind: 'cookie', help: '粘贴网页版的 Cookie（里面要有 uin 和 qm_keyst），或别的工具导出的凭据 JSON。凭据 JSON 里有刷新用的信息时会自动续期。' },
 ]
 
-function methods() { return { items: LOGIN_METHODS } }
+// App 扫码要保持一条连接，旧版 FYMS（插件接口 1.4 以下）没有 ws，那里不列出来。
+const canListen = () => typeof ws !== 'undefined'
+
+function methods() { return { items: LOGIN_METHODS.filter(item => item.id !== 'app' || canListen()) } }
 
 function start(q) {
   switch (q.method) {
+    case 'app': return startApp()
     case 'qq': return startQQ()
     case 'wechat': return startWechat()
     case 'paste': return {
@@ -1847,6 +1858,7 @@ function start(q) {
 function poll(q) {
   const state = parseJSON(q.state) || {}
   switch (state.way) {
+    case 'app': return pollApp(state)
     case 'qq': return pollQQ(state)
     case 'wechat': return pollWechat(state)
     case 'paste': return pollPaste(q.input || {})
@@ -1854,6 +1866,8 @@ function poll(q) {
   return failed('登录已经中断，请重新开始')
 }
 function failed(message) { return { step: 'failed', message } }
+// outdated 是二维码过期了。写上 expired，FYMS 会自动换一张；旧版不认识它，就显示这句话。
+function outdated(message) { return { step: 'failed', message: message || '二维码已过期，请重新获取', expired: true } }
 function waiting(state, message, after) { return { step: 'waiting', state: JSON.stringify(state), message, pollAfterMs: after || 2000 } }
 
 function page(address, options) {
@@ -1862,6 +1876,259 @@ function page(address, options) {
 function dataURL(response, fallback) {
   const type = text(response.headers['Content-Type']).split(';')[0]
   return 'data:' + (/^image\/[a-z]+$/.test(type) ? type : fallback) + ';base64,' + bytes.toBase64(response.body)
+}
+
+// ---- QQ 音乐 App 扫码 ----
+//
+// 扫过、确认、取消都从一条 WebSocket 连接里通知，里面跑的是 MQTT 5。通知只发给当时连着的，不补发，
+// 所以先连好、订阅成功，再把二维码给用户看。没有能查状态的接口：GetQRCodeStatus 是手机那一边用的，一问就算扫过了。
+
+const PUSH_ADDRESS = 'wss://mu.y.qq.com/ws/handshake'
+const APP_LOGIN_TYPE = '6'
+const APP_CODE_LIFE = 4 * MINUTE // 二维码自己能用 15 分钟，但 FYMS 一条连接最多开 5 分钟，留 1 分钟给用户确认
+const APP_EXCHANGE_LIFE = MINUTE
+
+function startApp() {
+  if (!canListen()) throw fail('unsupported', '这个版本的 FYMS 不支持 QQ 音乐扫码，请换一种登录方式')
+  const uid = guestSession()
+  const answer = ask({ req: ['music.login.LoginServer', 'CreateQRCode', { tmeAppID: 'qqmusic', ct: 11, cv: APP_VERSION }] },
+    { as: 'app', bucket: 'login', comm: Object.assign({ ct: 23, cv: 0 }, uid) }).req
+  const data = answer.data || {}, id = text(data.qrcodeID), image = text(data.qrcode)
+  if (int(answer.code) || !/^[\w=+/.-]{8,300}$/.test(id) || !image) {
+    throw fail('unavailable', '取二维码失败' + codeNote(answer.code) + '，请稍后再试')
+  }
+  const box = listen(id)
+  const life = Math.min(int(data.expiresIn) * SECOND || APP_CODE_LIFE, APP_CODE_LIFE)
+  const state = { way: 'app', id, uid, until: Date.now() + life, box }
+  return {
+    step: 'qrcode', state: JSON.stringify(state), message: '请用 QQ 音乐 App 扫码', expiresAt: state.until, pollAfterMs: 1000,
+    qr: { image: image.startsWith('data:') ? image : 'data:image/png;base64,' + image },
+  }
+}
+
+function codeNote(code) { return int(code) ? '（代码 ' + int(code) + '）' : '' }
+
+// guestSession 申请没登录时的会话。App 每次请求都带着它，取码和换登录信息要是同一个；拿不到也能取码，所以不拦。
+function guestSession() {
+  try {
+    const got = askOne('music.getSession.session', 'GetSession', { uid: '', vkey: 0, caller: 2 }, { as: 'app', bucket: 'login' }).session || {}
+    return text(got.uid) ? { uid: text(got.uid), sid: text(got.sid) } : {}
+  } catch (e) {
+    log('没有拿到 App 会话，照常登录：' + e.message)
+    return {}
+  }
+}
+
+// listen 连上通知服务器并订阅这个二维码，返回的 { ws, rest } 放进 state 里接着用。服务器常会要求换一台，最多跟三次。
+function listen(id) {
+  let server = ''
+  for (let hop = 0; hop < 4; hop++) {
+    const box = { ws: '', rest: '' }
+    try {
+      box.ws = ws.open(PUSH_ADDRESS + (server && '/' + server), {
+        protocols: ['mqtt'], headers: { Origin: 'https://y.qq.com', 'User-Agent': WEB_AGENT }, timeoutMs: Math.max(Math.min(remaining(), 8 * SECOND), 500),
+      })
+    } catch (e) {
+      throw fail(e.code || 'unavailable', '二维码取到了，但连不上 QQ 音乐的扫码通知：' + e.message, { reason: e.reason })
+    }
+    ws.send(box.ws, mqttConnect(id))
+    const hello = expect(box, MQTT.CONNACK)
+    if (hello.code === 0) {
+      ws.send(box.ws, mqttSubscribe('management.qrcode_login/' + id))
+      const agreed = expect(box, MQTT.SUBACK)
+      if (agreed.code < 0x80) return box
+      throw fail('unavailable', 'QQ 音乐没有同意接收扫码通知（代码 ' + agreed.code + '），请稍后再试')
+    }
+    ws.close(box.ws)
+    if (hello.code !== 0x9c && hello.code !== 0x9d || !/^[\w.-]{1,100}(?::\d{1,5})?$/.test(hello.server)) {
+      throw fail('unavailable', 'QQ 音乐没有接受扫码通知的连接（代码 ' + hello.code + '），请稍后再试')
+    }
+    server = hello.server
+  }
+  throw fail('unavailable', 'QQ 音乐的扫码通知一直要求换服务器，请稍后再试')
+}
+
+// expect 等指定的那种回应。夹在中间的别的包不要紧：还没订阅，不会有通知。
+function expect(box, kind) {
+  for (;;) {
+    const wait = Math.min(remaining(), 5 * SECOND)
+    const packet = wait > 0 ? nextPacket(box, wait) : null
+    if (!packet || packet === LOST) throw fail('unavailable', '等不到 QQ 音乐扫码通知的回应，请稍后再试')
+    if (packet.kind === kind) return packet
+  }
+}
+
+function pollApp(state) {
+  if (state.token) return exchangeApp(state)
+  for (;;) {
+    const packet = nextPacket(state.box, 0)
+    if (!packet) break
+    if (packet === LOST || packet.kind === MQTT.DISCONNECT) {
+      return state.scanned ? failed('已经扫过，但没等到手机上的确认，请重新扫码') : outdated('等扫码时和 QQ 音乐的连接断了，请重新获取二维码')
+    }
+    if (packet.kind !== MQTT.PUBLISH) continue
+    switch (packet.event) {
+      case 'scanned': state.scanned = true; break
+      case 'canceled': return failed('你在手机上取消了登录')
+      case 'timeout': return outdated()
+      case 'loginFailed': return failed('手机上确认了，但 QQ 音乐没有同意登录，请重新扫码')
+      case 'cookies': {
+        const body = bytes.toText(packet.body), cookies = (parseJSON(body) || {}).cookies || {}
+        const value = name => text(cookies[name] && typeof cookies[name] === 'object' ? cookies[name].value : cookies[name])
+        // 编号直接从原文里取：19 位的写成数字时，解析完就不准了。
+        const uin = (/"qqmusic_uin"\s*:\s*(?:\{[^{}]*?"value"\s*:\s*)?"?o?0*(\d{5,20})\b/.exec(body) || [])[1] || '', token = value('qqmusic_key')
+        if (!uin || !token) return failed('手机上确认了，但通知里没有登录信息，请重新扫码')
+        ws.close(state.box.ws)
+        // 通知只有一次，先记下来再去换：换的时候断了网，下一次还能接着换。
+        return waiting({ way: 'app', id: state.id, uid: state.uid, user: uin, token, since: Date.now() }, '已确认，正在登录', 1000)
+      }
+    }
+  }
+  if (!state.scanned && Date.now() > state.until) return outdated()
+  return waiting(state, state.scanned ? '已扫码，请在手机上确认' : '请用 QQ 音乐 App 扫码', 1000)
+}
+
+// exchangeApp 拿确认后给的一次性密钥换登录信息。
+function exchangeApp(state) {
+  let answer
+  try {
+    answer = ask({ req: ['music.login.LoginServer', 'Login', { musicid: exact(state.user), qrCodeID: state.id, token: state.token }] },
+      { as: 'app', bucket: 'login', comm: Object.assign({ tmeLoginType: APP_LOGIN_TYPE }, state.uid) }).req
+  } catch (e) {
+    if (e.code !== 'unavailable' || Date.now() - state.since > APP_EXCHANGE_LIFE) return failed('手机上确认了，但换登录信息时失败：' + e.message)
+    throw e
+  }
+  const code = int(answer.code), data = answer.data || {}
+  const made = code ? null : fromLogin(data, { musicid: state.user, way: 'app' })
+  if (!made || !text(data.musickey)) {
+    log('QQ 音乐扫码：换登录信息没有成功，代码 ' + code)
+    return failed('手机上确认了，但换登录信息时失败' + (code !== 1000 && LOGIN_FAILURES[code] ? '：' + LOGIN_FAILURES[code] : '') + codeNote(code))
+  }
+  let step = finish(made)
+  if (!text(data.loginType) && !step.profile) {
+    // 没说是哪种账号时，先按密钥的开头猜，查不到资料再按扫码登录的类型试。
+    const other = finish(Object.assign({}, made, { loginType: APP_LOGIN_TYPE }))
+    if (other.profile) step = other
+  }
+  log('QQ 音乐扫码：登录成功，账号类型 ' + step.credential.loginType + (text(data.loginType) ? '（对方写明的）' : '（对方没写，自己判断的）'))
+  return step
+}
+
+// ---- MQTT 5 ----
+//
+// 只写扫码用得到的几种包，照 OASIS 的 MQTT 5.0 标准。二进制用普通数组拼，最后再换成 Uint8Array。
+
+const MQTT = { CONNACK: 2, PUBLISH: 3, SUBACK: 9, DISCONNECT: 14 }
+const LOST = { kind: 0 }
+const MAX_REST = 4 * 1024
+
+function mqttNumber(value) {
+  const out = []
+  do {
+    const low = value % 128
+    value = Math.floor(value / 128)
+    out.push(value ? low + 128 : low)
+  } while (value)
+  return out
+}
+function mqttText(value) {
+  const data = Array.from(bytes.fromText(value))
+  return [data.length >> 8, data.length & 255, ...data]
+}
+function mqttPairs(pairs) { return Object.keys(pairs).flatMap(name => [0x26, ...mqttText(name), ...mqttText(pairs[name])]) }
+function mqttPacket(head, properties, before, after) {
+  const body = [...before, ...mqttNumber(properties.length), ...properties, ...after]
+  return Uint8Array.from([head, ...mqttNumber(body.length), ...body])
+}
+
+// 心跳写 0，不用插件发：FYMS 会保持连接，实测 5 分钟不断。
+function mqttConnect(id) {
+  const who = { tmeAppID: 'qqmusic', business: 'management', hashTag: id, clientTag: 'management.user', userID: id }
+  return mqttPacket(0x10, [0x15, ...mqttText('pass'), ...mqttPairs(who)], [...mqttText('MQTT'), 5, 2, 0, 0], mqttText(Date.now() + String(parseInt(randomHex(6), 16))))
+}
+function mqttSubscribe(topic) {
+  return mqttPacket(0x82, mqttPairs({ authorization: 'tmelogin', pubsub: 'unicast' }), [0, 1], [...mqttText(topic), 0])
+}
+
+// nextPacket 取下一个包，没有时最多等 wait 毫秒。一条消息里可能有几个包，也可能不到一个，剩下的留在 box.rest 里。
+function nextPacket(box, wait) {
+  const until = Date.now() + wait
+  let data = Array.from(bytes.fromBase64(box.rest))
+  for (;;) {
+    const packet = mqttRead(data)
+    if (packet) {
+      box.rest = bytes.toBase64(Uint8Array.from(data.slice(packet.size)))
+      return packet
+    }
+    // 只收到半个包时多等一会儿，后半个马上就到。
+    const left = data.length ? Math.max(until - Date.now(), 2 * SECOND) : until - Date.now()
+    const got = ws.receive(box.ws, Math.max(Math.min(left, remaining()), 0))
+    if (got.closed) return LOST
+    if (!got.data) {
+      box.rest = bytes.toBase64(Uint8Array.from(data))
+      return null
+    }
+    data = data.concat(Array.from(typeof got.data === 'string' ? bytes.fromText(got.data) : got.data))
+    if (data.length > MAX_REST && !mqttRead(data)) return LOST
+  }
+}
+
+// mqttRead 从开头读一个包，不够一个时返回 null。
+function mqttRead(data) {
+  const length = readNumber(data, 1)
+  if (!length || data.length < length.next + length.value) return null
+  const size = length.next + length.value, packet = { kind: data[0] >> 4, size }
+  let at = length.next
+  switch (packet.kind) {
+    case MQTT.CONNACK: {
+      const found = readProperties(data, at + 2, size)
+      return Object.assign(packet, { code: data[at + 1], server: found.server || '' })
+    }
+    case MQTT.SUBACK:
+      return Object.assign(packet, { code: data[size - 1] }) // 只订阅了一个，结果就是最后一个字节
+    case MQTT.PUBLISH: {
+      at += 2 + data[at] * 256 + data[at + 1]
+      if (data[0] & 6) at += 2 // QoS 大于 0 时有编号
+      const found = readProperties(data, at, size)
+      return Object.assign(packet, { event: text(found.pairs.type), body: Uint8Array.from(data.slice(found.next, size)) })
+    }
+  }
+  return packet
+}
+function readNumber(data, at) {
+  let value = 0
+  for (let i = 0; i < 4; i++) {
+    if (at + i >= data.length) return null
+    value += (data[at + i] & 127) * 128 ** i
+    if (data[at + i] < 128) return { value, next: at + i + 1 }
+  }
+  return null
+}
+
+// 各种属性占几个字节：数字是定长，text 前面有两个字节的长度，pair 是两段文字，number 是变长数字。
+const MQTT_PROPERTIES = {
+  1: 1, 2: 4, 3: 'text', 8: 'text', 9: 'text', 11: 'number', 17: 4, 18: 'text', 19: 2, 21: 'text', 22: 'text', 23: 1, 24: 4, 25: 1, 26: 'text',
+  28: 'text', 31: 'text', 33: 2, 34: 2, 35: 2, 36: 1, 37: 1, 38: 'pair', 39: 4, 40: 1, 41: 1, 42: 1,
+}
+function readProperties(data, start, limit) {
+  const length = readNumber(data, start), found = { pairs: {}, server: '', next: limit }
+  if (!length || length.next + length.value > limit) return found
+  found.next = length.next + length.value
+  let at = length.next
+  const word = () => {
+    const from = at + 2, to = from + data[at] * 256 + data[at + 1]
+    at = to
+    return bytes.toText(Uint8Array.from(data.slice(from, to)))
+  }
+  while (at < found.next) {
+    const id = data[at++], size = MQTT_PROPERTIES[id]
+    if (size === undefined) break // 不认识的没法跳过，后面的不要了
+    if (size === 'pair') { const name = word(); found.pairs[name] = word() }
+    else if (size === 'text') { const value = word(); if (id === 28) found.server = value }
+    else if (size === 'number') { const value = readNumber(data, at); if (!value) break; at = value.next }
+    else at += size
+  }
+  return found
 }
 
 // ---- QQ 扫码 ----
@@ -1885,7 +2152,7 @@ function pollQQ(state) {
   switch (values[0]) {
     case '66': return waiting(state, '请用手机 QQ 扫码')
     case '67': return waiting(state, '已扫码，请在手机上确认')
-    case '65': return failed('二维码已过期，请重新获取')
+    case '65': return outdated()
     case '68': return failed('你在手机上取消了登录')
     case '0': return finishQQ(values[2])
   }
@@ -1949,7 +2216,7 @@ function pollWechat(state) {
     case '408': return waiting(state, state.last ? '已扫码，请在手机上确认' : '请用微信扫码', 1000)
     case '404': return waiting(Object.assign(state, { last: 404 }), '已扫码，请在手机上确认', 1000)
     case '403': return failed('你在手机上取消了登录')
-    case '402': return failed('二维码已过期，请重新获取')
+    case '402': return outdated()
     case '405': {
       const ticket = (/wx_code\s*=\s*'([^']+)'/.exec(body) || [])[1]
       if (!ticket) return failed('微信没有给出授权，请重新扫码')
@@ -1989,8 +2256,10 @@ function finish(made) {
 // fromLogin 把登录接口、别的工具导出的凭据换成我们保存的样子。缺编号或密钥时返回 null。
 function fromLogin(data, base) {
   const old = base || {}
-  const musicid = text(data.str_musicid || data.musicid || old.musicid), musickey = text(data.musickey || old.musickey)
-  if (!/^\d{5,20}$/.test(musicid) || !musickey) return null
+  // 数字太大时已经读不准了，不能用；没有真编号时写的是 0。
+  const musicid = [data.str_musicid, data.musicid, old.musicid].filter(value => typeof value !== 'number' || Number.isSafeInteger(value)).map(text).find(value => /^\d{5,20}$/.test(value)) || ''
+  const musickey = text(data.musickey || old.musickey)
+  if (!musicid || !musickey) return null
   const created = int(data.musickeyCreateTime) * SECOND || Date.now()
   const lifetime = int(data.keyExpiresIn) * SECOND || 3 * DAY
   const expiresAt = int(data.expiresAt) || created + lifetime // 粘贴我们自己格式的凭据时，里面写着到期时间
@@ -1998,7 +2267,7 @@ function fromLogin(data, base) {
     musicid, musickey, loginType: text(data.loginType || data.login_type || data.tmeLoginType || old.loginType) || (/^W_X/.test(musickey) ? '1' : '2'),
     euin: text(data.encryptUin || data.euin || old.euin), openid: text(data.openid || old.openid), unionid: text(data.unionid || old.unionid),
     accessToken: text(data.access_token || data.accessToken || old.accessToken), refreshToken: text(data.refresh_token || data.refreshToken || old.refreshToken),
-    refreshKey: text(data.refresh_key || data.refreshKey || old.refreshKey), device: old.device,
+    refreshKey: text(data.refresh_key || data.refreshKey || old.refreshKey), device: old.device, way: text(old.way),
     expiresAt, refreshAfter: Math.round(expiresAt - lifetime / 3),
   })
 }
@@ -2056,14 +2325,29 @@ function readDevice(given) {
 // 对方明确说这份登录不能用了的代码。别的都当成暂时续不了，FYMS 过一小时再试。
 const LOGIN_DEAD = [...LOGIN_CODES, 20272, 20274, 20276, 20277, 20278, 20279, 20450]
 
+function renew(old, as) {
+  const { uin, key, type } = account()
+  const param = {
+    loginMode: 2, openid: text(old.openid), access_token: text(old.accessToken), refresh_token: text(old.refreshToken), refresh_key: text(old.refreshKey),
+    unionid: text(old.unionid), musicid: exact(uin), musickey: key, expired_in: 0,
+  }
+  if (type !== '2') param.str_musicid = uin
+  // App 身份的账号写在公共参数里。不走 login：那要先用旧密钥申请会话，密钥过期了就申请不到。
+  const options = as === 'app' ? { as, comm: { qq: uin, authst: key, tmeLoginType: type } }
+    : { as, login: true, comm: type === '2' ? undefined : { tmeLoginType: type } } // 不是 QQ 登录的要说明类型
+  return ask({ req: ['music.login.LoginServer', 'Login', param] }, Object.assign({ bucket: 'login' }, options)).req
+}
+
 // refresh 只换凭据，不顺便查账号信息：那一步要是断了网，新凭据就丢了。FYMS 续完会自己调 status。
 function refresh() {
   if (!signedIn) throw fail('auth_required', '还没有登录 QQ 音乐')
   const old = signedIn
-  const answer = ask({ req: ['music.login.LoginServer', 'Login', {
-    loginMode: 2, openid: text(old.openid), access_token: text(old.accessToken), refresh_token: text(old.refreshToken), refresh_key: text(old.refreshKey),
-    unionid: text(old.unionid), musicid: int(old.musicid), musickey: old.musickey, expired_in: 0,
-  }] }, { as: 'desktop', login: true, bucket: 'login', comm: account().type === '1' ? { tmeLoginType: '1' } : undefined }).req // 微信登录的要说明类型
+  let answer = renew(old, old.way === 'app' ? 'app' : 'desktop')
+  // App 扫码来的先按 App 续。它说不行时再按电脑版试一次，两边都不行才算失效。
+  if (old.way === 'app' && LOGIN_DEAD.includes(int(answer.code))) {
+    log('按 App 续期没有成功，代码 ' + int(answer.code) + '，再按电脑版试一次')
+    answer = renew(old, 'desktop')
+  }
   const code = int(answer.code)
   if (LOGIN_DEAD.includes(code)) throw fail('auth_required', code !== 1000 && LOGIN_FAILURES[code] || 'QQ 音乐的登录已经失效，请重新登录')
   const made = fromLogin(need(answer, true), old)
