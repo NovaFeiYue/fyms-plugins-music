@@ -224,7 +224,7 @@ const RSA_MODULUS = 'c8006ed03842d2628209bd314984ca5ed6cfe06e30c95f9d4704d9c4979
 
 const NOT_LOGGED = [20010, 20017, 20018] // 没带凭据、凭据失效
 const NEED_VERIFY = [20028, 34139]
-const NAME = '酷狗音乐', LIMITED = '酷狗音乐暂时不回应这类请求，稍后会自动恢复'
+const NAME = '酷狗音乐', LIMITED = '酷狗音乐暂时不回应这类请求，过一会儿再试。一直不行，就在插件设置里打开「重新登记设备」'
 
 // 平时用只读的 credential；登录过程中会换成刚拿到的那份。
 let signedIn = typeof credential === 'undefined' ? null : credential
@@ -298,20 +298,33 @@ function account() {
 
 let deviceNow = null
 function identity() {
-  if (!deviceNow) deviceNow = store.get('device') || { mid: madeUpMid('kugou ' + text(call.instanceId)), dfid: '-' }
+  if (!deviceNow) deviceNow = !renewing() && store.get('device') || { mid: madeUpMid('kugou ' + text(call.instanceId)), dfid: '-' }
   return deviceNow
+}
+// renewing：管理员在设置里打开了「重新登记设备」，还没有照做。只做一次，做过记在 renewed 里；关掉再打开才会再做。
+// 只能由管理员打开，插件自己从不换设备：被限制时换一个设备接着试，等于绕开酷狗的验证。
+function renewing() {
+  const done = !!store.get('renewed')
+  if (!config.renew_device && done) store.delete('renewed')
+  return !!config.renew_device && !done
 }
 function madeUpMid(seed) { return String(BigInt('0x' + crypto.md5(seed))) }
 
 // 登记大约一半的时候说成功却不给编号，和参数无关，所以多试几次。
 const REGISTER_TRIES = 6
+const LANES = ['default', 'search', 'play', 'login', 'write'].flatMap(bucket => [bucket, bucket + ':login'])
 function register() {
   for (let i = 0; i < REGISTER_TRIES && remaining() > 2 * SECOND; i++) {
     const mid = madeUpMid(bytes.toHex(bytes.random(16)))
     const dfid = registerOnce(mid)
     if (!dfid) continue
+    const asked = renewing()
     deviceNow = { mid, dfid, at: Date.now() }
     store.set('device', deviceNow)
+    if (asked) {
+      store.set('renewed', true)
+      for (const lane of LANES) store.delete('cool:' + lane) // 换了设备，以前记着的限制不算了
+    }
     return true
   }
   return false
@@ -1671,9 +1684,11 @@ definePlugin({
   account: methodsOf({ methods, start, poll, refresh, status }),
   test: method('test', () => {
     if (!hot().items.length) throw fail('unavailable', '连上了，但什么都没有返回，可能被限制了')
+    const asked = renewing()
     ready() // 没有设备编号就放不了歌
-    if (!signedIn) return { message: '连接正常' }
+    const done = asked ? '，已重新登记设备' : ''
+    if (!signedIn) return { message: '连接正常' + done }
     const user = profile()
-    return { message: '连接正常，已登录：' + user.name + '（' + user.plan + '）' }
+    return { message: '连接正常' + done + '，已登录：' + user.name + '（' + user.plan + '）' }
   }),
 })

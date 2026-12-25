@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.kugou",
   "name": "酷狗音乐",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "测试版。搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
   "author": "FYMS",
   "homepage": "https://www.kugou.com",
@@ -59,6 +59,11 @@
       "write": { "everyMs": 1000, "burst": 3 }
     }
   },
-  "settings": [],
+  "settings": [
+    {
+      "key": "renew_device", "type": "bool", "label": "重新登记设备", "default": false, "advanced": true,
+      "help": "一直提示「暂时不回应这类请求」时才用。打开后点「保存并测试」，会向酷狗换一个设备编号，只换这一次。以后还要换，先关掉保存，再打开"
+    }
+  ],
   "dataVersion": 1
 }
