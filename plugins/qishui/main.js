@@ -1004,8 +1004,8 @@ function troubleOf(answer) {
 function poll(q) {
   const state = parseJSON(q.state) || {}
   if (state.way === 'paste') return pollPaste(q.input || {})
-  if (state.way === 'phone') return pollPhone(q.input || {})
-  if (state.way === 'code') return pollCode(state, q.input || {})
+  if (state.way === 'phone') return pollPhone(q.input)
+  if (state.way === 'code') return pollCode(state, q.input)
   if (state.way === 'login') return loginBySms(state)
   if (state.way === 'check') return finish(state.cookies, state.from, int(state.tries))
   if (state.way !== 'qr') return failed('登录已经中断，请重新开始')
@@ -1203,7 +1203,7 @@ function status() {
 // ---- 短信 ----
 //
 // 两处用到：手机号加短信登录；扫码确认以后，对方要求再验证一次短信。
-// - 只在用户填了 0（或交了手机号）并点按钮的那一次发，一分钟最多一次，发不出去不自动再试。
+// - 只在用户点「发送验证码」「重新发送」的那一次发（旧版 FYMS 没有这两个按钮，改成填 0），一分钟最多一次，发不出去不自动再试。
 // - 手机号和验证码只在 state 里，FYMS 把它放在内存，登录结束就没了。不写进 store、日志和说明。
 
 const SMS_GAP = MINUTE
@@ -1300,18 +1300,27 @@ function verify(answer, response, cookies, back) {
 
 // ---- 两张表单 ----
 
+// hasButtons：FYMS 能不能自己写按钮文字（插件接口 1.7）。旧版只有一个「登录」按钮，也不能没有输入框。
+function hasButtons() { return !!call.host }
 function phoneForm(message) {
-  return compact({ step: 'form', state: JSON.stringify({ way: 'phone' }), message, form: [{ key: 'phone', label: '手机号', type: 'text', placeholder: '点「登录」后，会给它发一条短信' }] })
+  const placeholder = hasButtons() ? '大陆号码填 11 位' : '点「登录」后，会给它发一条短信'
+  return compact({ step: 'form', state: JSON.stringify({ way: 'phone' }), message, submit: '发送验证码', form: [{ key: 'phone', label: '手机号', type: 'text', placeholder }] })
 }
-// codeForm 没发过时填 0 才发，发过以后填验证码，再填 0 是重发。
+// codeForm 没发过时只有一个「发送验证码」，发过以后填验证码，可以重新发送。旧版没有按钮：填 0 发，再填 0 重发。
 function codeForm(state, message) {
   const to = state.to || '账号绑定的手机'
+  if (hasButtons()) {
+    const step = { step: 'form', state: JSON.stringify(state) }
+    if (!state.sent) return Object.assign(step, { message: (message ? message.replace(/。$/, '') + '。' : '') + '还要短信验证，会发到 ' + to, form: [], submit: '发送验证码' })
+    return compact(Object.assign(step, { message, form: [{ key: 'code', label: '短信验证码（已发到 ' + to + '）', type: 'text', placeholder: '填短信里的数字' }], submit: '登录', action: { key: 'resend', label: '重新发送', waitMs: smsWait() } }))
+  }
   const field = state.sent ? { label: '短信验证码（已发到 ' + to + '）', placeholder: '填短信里的数字。没收到，填 0 重发' } : { label: '还要短信验证，填 0 发到 ' + to, placeholder: '填 0，再点「登录」' }
   return compact({ step: 'form', state: JSON.stringify(state), message, form: [Object.assign({ key: 'code', type: 'text' }, field)] })
 }
 
+// 没有 input 的是平常的轮询，什么都不做；空的 input 是点了没有输入框的那张表单。
 function pollPhone(input) {
-  if (input.phone === undefined) return phoneForm()
+  if (!input || input.phone === undefined) return phoneForm()
   const phone = phoneOf(input.phone)
   if (!phone) return phoneForm('手机号不对。大陆号码填 11 位，别的地区写成「+852 号码」')
   register()
@@ -1319,6 +1328,8 @@ function pollPhone(input) {
 }
 
 function pollCode(state, input) {
+  if (!input) return codeForm(state)
+  if (input.resend || input.code === undefined && !state.sent) return sendCode(state)
   if (input.code === undefined) return codeForm(state)
   const typed = text(input.code).normalize('NFKC').replace(/\s/g, '')
   if (typed === '0') return sendCode(state)
@@ -1341,9 +1352,12 @@ function passportSms(path, values, cookies, extra) {
 // 没有连上，请求肯定没有到对方那里。别的错误说不准，可能已经发了。
 function neverSent(e) { return e.code === 'rate_limited' || ['dns_failed', 'connect_failed', 'host_not_allowed', 'lan_blocked', 'rate_limited'].includes(e.reason) }
 
+// smsWait 是离下一次能发还有多久，毫秒。
+function smsWait() { return Math.max(0, int((store.get('sms') || {}).until) - Date.now()) }
+
 function sendCode(state) {
   const again = message => state.sent || state.back ? codeForm(state, message) : phoneForm(message)
-  const until = int((store.get('sms') || {}).until), wait = Math.ceil((until - Date.now()) / SECOND)
+  const wait = Math.ceil(smsWait() / SECOND)
   if (wait > 0) return again('一分钟只能发一次，再等 ' + wait + ' 秒')
   const gap = ms => store.set('sms', { until: Date.now() + ms }, Math.ceil(ms / SECOND)) // 先记下再发：发到一半断了，也算发过
   gap(SMS_GAP)
@@ -1351,7 +1365,7 @@ function sendCode(state) {
   try { got = passportSms(SEND, Object.assign({ is6Digits: 1 }, state.carry, state.back && { copywriting_key: 'qr_connect', ies_safety_diversion_tag: 'mfa' }, state.who), state.cookies) } catch (e) {
     if (neverSent(e)) return again('短信没有发出去：' + e.message)
     state.sent = true
-    return codeForm(state, '没有等到汽水音乐的回应，短信可能已经发了。收到就填；一分钟后还没有，填 0 重发')
+    return codeForm(state, '没有等到汽水音乐的回应，短信可能已经发了。收到就填；一分钟后还没有，再发一次')
   }
   if (got.good) {
     gap(Math.min(Math.max(int(got.data.retry_time) * SECOND, SMS_GAP), 10 * MINUTE))

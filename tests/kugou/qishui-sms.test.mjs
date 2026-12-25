@@ -25,8 +25,9 @@ function setup(routes = {}, options = {}) {
   const count = path => plugin.requests.filter(request => request.path === path).length
   const last = path => { const request = plugin.requests.filter(one => one.path === path).at(-1); return { ...Object.fromEntries(new URLSearchParams(request.body)), headers: request.headers, query: request.query } }
   let step
+  const ctx = options.host ? { host: options.host } : {}
   const note = got => { seen.push(plugin, got); step = got; return got }
-  return { plugin, table, count, last, start: method => note(plugin.account('start', { method })), poll: input => note(plugin.account('poll', input ? { state: step.state, input } : { state: step.state })) }
+  return { plugin, table, count, last, start: method => note(plugin.account('start', { method }, ctx)), poll: input => note(plugin.account('poll', input ? { state: step.state, input } : { state: step.state }, ctx)) }
 }
 const scanned = (routes, options) => { const one = setup(routes, options); one.start('qr'); one.asked = one.poll(); return one }
 const phoned = (routes, options) => { const one = setup(routes, options); one.start('sms'); one.asked = one.poll({ phone: PHONE }); return one }
@@ -220,6 +221,48 @@ test('state 放得下：要求很长时只留登录用的 Cookie', () => {
   const one = scanned({ [P.check]: { ...needs({ std_verify_token: 's'.repeat(1500), junk: 'j'.repeat(9000) }), cookies: { passport_mfa_token: 'mfa', other: 'o'.repeat(6000) } } })
   assert.ok(Buffer.byteLength(one.asked.state) < 8192)
   assert.match(one.asked.state, /passport_mfa_token/)
+})
+
+const NEW = { host: '1.7' }
+test('有按钮的 FYMS：扫码后点「发送验证码」才发，不用填 0', () => {
+  const one = scanned({}, NEW), { asked, count, poll } = one
+  assert.deepEqual([asked.step, asked.form, asked.submit, asked.action], ['form', [], '发送验证码', undefined])
+  assert.match(asked.message, /会发到 138\*{6}34/)
+  poll()
+  assert.equal(count(P.send), 0, '平常的轮询不发')
+  const form = poll({})
+  assert.deepEqual([count(P.send), form.form.length, form.submit, form.action.key, form.action.label], [1, 1, '登录', 'resend', '重新发送'])
+  assert.ok(form.action.waitMs > 58000 && form.action.waitMs <= 60000)
+  assert.doesNotMatch(form.form[0].label + form.form[0].placeholder, /填 0/)
+  assert.equal(poll().step, 'form')
+  assert.match(poll({ resend: '1' }).message, /再等 \d+ 秒/)
+  assert.equal(count(P.send), 1, '没到时间，重新发送也不发')
+  one.plugin.store.delete('sms')
+  assert.equal(poll().action.waitMs, 0)
+  poll({ resend: '1' })
+  assert.equal(count(P.send), 2)
+  assert.equal(poll({ code: CODE }).step, 'waiting')
+  assert.equal(poll().step, 'done')
+})
+
+test('有按钮的 FYMS：手机号登录，和发不出去的时候', () => {
+  const one = setup({}, NEW)
+  assert.equal(one.start('sms').submit, '发送验证码')
+  const form = one.poll({ phone: PHONE })
+  assert.deepEqual([form.submit, form.action.label, one.count(P.send)], ['登录', '重新发送', 1])
+  assert.equal(one.poll({ code: CODE }).step, 'done')
+  const off = scanned({ [P.send]: Object.assign(new Error('连不上'), { code: 'unavailable', reason: 'connect_failed' }) }, NEW), none = off.poll({})
+  assert.deepEqual([none.submit, none.form], ['发送验证码', []])
+  assert.match(none.message, /没有发出去：连不上。还要短信验证，会发到/)
+  off.poll(); off.poll({})
+  assert.equal(off.count(P.send), 1)
+  const soon = phoned({}, { ...NEW, store: off.plugin.store })
+  assert.deepEqual([soon.asked.form[0].key, soon.count(P.send)], ['phone', 0])
+})
+
+test('旧版 FYMS：每张表单都有要填的，不用新的写法', () => {
+  const one = scanned()
+  for (const step of [one.asked, one.poll({ code: '0' }), one.poll({ code: '0' })]) assert.deepEqual([step.form.length, step.submit, step.action], [1, undefined, undefined])
 })
 
 test('号码和验证码不出现在日志、store、凭据和说明里', () => {
