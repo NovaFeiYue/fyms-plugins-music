@@ -354,13 +354,24 @@
     {
       "id": "fyms.qishui",
       "name": "汽水音乐",
-      "description": "搜索、榜单、歌单、逐字歌词，不用登录就能放免费的歌",
+      "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录是测试版，会员歌按账号的权限放",
       "author": "FYMS",
-      "icon": "icons/fyms.qishui-0.1.2.png",
+      "icon": "icons/fyms.qishui-0.2.0.png",
       "provides": [
-        "music"
+        "music",
+        "account"
       ],
       "versions": [
+        {
+          "version": "0.2.0",
+          "host": ">=1.2",
+          "size": 86544,
+          "urls": [
+            "fyms.qishui-0.2.0.fyp"
+          ],
+          "sha256": "6a138df31f2687b4ef1300e7527dd5d4b224e50a098b7f241d5bb46dee731523",
+          "changelog": "- 可以登录汽水音乐账号了，扫码或粘贴 Cookie。不登录照常用。**登录是测试版，还没有用真实账号测过。**\n- 登录后：会员歌按账号的权限放完整的，能看我喜欢、账号里的歌单、收藏的专辑、关注的歌手，管理员的收藏可以同步到账号（默认关）。\n- 平台给普通格式的无损时会用上，加密的不取。\n- 「测试连接」会写出会员名称、到期日，并试一首会员歌。"
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
