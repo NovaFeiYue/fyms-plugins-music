@@ -912,7 +912,8 @@ function parseLink(q) {
 
 // ---- 登录 ----
 //
-// 两种方式：扫码，粘贴 Cookie。对方要求滑块、短信这类验证时不代做，请管理员改用粘贴 Cookie。
+// 三种方式：扫码，手机号加短信，粘贴 Cookie。扫码时对方要求再验证短信的，在同一个窗口里发、填（86-sms.js）。
+// 滑块、刷脸这类不代做，也不绕过，请管理员改用粘贴 Cookie。
 // 出错时的说明里写上代码、字段名和 Cookie 的名字，方便对照，不写值。
 
 const PASSPORT = 'https://api.qishui.com/passport/'
@@ -928,7 +929,8 @@ const USE_PASTE = '请换成「粘贴 Cookie」，那里写了怎么取'
 
 function methods() {
   return { items: [
-    { id: 'qr', label: '扫码', kind: 'qrcode', help: '用手机上的汽水音乐或抖音扫，要用有会员的那个账号' },
+    { id: 'qr', label: '扫码', kind: 'qrcode', help: '用手机上的汽水音乐或抖音扫，要用有会员的那个账号。确认以后可能还要短信验证，就在这个窗口里发、填。' },
+    { id: 'sms', label: '短信验证码', kind: 'sms', help: '填账号绑定的手机号。汽水音乐不一定肯发，发不出来就用「扫码」。' },
     { id: 'paste', label: '粘贴 Cookie', kind: 'cookie', help: HOW_TO_PASTE },
   ] }
 }
@@ -965,7 +967,7 @@ function passport(path, { cookies, values, query: extra } = {}) {
     aid: 386088, device_id: own.device, iid: own.install, cdid: text(own.cdid), device_platform: 'PC', version_code: PC_VERSION, version_name: PC_VERSION, channel: 'official', os: 'Windows', language: 'zh',
     passport_jssdk_version: '4.2.3', passport_jssdk_type: 'lite', is_from_ttaccountsdk: 1, account_sdk_source: 'web',
   }
-  const headers = compact({ 'User-Agent': PC_HEADERS['User-Agent'], Accept: 'application/json', Cookie: cookies && cookieLine(cookies), 'Content-Type': values && 'application/x-www-form-urlencoded' })
+  const headers = compact({ 'User-Agent': PC_HEADERS['User-Agent'], Accept: 'application/json', Cookie: cookies && cookieLine(cookies), 'x-tt-passport-csrf-token': cookies && cookies.passport_csrf_token, 'x-tt-passport-verify-portrait': own.cdid && own.cdid + '.login', 'Content-Type': values && 'application/x-www-form-urlencoded' })
   const response = http.fetch(PASSPORT + path + '?' + form(Object.assign(common, extra)), Object.assign({ headers, bucket: 'login', redirect: 'manual', timeoutMs: timeout(8 * SECOND, NAME) }, values ? { method: 'POST', body: form(values) } : {}))
   if (response.status === 429 || response.status === 403) throw coolDown('login', LIMITED)
   const answer = parseJSON(response.body)
@@ -978,10 +980,11 @@ const QR_TEXT = '用汽水音乐或抖音 App 扫码'
 
 function start(q) {
   if (q.method === 'paste') return { step: 'form', state: JSON.stringify({ way: 'paste' }), form: [{ key: 'cookie', label: 'Cookie 或 sessionid', type: 'secret', placeholder: 'sessionid=…; sid_guard=…' }] }
+  if (q.method === 'sms') return phoneForm()
   if (q.method !== 'qr') throw fail('unsupported', '不支持这种登录方式')
   register()
   const { answer, data, response } = passport('web/get_qrcode/', { query: NEXT })
-  if (needsPerson(data, response)) return failed(PERSON)
+  if (wantsPerson(answer, response)) return failed(cannot(answer, response))
   const token = text(data.token), image = text(data.qrcode)
   if (!token || !image) throw fail('unavailable', '取不到二维码（' + troubleOf(answer) + '），稍后再试，或者换成「粘贴 Cookie」')
   return {
@@ -990,8 +993,6 @@ function start(q) {
   }
 }
 
-const PERSON = '汽水音乐要求先做安全验证（滑块或短信），这里不能代做。' + USE_PASTE + '（代码 2046）'
-function needsPerson(data, response) { return int(data.error_code) === 2046 || wantsCheck(response) }
 function failed(message) { return { step: 'failed', message } }
 
 // troubleOf 写出对方的代码和说明，没有就写回答里有哪些字段。
@@ -1003,23 +1004,26 @@ function troubleOf(answer) {
 function poll(q) {
   const state = parseJSON(q.state) || {}
   if (state.way === 'paste') return pollPaste(q.input || {})
+  if (state.way === 'phone') return pollPhone(q.input || {})
+  if (state.way === 'code') return pollCode(state, q.input || {})
+  if (state.way === 'login') return loginBySms(state)
   if (state.way === 'check') return finish(state.cookies, state.from, int(state.tries))
   if (state.way !== 'qr') return failed('登录已经中断，请重新开始')
-  const { answer, data, response } = passport('web/check_qrconnect/', { cookies: state.cookies, values: Object.assign({ is_frontier: true, token: state.token }, NEXT) })
-  if (needsPerson(data, response)) return failed(PERSON)
-  if (int(data.error_code)) return failed('没有登录成功（' + troubleOf(answer) + '）。重新获取二维码再试一次，还不行，' + USE_PASTE)
+  const { answer, data, response } = passport('web/check_qrconnect/', { cookies: state.cookies, query: state.verified && { isResend: true }, values: Object.assign({ is_frontier: true, token: state.token }, state.verified, NEXT) })
   const cookies = merged(state.cookies, response), at = text(data.status).toLowerCase()
+  if (wantsPerson(answer, response)) return verify(answer, response, cookies, { way: 'qr', token: state.token, verified: state.verified })
+  if (int(data.error_code)) return failed('没有登录成功（' + troubleOf(answer) + '）。重新获取二维码再试一次，还不行，' + USE_PASTE)
   const waiting = message => ({ step: 'waiting', state: JSON.stringify(Object.assign({}, state, { cookies })), message, pollAfterMs: 2000 })
   if (/^(?:confirm(?:ed)?|3)$/.test(at) || data.session_cookie || data.auth || sessionOf(cookies)) return collect(data, cookies)
   if (/^(?:scan(?:ned)?|2)$/.test(at)) return waiting('已扫码，请在手机上确认')
-  if (/^(?:expired|4)$/.test(at)) return failed('二维码已过期，请重新获取')
+  if (/^(?:expired|4)$/.test(at)) return Object.assign(failed('二维码已过期，请重新获取'), state.verified ? {} : { expired: true })
   if (/^(?:refused|rejected|cancel(?:l?ed)?|5)$/.test(at)) return failed('手机上取消了登录')
   if (/^(?:new|waiting|1)$/.test(at)) return waiting(QR_TEXT)
   return waiting('还在等手机确认（状态：' + (at.slice(0, 20) || names(data)) + '）')
 }
 
 // collect 在确认以后把登录信息收齐。几个地方都可能给：Set-Cookie、session_cookie、auth.sessionid，或者要再打开一个地址。
-function collect(data, cookies) {
+function collect(data, cookies, done = '手机上确认了') {
   if (data.session_cookie) Object.assign(cookies, pairsOf(text(data.session_cookie)))
   if (data.auth && data.auth.sessionid) cookies.sessionid = text(data.auth.sessionid)
   let next = text(data.redirect_url)
@@ -1030,7 +1034,7 @@ function collect(data, cookies) {
     next = target ? url.resolve(next, target) : ''
   }
   const from = '回答里有：' + names(data) + '；Cookie 有：' + names(cookies)
-  if (!sessionOf(cookies)) return failed('手机上确认了，但是汽水音乐没有给登录信息（' + from + '）。' + USE_PASTE)
+  if (!sessionOf(cookies)) return failed(done + '，但是汽水音乐没有给登录信息（' + from + '）。' + USE_PASTE)
   return finish(cookies, from, 0)
 }
 
@@ -1194,6 +1198,199 @@ function status() {
     if (e.code === 'auth_expired') return { state: 'expired' }
     throw e
   }
+}
+
+// ---- 短信 ----
+//
+// 两处用到：手机号加短信登录；扫码确认以后，对方要求再验证一次短信。
+// - 只在用户填了 0（或交了手机号）并点按钮的那一次发，一分钟最多一次，发不出去不自动再试。
+// - 手机号和验证码只在 state 里，FYMS 把它放在内存，登录结束就没了。不写进 store、日志和说明。
+
+const SMS_GAP = MINUTE
+const SMS_WAY = 'mobile_sms_verify', WAYS = { face_verify: '刷脸', pwd_verify: '登录密码', mobile_up_sms_verify: '用手机发短信到指定号码', oauth_douyin_verify: '在抖音里确认', qr_code_verify: '再扫一次码', push_verify: '在手机上点确认' }
+const SEND = 'web/send_code/', CHECK_CODE = 'web/validate_code/', SMS_LOGIN = 'web/sms_login/'
+const SESSION_GONE = 1, TOO_OFTEN = 7
+const HOME = 'https://api.qishui.com'
+
+// hidden 是登录接口传手机号、验证码、短信用途的写法：每个字节异或 5，写成十六进制，同时带上 mix_mode。
+function hidden(value) { return Array.from(text(value), char => (char.charCodeAt(0) ^ 5).toString(16).padStart(2, '0')).join('') }
+
+// phoneOf 认 11 位大陆号码，和「+国家码 号码」。认不出返回空的。
+function phoneOf(typed) {
+  const value = text(typed).normalize('NFKC'), local = value.replace(/^(?:\+|00)86/, '').replace(/[\s-]/g, '')
+  if (/^1[3-9]\d{9}$/.test(local)) return '+86 ' + local
+  const [, code, rest] = /^\+([1-9]\d{0,2})[\s-]+([\d\s-]{5,16})$/.exec(value) || []
+  return code && code !== '86' ? '+' + code + ' ' + rest.replace(/[\s-]/g, '') : ''
+}
+// maskedPhone 只留前三位和后四位。对方给的多半已经带星号。
+function maskedPhone(value) {
+  const shown = text(value).replace(/^\+86\s*/, '').replace(/[^\d*+ ]/g, '').slice(0, 24)
+  return /\*/.test(shown) || !shown ? shown : shown.length < 8 ? '' : shown.slice(0, 3) + '****' + shown.slice(-4)
+}
+
+// saidOf 是对方的原话，去掉代码、网址和长数字：数字可能是手机号。
+function saidOf(data) {
+  const said = plain(data.description).replace(/https?:\/\/\S+/g, '').replace(/[（(]?(?:错误码|代码|code)\s*[:：=]?\s*\d+[)）]?/gi, '').replace(/\d{5,}/g, '…').replace(/[。，,\s]+$/, '').slice(0, 80)
+  return said ? '汽水音乐说：' + said : '汽水音乐没有说明原因'
+}
+
+// ---- 对方要求再验证一次 ----
+
+function wantsPerson(answer, response) {
+  const data = answer.data || {}
+  return int(data.error_code) === 2046 || !!text(data.captcha) || text(data.account_flow).toLowerCase() === 'verify' || wantsCheck(response)
+}
+
+// decisionOf 把验证要求收齐：可能在 data 里、外层，或者一个响应头里，有的再包一层，是 JSON 或 a=1&b=2 的文字。
+function headOf(response, name) { return text((response.headers || {})[Object.keys(response.headers || {}).find(one => one.toLowerCase() === name)]) }
+function decisionHead(response) {
+  const raw = headOf(response, 'x-tt-verify-passport-decision')
+  return parseJSON(raw) || parseJSON(decodeSafe(raw))
+}
+function decisionOf(answer, response) {
+  const sources = [answer.data, answer, decisionHead(response)]
+  const look = (value, name, depth) => {
+    if (typeof value === 'string') value = /^\s*[[{]/.test(value) ? parseJSON(value) : /^[\w.-]+=[^\s]*&/.test(value) ? query('?' + value) : undefined
+    if (!value || typeof value !== 'object' || depth > 4) return undefined
+    if (!Array.isArray(value) && value[name]) return value[name]
+    for (const one of Object.values(value)) { const found = look(one, name, depth + 1); if (found) return found }
+    return undefined
+  }
+  return name => { for (const source of sources) { const found = look(source, name, 0); if (found) return found } return undefined }
+}
+
+// flat 把 biz_params 换成一层的参数：可能是对象、JSON 文字，或者 a=1&b=2。
+function flat(value) {
+  const object = typeof value === 'string' ? parseJSON(value) || query('?' + value) : value
+  if (!object || typeof object !== 'object' || Array.isArray(object)) return {}
+  return Object.fromEntries(Object.entries(object).filter(([, one]) => one !== undefined && one !== null).map(([name, one]) => [name, typeof one === 'object' ? JSON.stringify(one) : String(one)]))
+}
+
+const CARRY = ['std_verify_flow_id', 'std_verify_scene', 'std_verify_template', 'std_verify_token', 'std_verify_type', 'passport_mfa_retry_tag']
+
+function waysIn(find) { return list(parseJSON(find('verify_ways')) || find('verify_ways')).filter(one => one && one.verify_way) }
+function namesOf(ways) { return ways.map(one => WAYS[one.verify_way] || (one.verify_way === SMS_WAY ? '短信' : '别的方式 ' + text(one.verify_way).slice(0, 30))).join('、') }
+// shapeOf 写出回答里有哪些字段，只有名字。对方的写法变了时，靠它才知道该改哪里。
+function shapeOf(answer, response) {
+  const keys = value => Object.keys(value || {}).slice(0, 40).join('、'), head = decisionHead(response)
+  return [keys(answer.data), '外层 ' + keys(answer), head && '验证头 ' + keys(head), headOf(response, 'bdturing-verify') && '滑块头'].filter(Boolean).join('；')
+}
+// cannot 说明为什么做不了。只有看到滑块的证据才说是滑块。
+function cannot(answer, response) {
+  const ways = waysIn(decisionOf(answer, response)), slider = text((answer.data || {}).captcha) || headOf(response, 'bdturing-verify')
+  if (ways.length && !ways.some(one => one.verify_way === SMS_WAY)) return '汽水音乐这次要求的验证是：' + namesOf(ways) + '，这里做不了。' + USE_PASTE + '（代码 2046）'
+  if (slider) return '汽水音乐要求拖滑块或点图。它的验证页只把结果交给官方客户端，这里收不到，所以做不了。过一会儿再扫码试一次，还不行，' + USE_PASTE
+  return '汽水音乐要求再验证一次，这一版没有认出要怎么验证（代码 2046；' + shapeOf(answer, response).slice(0, 300) + '）。请把这段话发给插件作者，里面没有登录信息。现在先' + USE_PASTE.replace(/^请/, '')
+}
+
+// verify 在对方要求验证时决定怎么办。能发短信就在这个窗口里继续，别的做不了，说清楚。
+// back 是验证完接着走的那一步：扫码的再问一次，手机号登录的再登一次。
+function verify(answer, response, cookies, back) {
+  const find = decisionOf(answer, response), ways = waysIn(find), wanted = namesOf(ways), uid = text(find('encrypt_uid'))
+  log('汽水音乐要求验证：' + (ways.map(one => text(one.verify_way).slice(0, 30)).join('、') || '没有写方式') + '；回答里有：' + shapeOf(answer, response))
+  if (back.verified) return failed('短信验证通过了，但是汽水音乐还要再验证' + (wanted ? '（' + wanted + '）' : '') + '。过一会儿再试，或者' + USE_PASTE)
+  const sms = ways.find(one => one.verify_way === SMS_WAY)
+  if (!uid || ways.length && !sms) return failed(cannot(answer, response))
+  const carry = { std_verify_way: SMS_WAY }
+  for (const name of CARRY) { const value = text(find(name)); if (value && value.length < 2000) carry[name] = value }
+  const state = { way: 'code', cookies, to: maskedPhone((sms || {}).mobile || find('mobile')), sent: false, back, biz: flat(find('biz_params')), carry, who: compact({ encrypt_uid: uid, verify_ticket: text((sms || {}).verify_ticket || find('verify_ticket')), type: hidden(int((sms || {}).act_type) || 22) }) }
+  if (JSON.stringify(state).length > 7000) state.cookies = Object.fromEntries(Object.entries(cookies).filter(([name]) => LOGIN_COOKIE.test(name)))
+  return codeForm(state)
+}
+
+// ---- 两张表单 ----
+
+function phoneForm(message) {
+  return compact({ step: 'form', state: JSON.stringify({ way: 'phone' }), message, form: [{ key: 'phone', label: '手机号', type: 'text', placeholder: '点「登录」后，会给它发一条短信' }] })
+}
+// codeForm 没发过时填 0 才发，发过以后填验证码，再填 0 是重发。
+function codeForm(state, message) {
+  const to = state.to || '账号绑定的手机'
+  const field = state.sent ? { label: '短信验证码（已发到 ' + to + '）', placeholder: '填短信里的数字。没收到，填 0 重发' } : { label: '还要短信验证，填 0 发到 ' + to, placeholder: '填 0，再点「登录」' }
+  return compact({ step: 'form', state: JSON.stringify(state), message, form: [Object.assign({ key: 'code', type: 'text' }, field)] })
+}
+
+function pollPhone(input) {
+  if (input.phone === undefined) return phoneForm()
+  const phone = phoneOf(input.phone)
+  if (!phone) return phoneForm('手机号不对。大陆号码填 11 位，别的地区写成「+852 号码」')
+  register()
+  return sendCode({ way: 'code', cookies: {}, to: maskedPhone(phone), sent: false, who: { mobile: hidden(phone), type: hidden(24) } })
+}
+
+function pollCode(state, input) {
+  if (input.code === undefined) return codeForm(state)
+  const typed = text(input.code).normalize('NFKC').replace(/\s/g, '')
+  if (typed === '0') return sendCode(state)
+  if (!state.sent) return codeForm(state, '短信还没有发。填 0，再点「登录」，就会发')
+  if (!/^\d{4,8}$/.test(typed)) return codeForm(state, '验证码是短信里的那几位数字')
+  return state.back ? checkCode(state, typed) : loginBySms({ way: 'login', cookies: state.cookies, to: state.to, values: { mobile: state.who.mobile, code: hidden(typed) } }, state)
+}
+
+// passportSms 问一次。values 都已经是要发的样子。
+function passportSms(path, values, cookies, extra) {
+  const got = passport(path, { cookies, query: extra, values: Object.assign({ mix_mode: 1, fixed_mix_mode: 1 }, values) }), code = int(got.data.error_code || got.answer.error_code)
+  merged(cookies, got.response)
+  const good = !code && /^(?:success|ok)?$/i.test(text(got.answer.message))
+  if (!good) log('汽水音乐短信：' + path + ' 没有成功，代码 ' + code)
+  return Object.assign(got, { code, good })
+}
+
+// ---- 发短信 ----
+
+// 没有连上，请求肯定没有到对方那里。别的错误说不准，可能已经发了。
+function neverSent(e) { return e.code === 'rate_limited' || ['dns_failed', 'connect_failed', 'host_not_allowed', 'lan_blocked', 'rate_limited'].includes(e.reason) }
+
+function sendCode(state) {
+  const again = message => state.sent || state.back ? codeForm(state, message) : phoneForm(message)
+  const until = int((store.get('sms') || {}).until), wait = Math.ceil((until - Date.now()) / SECOND)
+  if (wait > 0) return again('一分钟只能发一次，再等 ' + wait + ' 秒')
+  const gap = ms => store.set('sms', { until: Date.now() + ms }, Math.ceil(ms / SECOND)) // 先记下再发：发到一半断了，也算发过
+  gap(SMS_GAP)
+  let got
+  try { got = passportSms(SEND, Object.assign({ is6Digits: 1 }, state.carry, state.back && { copywriting_key: 'qr_connect', ies_safety_diversion_tag: 'mfa' }, state.who), state.cookies) } catch (e) {
+    if (neverSent(e)) return again('短信没有发出去：' + e.message)
+    state.sent = true
+    return codeForm(state, '没有等到汽水音乐的回应，短信可能已经发了。收到就填；一分钟后还没有，填 0 重发')
+  }
+  if (got.good) {
+    gap(Math.min(Math.max(int(got.data.retry_time) * SECOND, SMS_GAP), 10 * MINUTE))
+    const to = maskedPhone(got.data.mobile)
+    if (/\*/.test(to)) state.to = to
+    state.sent = true
+    return codeForm(state)
+  }
+  if (wantsPerson(got.answer, got.response)) return failed('短信没有发出去。' + cannot(got.answer, got.response))
+  if (state.back && got.code === SESSION_GONE) return failed('这次登录已经过期，请重新扫码')
+  if (!state.back && got.code === TOO_OFTEN) return failed('短信没有发出去。' + saidOf(got.data) + '。第一次发就这样，多半是它不让服务器用手机号登录。请换成「扫码」：在手机上确认以后，它要短信验证时，也是在这个窗口里发、填。')
+  return again('短信没有发出去。' + saidOf(got.data))
+}
+
+// ---- 填验证码 ----
+
+// checkCode 核对二次验证的短信。通过后不在这一次里接着登录：下一次再问，断网时 FYMS 会自己接着问，不用重新收短信。
+function checkCode(state, typed) {
+  let got
+  try { got = passportSms(CHECK_CODE, Object.assign({}, state.carry, state.who, { code: hidden(typed) }), state.cookies) } catch (e) { return codeForm(state, e.message + '。请再填一次') }
+  if (!got.good) {
+    if (got.code === SESSION_GONE) return failed('这次登录已经过期，请重新开始')
+    return codeForm(state, saidOf(got.data))
+  }
+  const verified = Object.assign({}, state.biz, state.carry)
+  return { step: 'waiting', state: JSON.stringify(Object.assign({}, state.back, { cookies: state.cookies, verified })), message: '验证通过，正在登录', pollAfterMs: 1000 }
+}
+
+// loginBySms 用手机号和验证码登录。form 是填验证码的那张表单，不对时退回去；验证过第二次短信再来的没有。
+function loginBySms(state, form) {
+  const { cookies, values, verified } = state
+  let got
+  try { got = passportSms(SMS_LOGIN, Object.assign({ service: HOME }, NEXT, verified, values), cookies, verified && { isResend: true }) } catch (e) {
+    if (form) return codeForm(form, e.message + '。请再填一次')
+    throw e
+  }
+  if (wantsPerson(got.answer, got.response)) return verify(got.answer, got.response, cookies, { way: 'login', to: state.to, values, verified })
+  if (!got.good) return form && got.code !== SESSION_GONE ? codeForm(form, saidOf(got.data)) : failed('没有登录成功。' + saidOf(got.data) + '。请换成「扫码」')
+  return collect(got.data, cookies, '验证码对了')
 }
 
 // 各种内容能存多久，单位毫秒。

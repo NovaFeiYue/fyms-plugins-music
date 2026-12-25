@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.qishui",
   "name": "汽水音乐",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录是测试版，会员歌按账号的权限放",
   "author": "FYMS",
   "homepage": "https://www.qishui.com",
