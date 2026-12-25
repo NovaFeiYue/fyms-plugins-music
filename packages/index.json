@@ -7,7 +7,21 @@
       "name": "Audius",
       "description": "听独立音乐人的歌：搜索、热门榜、歌单和整首播放，不用登录",
       "author": "FYMS",
+      "icon": "icons/fyms.audius-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 23385,
+          "urls": [
+            "fyms.audius-0.1.1.fyp"
+          ],
+          "sha256": "30d59dc3d7e3de216a5729c548f4aaf023e587c0ae08441e019a0c865318b4ac",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.2",
@@ -25,7 +39,21 @@
       "name": "Internet Archive",
       "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
       "author": "FYMS",
+      "icon": "icons/fyms.internet-archive-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 24996,
+          "urls": [
+            "fyms.internet-archive-0.1.1.fyp"
+          ],
+          "sha256": "19533414acaef6ca687ec268147cc2bc858b715cc79e430057b4a33af1ba6e45",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.2",
@@ -43,7 +71,22 @@
       "name": "酷狗音乐",
       "description": "测试版。搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
+      "icon": "icons/fyms.kugou-0.1.3.png",
+      "provides": [
+        "music",
+        "account"
+      ],
       "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.2",
+          "size": 106549,
+          "urls": [
+            "fyms.kugou-0.1.3.fyp"
+          ],
+          "sha256": "9bf27a5dc3cf79343fbba5d4d8340dffa49f5a38299935f24d040db81e90a34e",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
@@ -81,7 +124,21 @@
       "name": "LRCLIB 歌词",
       "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
       "author": "FYMS",
+      "icon": "icons/fyms.lrclib-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.3",
+          "size": 15580,
+          "urls": [
+            "fyms.lrclib-0.1.1.fyp"
+          ],
+          "sha256": "c8b61edbb9978b6420998bfb629693fa79339e5b937f6c4ec8346de7b92d8ecf",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.3",
@@ -99,7 +156,22 @@
       "name": "网易云音乐",
       "description": "测试版。搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
       "author": "FYMS",
+      "icon": "icons/fyms.netease-0.1.1.png",
+      "provides": [
+        "music",
+        "account"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 56022,
+          "urls": [
+            "fyms.netease-0.1.1.fyp"
+          ],
+          "sha256": "d0b3b887ebbb0a4df80b1911969f4297868a7aa85a135c88c4306d7c194904ee",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.2",
@@ -117,7 +189,22 @@
       "name": "网易云歌单导入",
       "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
+      "icon": "icons/fyms.netease-link-0.1.2.png",
+      "provides": [
+        "music"
+      ],
+      "replacedBy": "fyms.netease",
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 12635,
+          "urls": [
+            "fyms.netease-link-0.1.2.fyp"
+          ],
+          "sha256": "35d243ab810521900b4588b0a4658c7e1c504ffda763978fa6b9357a676a09a5",
+          "changelog": "- 已经并入「网易云音乐」插件。装好它以后，这个就可以卸载，导入过的歌单照常更新。\n- 加了图标。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
@@ -135,7 +222,21 @@
       "name": "国外歌单导入",
       "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
+      "icon": "icons/fyms.playlist-link-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.3",
+          "size": 27591,
+          "urls": [
+            "fyms.playlist-link-0.1.1.fyp"
+          ],
+          "sha256": "3a20cc3f7e6c84668b68b38b720a0328dd6037d80d119fd2ee3b3faa2ee084ca",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.3",
@@ -153,7 +254,21 @@
       "name": "汽水音乐",
       "description": "搜索、榜单、歌单、逐字歌词，不用登录就能放免费的歌",
       "author": "FYMS",
+      "icon": "icons/fyms.qishui-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 45673,
+          "urls": [
+            "fyms.qishui-0.1.1.fyp"
+          ],
+          "sha256": "597fae973ff119dceaa4ffd3ee3546ab8ea004518e6e78e19f880ecba3388405",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.2",
@@ -171,7 +286,22 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
+      "icon": "icons/fyms.qqmusic-0.1.4.png",
+      "provides": [
+        "music",
+        "account"
+      ],
       "versions": [
+        {
+          "version": "0.1.4",
+          "host": ">=1.2",
+          "size": 118842,
+          "urls": [
+            "fyms.qqmusic-0.1.4.fyp"
+          ],
+          "sha256": "f297c593fff09bae513e8324de28ec4d5864a55b9160047dd28df581b7a47b39",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.3",
           "host": ">=1.2",
@@ -189,7 +319,21 @@
       "name": "YouTube Music",
       "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
       "author": "FYMS",
+      "icon": "icons/fyms.ytmusic-0.1.1.png",
+      "provides": [
+        "music"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 54139,
+          "urls": [
+            "fyms.ytmusic-0.1.1.fyp"
+          ],
+          "sha256": "04602bd8171e13b41d97d2d459a13004f492ca6e1c3df6b1e67c9e6748ef4629",
+          "changelog": "- 加了图标，功能没有变化。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.2",
