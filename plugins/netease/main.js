@@ -130,6 +130,7 @@ function track(song) {
     album: text(album.name) ? compact({ id: int(album.id) > 0 ? String(album.id) : '', title: text(album.name), cover: cover(album.picUrl) }) : undefined,
     cover: cover(album.picUrl), durationMs: int(song.dt || song.duration) || undefined, trackNo: int(song.no) || undefined, discNo: int(song.cd || song.disc) || undefined,
     releaseDate: day(song.publishTime), tiers: LEVELS.filter((one, i) => qualities[i]).map(one => one.tier).reverse(), access: ACCESS[song.fee],
+    mv: int(song.mv || song.mvid) > 0 ? String(int(song.mv || song.mvid)) : undefined,
     hint: JSON.stringify({ f: int(song.fee), q: qualities }), // 有哪几档、各多大，放歌时给页面列出来
   })
 }
@@ -156,8 +157,16 @@ function playlist(item, type) {
     updatedAt: int(item.trackUpdateTime || item.updateTime) || undefined,
   })
 }
+// mv 认三种写法：搜索的 cover，歌手页的 imgurl16v9，详情的 cover。
+function mv(item) {
+  const singers = list(item.artists).length ? item.artists : item.artist ? [item.artist] : [{ id: item.artistId, name: item.artistName }]
+  return compact({
+    ref: { type: 'mv', id: String(item.id) }, title: text(item.name), artists: credits(singers), cover: https(item.cover || item.imgurl16v9 || item.imgurl) ? { url: https(item.cover || item.imgurl16v9 || item.imgurl) + '?param=640y360' } : undefined,
+    durationMs: int(item.duration) || undefined, releaseDate: /^\d{4}-\d{2}-\d{2}/.test(text(item.publishTime)) ? text(item.publishTime).slice(0, 10) : undefined, playCount: int(item.playCount) || undefined,
+  })
+}
 const some = make => items => list(items).filter(item => item && int(item.id) && text(item.name)).map(item => make(item))
-const albums = some(album), artists = some(artist), playlists = some(playlist)
+const albums = some(album), artists = some(artist), playlists = some(playlist), mvs = some(mv)
 
 // ---- 分页 ----
 
@@ -175,7 +184,7 @@ function slice(items, q) {
 
 // ---- 搜索 ----
 
-const KINDS = { track: [1, 'songs', 'songCount', tracks], lyric: [1006, 'songs', 'songCount', tracks], album: [10, 'albums', 'albumCount', albums], artist: [100, 'artists', 'artistCount', artists], playlist: [1000, 'playlists', 'playlistCount', playlists] }
+const KINDS = { track: [1, 'songs', 'songCount', tracks], lyric: [1006, 'songs', 'songCount', tracks], album: [10, 'albums', 'albumCount', albums], artist: [100, 'artists', 'artistCount', artists], playlist: [1000, 'playlists', 'playlistCount', playlists], mv: [1004, 'mvs', 'mvCount', mvs] }
 
 function look(words, type, limit, offset) {
   return ask('/cloudsearch/pc', { s: words, type, limit, offset, total: true }).result || {}
@@ -253,6 +262,7 @@ function get(q) {
     case 'album': return album(whole(ask('/v1/album/' + int(id), {}).album))
     case 'artist': return artist(whole(ask('/v1/artist/' + int(id), {}).artist))
     case 'playlist': case 'chart': return playlist(headOf(id, q.ref.type), q.ref.type)
+    case 'mv': return mv(mvInfo(id))
   }
   throw fail('unsupported', '不支持这种内容')
 }
@@ -279,6 +289,10 @@ function children(q) {
     case 'artist albums': {
       const got = ask('/artist/albums/' + id, { limit, offset, total: true })
       return paged(albums(rowsOf(got, 'hotAlbums')), q, got.hotAlbums.length, int(got.artist && got.artist.albumSize), !!got.more)
+    }
+    case 'artist mvs': {
+      const got = ask('/artist/mvs', { artistId: id, limit, offset, total: true })
+      return paged(mvs(rowsOf(got, 'mvs')), q, got.mvs.length, 0, !!got.hasMore)
     }
     case 'artist similar': return { items: signedIn ? artists(ask('/discovery/simiArtist', { artistid: id }, { account: true }).artists) : [] } // 不登录不给
     case 'track similar': return { items: tracks(ask('/v1/discovery/simiSong', { songid: id, limit, offset: 0 }).songs) }
@@ -480,6 +494,40 @@ function variantOf(row, [container, codec]) {
     cache: trial ? undefined : { store: 'disk', maxAgeSec: 30 * DAY / SECOND },
   })
 }
+
+// ---- MV ----
+
+const MV_LABELS = { 240: '流畅', 480: '标清', 720: '高清', 1080: '蓝光' }
+
+// mvInfo：真的没有，和不让这个地区看，上游都答 404，分不清。
+function mvInfo(id) {
+  try { return whole(ask('/v1/mv/detail', { id: int(id) }).data) } catch (e) {
+    throw e.code === 'not_found' ? fail('not_found', '这个 MV 已经下架，或者不让服务器所在的地区看') : e
+  }
+}
+
+function resolveMv(q) {
+  const id = int(q.ref.id), excluded = list(q.exclude)
+  let info
+  try { info = mvInfo(id) } catch (e) {
+    if (e.code !== 'not_found') throw e
+    return { variants: [], denied: { reason: 'region', message: MV_REGION_HELP } }
+  }
+  const all = rowsOf(info, 'brs').map(one => ({ height: int(one.br), size: int(one.size) || undefined })).filter(one => one.height).sort((a, b) => b.height - a.height)
+  const available = all.map(({ height, size }) => compact({ height, label: MV_LABELS[height], size }))
+  const usable = all.filter(one => !excluded.includes('mp4_' + one.height))
+  const wanted = usable.find(one => one.height <= int(q.height)) || usable[usable.length - 1]
+  if (!wanted) return { variants: [], available, denied: { reason: 'other' } }
+  // 没有权限时上游不报错，直接给低一档的，所以清晰度以它答的为准。
+  const got = ask('/song/enhance/play/mv/url', { id, r: wanted.height }, { account: true, bucket: 'play' }).data || {}
+  if (!text(got.url)) return { variants: [], available, denied: int(got.mvFee || got.fee) ? { reason: 'vip', message: '这个 MV 要网易云音乐的会员' } : { reason: 'region', message: MV_REGION_HELP } }
+  const height = int(got.r) || wanted.height
+  return { available, variants: [compact({
+    key: 'mp4_' + wanted.height, height, label: MV_LABELS[height], url: https(got.url), codec: 'h264', size: int(got.size) || undefined,
+    expiresAt: Date.now() + Math.max((int(got.expi) || 3600) * SECOND - MINUTE, MINUTE),
+  })] }
+}
+const MV_REGION_HELP = '网易云音乐不让服务器所在的地区放这个 MV。服务器在海外时，要在插件设置的「代理」里填一个中国大陆的代理'
 
 // ---- 歌词 ----
 
@@ -750,9 +798,9 @@ function status() {
 
 // 各种内容能存多久，单位秒。没写的由 FYMS 定。
 const LASTING = {
-  search: 600, suggest: 600, hot: 600, match: 86400, getTracks: 86400, lyrics: 30 * 86400, parseLink: 0, resolve: 0,
-  'get track': 86400, 'get album': 86400, 'get artist': 21600, 'get playlist': 1800, 'get chart': 1800,
-  'album tracks': 86400, 'artist tracks': 21600, 'artist albums': 21600, 'artist similar': 86400, 'playlist tracks': 1800, 'chart tracks': 1800, 'track similar': 3600, 'track playlists': 3600,
+  search: 600, suggest: 600, hot: 600, match: 86400, getTracks: 86400, lyrics: 30 * 86400, parseLink: 0, resolve: 0, resolveMv: 0,
+  'get track': 86400, 'get album': 86400, 'get artist': 21600, 'get playlist': 1800, 'get chart': 1800, 'get mv': 86400,
+  'album tracks': 86400, 'artist tracks': 21600, 'artist albums': 21600, 'artist similar': 86400, 'artist mvs': 21600, 'playlist tracks': 1800, 'chart tracks': 1800, 'track similar': 3600, 'track playlists': 3600,
   home: 1800, charts: 1800, playlists: 3600, artists: 86400, albums: 21600, tracks: 21600,
   'my.daily': 1800, 'my.radio': 0, 'my.liked': 300, 'my.playlists': 300, 'my.albums': 300, 'my.artists': 300,
 }
@@ -789,7 +837,7 @@ function test() {
 
 definePlugin({
   music: methodsOf({
-    search, suggest, hot, get, getTracks, children, browse, resolve, lyrics, match, parseLink,
+    search, suggest, hot, get, getTracks, children, browse, resolve, resolveMv, lyrics, match, parseLink,
     favorite, isFavorite, playlistCreate, playlistDelete, playlistAdd: q => editList(q, 'add'), playlistRemove: q => editList(q, 'del'),
   }),
   account: methodsOf({ methods, start, poll, refresh, status }),

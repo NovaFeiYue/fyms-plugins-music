@@ -548,7 +548,7 @@ function track(song, extra) {
     durationMs: int(song.interval) * SECOND || undefined,
     trackNo: int(song.index_album) || undefined, discNo: int(song.index_album) ? int(song.index_cd) + 1 : undefined,
     releaseDate: dateOf(song.time_public || album.time_public),
-    language: LANGUAGES[song.language], tiers: tiersOf(file), access: accessOf(song), hint: hintOf(song),
+    language: LANGUAGES[song.language], tiers: tiersOf(file), access: accessOf(song), hint: hintOf(song), mv: text(song.mv && song.mv.vid),
   }, extra))
 }
 function tracks(songs, extra) { return list(songs).map(song => track(song.songInfo || song.track || song, extra)).filter(Boolean) }
@@ -671,8 +671,8 @@ function beijing(value) {
 
 // ---- 搜索 ----
 
-const SEARCH_TYPES = { track: 0, artist: 1, album: 2, playlist: 3, lyric: 7 }
-const SEARCH_FIELDS = { track: 'item_song', artist: 'singer', album: 'item_album', playlist: 'item_songlist', lyric: 'item_song' }
+const SEARCH_TYPES = { track: 0, artist: 1, album: 2, playlist: 3, mv: 4, lyric: 7 }
+const SEARCH_FIELDS = { track: 'item_song', artist: 'singer', album: 'item_album', playlist: 'item_songlist', mv: 'item_mv', lyric: 'item_song' }
 const SEARCH_MAX = 50 // 上游 60 条正常，100 条返回空
 
 // searchRequest 用手机版的搜索接口。桌面身份不需要设备标识，字段也够用。
@@ -733,6 +733,9 @@ function searchItems(data, type, keyword) {
     case 'album': return rows.map(row => album({
       mid: row.albummid, title: row.name, date: row.publish_date, count: row.song_num,
       artists: list(row.singer_list).length ? credits(row.singer_list) : [{ name: plain(row.singer) }],
+    })).filter(Boolean)
+    case 'mv': return rows.map(row => mv({
+      vid: row.vid, title: row.mvname, artists: mvSingers(row.singername, row.singermid), cover: row.pic, seconds: row.duration, date: dateOf(row.publish_date), plays: row.play_count, message: row.msg,
     })).filter(Boolean)
     default: return rows.map(row => playlist({
       id: row.dissid, title: row.dissname, covers: [row.logo], owner: row.nickname, description: row.subhead,
@@ -846,15 +849,16 @@ function knownTrack(ref, hint, fields) {
   return Object.assign(readHint(hintOf(song)), { fresh: hintOf(song) })
 }
 
-const GETTERS = { track: getTrack, album: getAlbum, artist: getArtist, playlist: getPlaylist, chart: getChart, radio: getRadio }
+const GETTERS = { track: getTrack, album: getAlbum, artist: getArtist, playlist: getPlaylist, chart: getChart, radio: getRadio, mv: getMv }
 function get(q) {
   const getter = GETTERS[q.ref && q.ref.type]
   if (!getter) throw fail('unsupported', '不支持这种内容')
   return getter(q.ref, q.hint)
 }
 
+// 登录过就用账号查：从海外匿名问时，上游会把 MV 的编号和付费标记抹掉。
 function getTrack(ref) {
-  const answer = ask({ req: ['music.pf_song_detail_svr', 'get_song_detail_yqq', { song_mid: ref.id }] }).req
+  const answer = ask({ req: ['music.pf_song_detail_svr', 'get_song_detail_yqq', { song_mid: ref.id }] }, mineIfAny()).req
   if (int(answer.code) === 404) throw fail('not_found', '这首歌已经下架')
   const data = need(answer), song = data.track_info
   const found = track(song)
@@ -962,7 +966,7 @@ function getRadio(ref) {
 const RELATIONS = {
   'album.tracks': albumTracks, 'artist.tracks': artistTracks, 'artist.albums': artistAlbums, 'artist.similar': similarArtists,
   'playlist.tracks': playlistTracks, 'chart.tracks': chartTracks, 'radio.tracks': radioTracks,
-  'track.similar': similarTracks, 'track.versions': trackVersions, 'track.playlists': trackPlaylists,
+  'artist.mvs': artistMvs, 'track.similar': similarTracks, 'track.versions': trackVersions, 'track.playlists': trackPlaylists,
 }
 function children(q) {
   const ref = q.ref || {}
@@ -1424,6 +1428,96 @@ function deniedReason(granted, song, ref) {
   if (access === 'vip') return { reason: 'vip', message: '这首歌要开通 QQ 音乐会员才能听' }
   if (access === 'paid') return { reason: 'purchase', message: '这首歌要在 QQ 音乐单独购买才能听' }
   return { reason: 'other', message: 'QQ 音乐没有给出这首歌的播放地址，可能是版权或地区限制' }
+}
+
+// ---- MV ----
+//
+// 不登录也能放，但从海外匿名问时，有版权限制的放不了；登录以后多半可以。
+
+const MV_HEIGHTS = { 10: 360, 20: 480, 30: 720, 40: 1080 } // 上游的 filetype → 画面高度
+const MV_LABELS = { 360: '流畅', 480: '标清', 720: '高清', 1080: '蓝光' }
+const MV_FIELDS = ['vid', 'cover_pic', 'duration', 'singers', 'name', 'playcnt', 'pubdate', 'code', 'msg']
+
+// mineIfAny 登录过就带上账号，没登录就匿名问。
+function mineIfAny(options) {
+  if (signedIn) usedAccount = true
+  return Object.assign({}, options, signedIn ? MINE : {})
+}
+
+// mv：message 是上游说放不了的原因。匿名时放不了的，登录以后可能可以，所以登录过就不看它。
+function mv(fields) {
+  if (!text(fields.vid)) return null
+  return compact({
+    ref: { type: 'mv', id: text(fields.vid) }, title: plain(fields.title), artists: list(fields.artists), cover: picture(fields.cover),
+    durationMs: int(fields.seconds) * SECOND || undefined, releaseDate: fields.date, playCount: int(fields.plays) || undefined,
+    access: text(fields.message) && !signedIn ? 'unavailable' : undefined,
+  })
+}
+
+// mvSingers 把「甲/乙」分开。名字后面括号里的是译名。只有一位时才知道编号是他的。
+function mvSingers(names, mid) {
+  const singers = plain(names).split('/').map(name => name.trim()).filter(Boolean)
+  return singers.map(name => {
+    const [, short, alias] = /^(.+?)\s*[(（]([^()（）]+)[)）]$/.exec(name) || [0, name, '']
+    return compact({ id: singers.length === 1 ? text(mid) : '', name: short, aliases: alias ? [alias] : [] })
+  })
+}
+
+// mvDetails 一次查一批，编号 → 资料。
+function mvDetails(vids) {
+  if (!vids.length) return {}
+  const rows = askOne('video.VideoDataServer', 'get_video_info_batch', { vidlist: vids, required: MV_FIELDS }, mineIfAny())
+  if (!vids.some(vid => rows[vid])) throw incomplete()
+  const found = {}
+  for (const vid of vids) {
+    const row = rows[vid]
+    if (!row || !text(row.name)) continue
+    found[vid] = mv({
+      vid, title: row.name, artists: credits(row.singers), cover: row.cover_pic, seconds: row.duration, plays: row.playcnt, message: row.msg,
+      date: int(row.pubdate) ? new Date((int(row.pubdate) + 8 * 3600) * SECOND).toISOString().slice(0, 10) : undefined,
+    })
+  }
+  return found
+}
+
+function getMv(ref) {
+  const found = mvDetails([ref.id])[ref.id]
+  if (!found) throw fail('not_found', '这个 MV 已经下架')
+  return found
+}
+
+// artistMvs：列表里没有歌手和能不能放，所以拿编号再查一次。
+function artistMvs(ref, q) {
+  const begin = int(q.cursor), size = clamp(q.limit, 1, 40)
+  const data = askOne('MvService.MvInfoProServer', 'GetSingerMvList', { singermid: ref.id, count: size, start: begin, order: 1 })
+  const total = countOf(data, 'total'), rows = rowsOf(data, 'list', total), vids = rows.map(row => text(row.vid)).filter(Boolean)
+  const details = mvDetails(vids)
+  return paged(vids.map(vid => details[vid]).filter(Boolean), begin, rows.length, total)
+}
+
+function resolveMv(q) {
+  const vid = text(q.ref && q.ref.id), excluded = new Set(list(q.exclude).map(text))
+  const data = askOne('music.stream.MvUrlProxy', 'GetMvUrls', {
+    vids: [vid], request_type: 10003, guid: device().guid, videoformat: 1, format: 264, dolby: 0, use_new_domain: 1, use_ipv6: 0,
+  }, mineIfAny({ bucket: 'play' }))
+  const files = rowsOf(data[vid], 'mp4').map(file => {
+    const addresses = list(file.freeflow_url).map(text).filter(Boolean), height = MV_HEIGHTS[int(file.filetype)]
+    return {
+      key: 'mp4_' + height, height, label: MV_LABELS[height], url: addresses.find(address => /^https:/i.test(address)) || addresses[0],
+      codec: 'h264', size: int(file.fileSize) || undefined, expiresAt: Date.now() + (int(file.expire) || 7200) * SECOND,
+    }
+  }).filter(file => file.height && file.url).sort((a, b) => b.height - a.height)
+  if (!files.length) {
+    const more = signedIn ? '' : '。登录 QQ 音乐账号以后多半可以'
+    return { variants: [], denied: { reason: signedIn ? 'region' : 'account', message: 'QQ 音乐没有给出这个 MV 的地址，可能是版权或地区限制' + more } }
+  }
+  const usable = files.filter(file => !excluded.has(file.key))
+  const fitting = usable.filter(file => file.height <= int(q.height))
+  return {
+    variants: fitting.length ? fitting : usable.slice(-1),
+    available: files.map(({ height, label, size }) => compact({ height, label, size })),
+    denied: usable.length ? undefined : { reason: 'other' },
+  }
 }
 
 // ---- 歌词 ----
@@ -2006,7 +2100,7 @@ const CACHE = {
   search: 600, searchAll: 600, suggest: 600, hot: 600, match: DAY / SECOND, get: DAY / SECOND, getTracks: DAY / SECOND, lyrics: 30 * DAY / SECOND,
 }
 const LASTING = {
-  'album.tracks': DAY, 'artist.tracks': 6 * HOUR, 'artist.albums': 6 * HOUR, 'artist.similar': DAY, 'playlist.tracks': HOUR, 'chart.tracks': 30 * MINUTE,
+  'artist.mvs': 6 * HOUR, 'album.tracks': DAY, 'artist.tracks': 6 * HOUR, 'artist.albums': 6 * HOUR, 'artist.similar': DAY, 'playlist.tracks': HOUR, 'chart.tracks': 30 * MINUTE,
   'radio.tracks': 0, 'track.similar': HOUR, 'track.versions': DAY, 'track.playlists': HOUR,
   home: HOUR, charts: 30 * MINUTE, playlists: HOUR, artists: DAY, albums: 6 * HOUR, tracks: 6 * HOUR, radios: 6 * HOUR,
   'my.liked': 5 * MINUTE, 'my.playlists': 5 * MINUTE, 'my.albums': 5 * MINUTE, 'my.artists': 5 * MINUTE, 'my.radio': 0,
@@ -2045,7 +2139,7 @@ function methodsOf(table) { return Object.fromEntries(Object.entries(table).map(
 
 definePlugin({
   music: methodsOf({
-    search, searchAll, suggest, hot, get, getTracks, children, browse, resolve, lyrics, match, parseLink,
+    search, searchAll, suggest, hot, get, getTracks, children, browse, resolve, resolveMv, lyrics, match, parseLink,
     favorite, isFavorite, playlistCreate, playlistDelete, playlistAdd, playlistRemove,
   }),
   account: methodsOf({ methods, start, poll, refresh, status }),

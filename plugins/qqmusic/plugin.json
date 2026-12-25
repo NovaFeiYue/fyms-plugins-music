@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.qqmusic",
   "name": "QQ 音乐",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
   "author": "FYMS",
   "homepage": "https://y.qq.com",
@@ -31,7 +31,8 @@
           { "node": "my.artists", "label": "关注的歌手", "auth": "required" },
           { "node": "my.radio", "label": "猜你喜欢", "auth": "required" }
         ],
-        "auth": { "resolve": "optional", "search": "optional", "searchAll": "optional", "match": "optional" },
+        "auth": { "resolve": "optional", "search": "optional", "searchAll": "optional", "match": "optional", "get": "optional" },
+        "mv": { "search": true, "auth": "optional" },
         "write": [
           "favorite.track", "favorite.album", "favorite.artist", "favorite.playlist",
           "playlist.create", "playlist.delete", "playlist.add", "playlist.remove"
@@ -47,6 +48,7 @@
     "http": [
       { "hosts": ["y.qq.com", "*.y.qq.com"], "reason": "查询歌曲、歌单和歌词，取歌单封面" },
       { "hosts": ["*.stream.qqmusic.qq.com"], "reason": "取歌曲文件" },
+      { "hosts": ["*.music.tc.qq.com"], "reason": "取 MV 的视频文件" },
       { "hosts": ["y.gtimg.cn"], "reason": "取专辑封面和歌手头像" },
       { "hosts": ["*.qlogo.cn"], "reason": "显示登录账号的头像" },
       { "hosts": ["api.tencentmusic.com"], "reason": "申请手机 App 身份要用的设备标识" },
