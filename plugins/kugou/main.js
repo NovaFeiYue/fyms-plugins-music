@@ -192,7 +192,8 @@ function cacheFor(name, q, data) {
   if (name === 'lyrics' && !data.documents.length && !data.instrumental) seconds = NO_LYRIC_SECONDS
   if (name === 'search' && !data.items.length) seconds = EMPTY_SECONDS
   if (!seconds || warning) return { store: 'none' } // 不全的不存
-  return { store: 'disk', maxAgeSec: seconds, scope: name === 'browse' && q.node.startsWith('my.') ? 'account' : 'instance' }
+  const personal = name === 'browse' && q.node.startsWith('my.') || client === LITE && q.ref && q.ref.type === 'playlist'
+  return { store: 'disk', maxAgeSec: seconds, scope: personal ? 'account' : 'instance' }
 }
 
 // method 包一层：记下 ctx，把结果装进返回的外壳，写上能存多久。
@@ -200,6 +201,7 @@ function method(name, run) {
   return (q, ctx) => {
     call = ctx || {}
     const args = q || {}
+    selectClient(signedIn && signedIn.platform)
     const data = run(args)
     const result = { ok: true, data: data === undefined ? null : data }
     const cache = cacheFor(name, args, data)
@@ -229,6 +231,20 @@ const NAME = '酷狗音乐', LIMITED = '酷狗音乐暂时不回应这类请求�
 // 平时用只读的 credential；登录过程中会换成刚拿到的那份。
 let signedIn = typeof credential === 'undefined' ? null : credential
 
+// 版本跟着登录流程和凭据走。旧凭据没有 platform，仍用正式版。
+const STANDARD = { id: APP_ID, version: APP_VERSION, salt: APP_SALT, playSalt: PLAY_SALT, modulus: RSA_MODULUS, name: '酷狗音乐' }
+const LITE = {
+  id: 3116, version: 11440, name: '酷狗概念版',
+  salt: 'LnT6xpN3khm36zse0QzvmgTZ3waWdRSA', playSalt: '185672dd44712f60bb1736df5a377e82',
+  modulus: 'c40a2d0da76511f3bb1cc2bbd3afbd8bea83b4d6b05b6c13eb8920c53f1af7679b32ba0d0edb843240ef1b836efed3ee240734c14c1399fd6594d16af22f52525d14d72e0155c6dcc8638d4f7bb94f3a0b1f4c29f991972f2a160a25eb0a9e724336be7f69bbd319ffab1c6dd8470b021dc434f3faba89f4a2a01b33bdbdd08b',
+}
+let client = STANDARD
+function selectClient(platform) {
+  client = platform === 'lite' ? LITE : STANDARD
+  deviceNow = null
+}
+function deviceKey(key) { return client === LITE ? 'lite:' + key : key }
+
 // ask 发一次请求，返回解析好的内容，返回码不正常时抛错。
 // options：query、body（对象）、router、tid（kg-tid）、base、web（网页的签名）、bare（不加公共参数）、
 // login（带账号）、bucket（限速桶）、codes（这些返回码不抛错，由调用的地方处理）。
@@ -252,10 +268,10 @@ function codeOf(answer) { return int(answer.error_code || answer.errcode || answ
 function send(path, options) {
   const { query: extra, body, router, tid, base = GATEWAY, web = false, bare = false, login = false, bucket = 'default', headers } = options || {}
   const now = Math.floor(Date.now() / SECOND), own = identity()
-  const values = Object.assign(bare ? {} : { dfid: own.dfid, mid: own.mid, uuid: '-', appid: APP_ID, clientver: APP_VERSION, clienttime: now }, extra)
+  const values = Object.assign(bare ? {} : { dfid: own.dfid, mid: own.mid, uuid: '-', appid: client.id, clientver: client.version, clienttime: now }, extra)
   if (login && !bare) Object.assign(values, { userid: account().id, token: account().token })
   const sent = body === undefined ? '' : typeof body === 'string' ? body : JSON.stringify(body)
-  values.signature = signature(values, sent, web ? WEB_SALT : APP_SALT)
+  values.signature = signature(values, sent, web ? WEB_SALT : client.salt)
   const wanted = Object.assign({
     'User-Agent': APP_AGENT, dfid: own.dfid, mid: own.mid, clienttime: String(values.clienttime || now), 'kg-rc': '1', 'kg-rec': '1',
   }, router ? { 'x-router': router } : {}, tid ? { 'kg-tid': String(tid) } : {}, sent ? { 'Content-Type': 'application/json' } : {}, headers)
@@ -269,7 +285,7 @@ function signature(values, body, salt) {
 // sorted：有的服务验签时不排序，直接按收到的次序算，所以发的时候也按名字排。
 function sorted(values) { return Object.fromEntries(Object.keys(values).sort().map(key => [key, values[key]])) }
 // stampKey 是有些接口在请求体里另要的校验值。
-function stampKey(time) { return crypto.md5(String(APP_ID) + APP_SALT + APP_VERSION + time) }
+function stampKey(time) { return crypto.md5(String(client.id) + client.salt + client.version + time) }
 
 // read 取一段 JSON。
 function read(address, options) {
@@ -312,14 +328,14 @@ function account() {
 
 let deviceNow = null
 function identity() {
-  if (!deviceNow) deviceNow = !renewing() && store.get('device') || { mid: madeUpMid('kugou ' + text(call.instanceId)), dfid: '-' }
+  if (!deviceNow) deviceNow = !renewing() && store.get(deviceKey('device')) || { mid: madeUpMid(deviceKey('kugou ') + text(call.instanceId)), dfid: '-' }
   return deviceNow
 }
 // renewing：管理员在设置里打开了「重新登记设备」，还没有照做。只做一次，做过记在 renewed 里；关掉再打开才会再做。
 // 只能由管理员打开，插件自己从不换设备：被限制时换一个设备接着试，等于绕开酷狗的验证。
 function renewing() {
-  const done = !!store.get('renewed')
-  if (!config.renew_device && done) store.delete('renewed')
+  const done = !!store.get(deviceKey('renewed'))
+  if (!config.renew_device && done) store.delete(deviceKey('renewed'))
   return !!config.renew_device && !done
 }
 function madeUpMid(seed) { return String(BigInt('0x' + crypto.md5(seed))) }
@@ -329,14 +345,14 @@ const REGISTER_TRIES = 6
 const LANES = ['default', 'search', 'play', 'login', 'write'].flatMap(bucket => [bucket, bucket + ':login'])
 function register() {
   for (let i = 0; i < REGISTER_TRIES && remaining() > 2 * SECOND; i++) {
-    const mid = madeUpMid(bytes.toHex(bytes.random(16)))
+    const mid = client === LITE && !renewing() ? identity().mid : madeUpMid(bytes.toHex(bytes.random(16)))
     const dfid = registerOnce(mid)
     if (!dfid) continue
     const asked = renewing()
     deviceNow = { mid, dfid, at: Date.now() }
-    store.set('device', deviceNow)
+    store.set(deviceKey('device'), deviceNow)
     if (asked) {
-      store.set('renewed', true)
+      store.set(deviceKey('renewed'), true)
       for (const lane of LANES) store.delete('cool:' + lane) // 换了设备，以前记着的限制不算了
     }
     return true
@@ -377,8 +393,8 @@ function sealed(address, { query: extra, body, secret, who, own, router, upper, 
   const mixed = crypto.md5(secret), key = bytes.fromText(mixed.slice(0, 16)), iv = bytes.fromText(mixed.slice(16))
   const sent = bytes.toBase64(crypto.encrypt('aes-cbc', key, iv, bytes.fromText(JSON.stringify(body))))
   const p = rsaEncrypt(JSON.stringify(Object.assign({ aes: secret }, who)))
-  const values = Object.assign({ dfid: own.dfid, mid: own.mid, uuid: '-', appid: APP_ID, clientver: APP_VERSION, clienttime: Math.floor(Date.now() / SECOND), p: upper ? p.toUpperCase() : p }, extra)
-  values.signature = signature(values, sent, APP_SALT)
+  const values = Object.assign({ dfid: own.dfid, mid: own.mid, uuid: '-', appid: client.id, clientver: client.version, clienttime: Math.floor(Date.now() / SECOND), p: upper ? p.toUpperCase() : p }, extra)
+  values.signature = signature(values, sent, client.salt)
   const headers = Object.assign({ 'User-Agent': APP_AGENT, dfid: own.dfid, mid: own.mid, clienttime: String(values.clienttime), 'Content-Type': 'application/octet-stream' }, router ? { 'x-router': router } : {})
   const response = http.fetch(address + '?' + form(values), { method: 'POST', headers, body: sent, encoding: 'bytes', bucket, redirect: 'manual', timeoutMs: timeout(8 * SECOND, NAME) })
   const open = () => {
@@ -402,7 +418,7 @@ function uuid() {
 
 const RSA_SIZE = RSA_MODULUS.length / 2
 function rsaPower(block) {
-  const modulus = BigInt('0x' + RSA_MODULUS), base = BigInt('0x' + bytes.toHex(block))
+  const modulus = BigInt('0x' + client.modulus), base = BigInt('0x' + bytes.toHex(block))
   let result = base
   for (let i = 0; i < 16; i++) result = result * result % modulus
   return (result * base % modulus).toString(16).padStart(RSA_SIZE * 2, '0')
@@ -471,7 +487,7 @@ function filesOf(song) {
     const at = GOOD_LEVELS[good.level]
     if (at !== undefined && good.hash) files[at] = [good.hash, first(good.size, good.info && good.info.filesize), good.privilege]
   }
-  // 有的接口不写 Hi-Res 的权限。它和无损总是一样的。
+  // 匿名浏览沿用无损标记，登录后取址时单独判断 Hi-Res。
   if (files[FILE_HIRES][2] === undefined) files[FILE_HIRES][2] = files[FILE_FLAC][2]
   return files.map(([hash, size, right]) => ({ hash: /^[0-9a-f]{32}$/i.test(text(hash)) ? text(hash).toLowerCase() : '', size: int(size), right: right === undefined ? undefined : int(right) }))
 }
@@ -701,7 +717,7 @@ function addRights(song) {
 }
 function askRights(hash) {
   return list(ask('/v2/get_res_privilege/lite', { router: 'media.store.kugou.com', body: {
-    appid: APP_ID, area_code: 1, behavior: 'play', clientver: APP_VERSION, need_hash_offset: 1, relate: 1, support_verify: 1,
+    appid: client.id, area_code: 1, behavior: 'play', clientver: client.version, need_hash_offset: 1, relate: 1, support_verify: 1,
     resource: [{ type: 'audio', page_id: 0, hash, album_id: 0 }], qualities: ['128', '320', 'flac', 'high'],
   } }).data)[0] || {}
 }
@@ -760,6 +776,8 @@ function readPlaylist(id, begin, size) {
   return data
 }
 function getPlaylist(ref) {
+  const mine = liteList(ref)
+  if (mine) return playlist(Object.assign({}, mine, { global_collection_id: ref.id }), { editable: !isLiked(mine) })
   const found = playlist(readPlaylist(ref.id, 0, 1).list_info)
   if (!found || !found.title) throw incomplete()
   return found
@@ -806,7 +824,7 @@ const ARTIST_SORTS = [option('hot', '最热'), option('new', '最新')]
 function artistTracks(ref, q) {
   const [page, size] = pageOf(q, 30), order = chosen(q, 'sort', 'hot'), now = Math.floor(Date.now() / SECOND)
   const answer = ask('/kmr/v1/audio_group/author', { base: 'https://openapi.kugou.com', router: OPEN, tid: 220, query: { clienttime: now }, body: {
-    appid: APP_ID, clientver: APP_VERSION, mid: identity().mid, clienttime: now, key: stampKey(now), author_id: ref.id, page, pagesize: size, sort: order === 'new' ? 2 : 1, area_code: 'all',
+    appid: client.id, clientver: client.version, mid: identity().mid, clienttime: now, key: stampKey(now), author_id: ref.id, page, pagesize: size, sort: order === 'new' ? 2 : 1, area_code: 'all',
   } })
   // 这里只给歌手的名字。只有一位时就是现在这位，补上编号。
   const total = countIn(answer.total), rows = rowsIn(answer.data, total)
@@ -826,6 +844,8 @@ function artistAlbums(ref, q) {
 }
 
 function playlistTracks(ref, q) {
+  const mine = liteList(ref)
+  if (mine) return cloudPage(int(mine.listid), q)
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = readPlaylist(ref.id, begin, size)
   const total = countIn(data.count)
@@ -882,13 +902,13 @@ function radioTracks(ref, q) {
 }
 function radio(path, body) {
   const now = Date.now()
-  return ask(path, { router: 'fm.service.kugou.com', body: Object.assign({ appid: APP_ID, clientver: APP_VERSION, clienttime: now, mid: identity().mid, key: stampKey(now) }, body) })
+  return ask(path, { router: 'fm.service.kugou.com', body: Object.assign({ appid: client.id, clientver: client.version, clienttime: now, mid: identity().mid, key: stampKey(now) }, body) })
 }
 
 function trackVersions(ref, q) {
   const [page, size] = pageOf(q, 30)
   const answer = ask('/v3/album_audio/related', { base: 'https://listkmrp3cdnretry.kugou.com', bare: true, query: {
-    album_audio_id: int(ref.id), appid: APP_ID, clientver: 12329, area_code: 1, page, pagesize: size, show_input: 1, show_type: 0, sort: 1, type: 0, version: 1,
+    album_audio_id: int(ref.id), appid: client.id, clientver: 12329, area_code: 1, page, pagesize: size, show_input: 1, show_type: 0, sort: 1, type: 0, version: 1,
   } })
   return turned(tracks(answer.data).filter(item => item.ref.id !== ref.id), page, size, int(answer.total), list(answer.data).length)
 }
@@ -932,7 +952,7 @@ function charts() {
 function playlistSquare(q) {
   const page = Math.max(int(q.cursor), 1), category = chosen(q, 'category', '0'), now = Math.floor(Date.now() / SECOND)
   const data = ask('/v2/special_recommend', { router: 'specialrec.service.kugou.com', body: {
-    appid: APP_ID, mid: identity().mid, clientver: APP_VERSION, platform: 'android', clienttime: now, userid: 0, module_id: 1, page, pagesize: clamp(q.limit, 10, 30), key: stampKey(now),
+    appid: client.id, mid: identity().mid, clientver: client.version, platform: 'android', clienttime: now, userid: 0, module_id: 1, page, pagesize: clamp(q.limit, 10, 30), key: stampKey(now),
     special_recommend: { withtag: 1, withsong: 0, sort: 1, ugc: 1, is_selected: 0, withrecommend: 1, area_code: 1, categoryid: int(category) }, req_multi: 1, retrun_min: 5, return_special_falg: 1,
   } }).data || {}
   const rows = list(data.special_list)
@@ -1026,6 +1046,12 @@ function isLiked(row) { return isMine(row) && (int(row.is_def) === LIKED_KIND ||
 // gidOf 有的只写了建的人和目录编号，拼出来是一样的。
 function gidOf(row) { return text(first(row.list_create_gid, row.global_collection_id)) || 'collection_3_' + text(row.list_create_userid) + '_' + int(row.list_create_listid) + '_0' }
 
+// 只凭当前账号返回的目录认自己的私密歌单。不信任链接或缓存里的本地目录号。
+function liteList(ref) {
+  if (client !== LITE || !signedIn || !text(ref.id).startsWith('collection_3_' + account().id + '_')) return null
+  return myLists().find(row => isMine(row) && int(row.listid) > 0 && gidOf(row) === ref.id)
+}
+
 function likedList() {
   const found = myLists().find(isLiked)
   if (!found) throw fail('unavailable', '在酷狗音乐账号里找不到「我喜欢」')
@@ -1047,9 +1073,11 @@ function cloudSongs(listid, page, size) {
   return { songs: rowsOf(data), total: int(first(data.count, data.total, answer.total)) }
 }
 
-function myLiked(q) {
+function myLiked(q) { return cloudPage(likedList(), q) }
+
+function cloudPage(listid, q) {
   const [page, size] = pageOf(q, SONG_PAGE)
-  const data = cloudSongs(likedList(), page, size)
+  const data = cloudSongs(listid, page, size)
   return turned(tracks(data.songs), page, size, data.total || (data.songs.length < size ? 0 : Infinity), data.songs.length)
 }
 
@@ -1141,15 +1169,16 @@ function askQualities(ref, song, q) {
     const answer = askAddress(ref, song, quality, false)
     asked++
     if (codeOf(answer) === NO_FILE) { missing++; continue }
-    const made = variant(answer, quality, song)
+    const actual = client === LITE ? returnedQuality(answer, quality, song) : quality
+    const made = actual && !excluded.includes(actual.key) && variant(answer, actual, song)
     if (made) {
       state.variants.push(made)
-      state.granted = quality
+      state.granted = actual
       return state
     }
     state.reasons.push(...list(answer.fail_process).map(text))
-    // 320k 和无损要的是同一档会员，有一个不行就直接问 128k。Hi-Res 可能要更高的，不行再试无损。
-    if (quality !== LOWEST && quality.key !== 'hires' && wanted.includes(LOWEST)) i = wanted.length - 2
+    // 正式版沿用原来的降档规则。概念版每档单独判断。
+    if (client !== LITE && quality !== LOWEST && quality.key !== 'hires' && wanted.includes(LOWEST)) i = wanted.length - 2
   }
   state.missing = asked > 0 && missing === asked
   if (!asked && QUALITIES.some(has)) state.reasons.push('pkg') // 有文件，只是没登录不用去问
@@ -1162,14 +1191,39 @@ function rightOf(song, quality) {
 
 // 播放页的编号是客户端固定写的。
 const PLAY_PAGE = { page_id: 151369488, ppage_id: '463467626,350369493,788954147', module: '' }
+const LITE_PAGE = { page_id: 967177915, ppage_id: '356753938,823673182,967485191', module: '' }
 function askAddress(ref, song, quality, freePart) {
   const hash = song.h[quality.file], login = !!signedIn, own = identity()
   const answer = ask('/v5/url', { router: 'trackercdn.kugou.com', bucket: 'play', login, codes: [NO_FILE], query: Object.assign({
     album_id: int(song.b), area_code: 1, hash, ssa_flag: 'is_fromtrack', version: 11430, clientver: 11430, quality: quality.quality, album_audio_id: int(ref.id),
-    behavior: 'play', pid: 2, cmd: 26, pidversion: 3001, IsFreePart: freePart ? 1 : 0, cdnBackup: 1,
-    key: crypto.md5(hash + PLAY_SALT + APP_ID + own.mid + (login ? account().id : 0)),
-  }, PLAY_PAGE) })
+    behavior: 'play', pid: client === LITE ? 411 : 2, cmd: 26, pidversion: 3001, IsFreePart: freePart ? 1 : 0, cdnBackup: 1,
+    key: crypto.md5(hash + client.playSalt + client.id + own.mid + (login ? account().id : 0)),
+  }, client === LITE ? LITE_PAGE : PLAY_PAGE) })
   return answer
+}
+
+// 概念版逐档看实际返回的文件。即使请求整首，也不能把试听当作整首缓存。
+function returnedQuality(answer, requested, song) {
+  const part = answer.hash_offset || {}
+  if (int(part.end_ms) > int(part.start_ms)) return null
+  const hash = text(answer.hash).toLowerCase()
+  const match = hash && QUALITIES.find(item => song.h[item.file] === hash)
+  if (match && match.file > requested.file) return null
+  const ext = text(answer.extName).toLowerCase()
+  if (ext === 'flac') {
+    const quality = match || requested
+    if (quality.file < FILE_FLAC || (hash && !match)) return null
+    return quality
+  }
+  if (ext !== 'mp3') return null
+  const rate = int(answer.bitRate)
+  const kbps = rate > 1000 ? rate / 1000 : rate
+  if (kbps) {
+    if (kbps < 300) return LOWEST
+    return requested === LOWEST ? null : QUALITIES.find(item => item.file === FILE_320)
+  }
+  const quality = match || requested
+  return quality.file <= FILE_320 ? quality : null
 }
 
 // addressOf 挑第一个地址，前面几个是同一份文件的不同线路。
@@ -1202,9 +1256,13 @@ function askPreview(ref, song) {
   })
 }
 
-// availableOf 列出能选的档位。拿到一档，比它低的也都能拿；会员账号全部能拿，Hi-Res 以外。
+// 两版会员不互通。概念版只列这次取到了整首的档位，不凭会员名称推断。
 function availableOf(song, found) {
   if (!found.granted) return []
+  if (client === LITE) {
+    const { key, tier, label, media } = found.variants[0]
+    return [compact({ key, tier, label, size: media.size })]
+  }
   const top = QUALITIES.indexOf(found.granted), member = signedIn && store.get(memberKey())
   return QUALITIES.filter((quality, i) => song.h[quality.file] && (i >= top || member && quality.key !== 'hires' || rightOf(song, quality) === 0))
     .map(quality => compact({ key: quality.key, tier: quality.tier, label: quality.label, size: int(list(song.s)[quality.file]) || undefined }))
@@ -1213,10 +1271,10 @@ function availableOf(song, found) {
 function deniedReason(found) {
   if (found.missing) return { reason: 'removed', message: '这首歌已经下架' }
   const reasons = found.reasons
-  if (!reasons.length) return { reason: 'other', message: '酷狗音乐没有给出这首歌的播放地址，可能是版权或地区限制' }
+  if (!reasons.length) return { reason: 'other', message: client === LITE ? '酷狗概念版没有返回可直接播放的完整音频' : '酷狗音乐没有给出这首歌的播放地址，可能是版权或地区限制' }
   if (!signedIn) return { reason: 'account', message: '这首歌要登录有会员的酷狗音乐账号才能听' }
   if (reasons.includes('buy') && !reasons.includes('pkg')) return { reason: 'purchase', message: '这首歌要在酷狗音乐单独购买才能听' }
-  return { reason: 'vip', message: '这首歌要开通酷狗音乐会员才能听' }
+  return { reason: 'vip', message: client === LITE ? '当前概念版账号没有这首歌的完整播放权限' : '这首歌要开通酷狗音乐会员才能听' }
 }
 
 // ---- 歌词 ----
@@ -1520,7 +1578,7 @@ function isFavorite(q) {
 function likedIndex() {
   const row = myLists().find(isLiked)
   if (!row) throw fail('unavailable', '在酷狗音乐账号里找不到「我喜欢」')
-  const key = 'liked:' + crypto.md5(account().id).slice(0, 12), version = text(row.list_ver) + ':' + int(row.count)
+  const key = deviceKey('liked:') + crypto.md5(account().id).slice(0, 12), version = text(row.list_ver) + ':' + int(row.count)
   let saved = store.get(key)
   if (!saved || saved.version !== version) saved = { version, page: 1, ids: [], finished: false }
   const before = saved.page
@@ -1568,8 +1626,9 @@ function playlistRemove(q) { return removeSongs(ownList(q.ref, '修改'), target
 const LOGIN_BASE = 'https://login-user.kugou.com'
 const QR_APP = 1001, WEB_SOURCE = 2919
 const LOGIN_METHODS = [
-  { id: 'qrcode', label: '扫码', kind: 'qrcode', help: '用酷狗音乐 App 扫码' },
-  { id: 'paste', label: '粘贴凭据', kind: 'cookie', help: '粘贴里面有 token 和 userid 的 Cookie 或 JSON' },
+  { id: 'qrcode', label: '酷狗音乐', kind: 'qrcode', help: '用酷狗音乐 App 扫码' },
+  { id: 'lite', label: '酷狗概念版', kind: 'qrcode', help: '请用酷狗概念版扫码。酷狗免费版（原大字版）是另一款应用，暂不支持。' },
+  { id: 'paste', label: '粘贴凭据', kind: 'cookie', help: '仅适用于酷狗音乐正式版。粘贴含有 token 和 userid 的 Cookie 或 JSON' },
 ]
 function methods() { return { items: LOGIN_METHODS } }
 
@@ -1577,12 +1636,15 @@ function start(q) {
   if (q.method === 'paste') {
     return { step: 'form', state: JSON.stringify({ way: 'paste' }), form: [{ key: 'credential', label: 'Cookie 或凭据 JSON', type: 'secret', placeholder: 'token=…; userid=…' }] }
   }
-  if (q.method !== 'qrcode') throw fail('unsupported', '不支持这种登录方式')
+  if (q.method !== 'qrcode' && q.method !== 'lite') throw fail('unsupported', '不支持这种登录方式')
+  selectClient(q.method)
   const data = ask('/v2/qrcode', { base: LOGIN_BASE, web: true, bucket: 'login', query: {
-    appid: QR_APP, type: 1, plat: 4, srcappid: WEB_SOURCE, qrcode_txt: 'https://h5.kugou.com/apps/loginQRCode/html/index.html?appid=' + APP_ID + '&',
+    appid: QR_APP, type: 1, plat: 4, srcappid: WEB_SOURCE, qrcode_txt: 'https://h5.kugou.com/apps/loginQRCode/html/index.html?appid=' + client.id + '&',
   } }).data || {}
   if (!text(data.qrcode) || !/^data:image\//.test(text(data.qrcode_img))) throw fail('unavailable', '取不到酷狗音乐的二维码，请稍后再试')
-  return { step: 'qrcode', state: JSON.stringify({ way: 'qrcode', ticket: data.qrcode }), message: '请用酷狗音乐 App 扫码', qr: { image: data.qrcode_img }, pollAfterMs: 2000 }
+  const state = { way: 'qrcode', ticket: data.qrcode }
+  if (client === LITE) Object.assign(state, { platform: 'lite', dev: randomWord(10).toUpperCase() })
+  return { step: 'qrcode', state: JSON.stringify(state), message: '请用' + client.name + ' App 扫码', qr: { image: data.qrcode_img }, pollAfterMs: 2000 }
 }
 
 function poll(q) {
@@ -1595,24 +1657,31 @@ function failed(message) { return { step: 'failed', message } }
 function waiting(state, message) { return { step: 'waiting', state: JSON.stringify(state), message, pollAfterMs: 2000 } }
 
 function pollQR(state) {
-  const data = ask('/v2/get_userinfo_qrcode', { base: LOGIN_BASE, web: true, bucket: 'login', query: { plat: 4, srcappid: WEB_SOURCE, qrcode: state.ticket } }).data || {}
+  selectClient(state.platform)
+  const values = { plat: 4, srcappid: WEB_SOURCE, qrcode: state.ticket }
+  if (client === LITE) values.dev = state.dev
+  const data = ask('/v2/get_userinfo_qrcode', { base: LOGIN_BASE, web: true, bucket: 'login', query: values }).data || {}
+  if (data.status == null || !/^\d+$/.test(text(data.status))) throw incomplete()
   switch (int(data.status)) {
     case 0: return failed('二维码已过期，请重新获取')
-    case 1: return waiting(state, '请用酷狗音乐 App 扫码')
+    case 1: return waiting(state, '请用' + client.name + ' App 扫码')
     case 2: return waiting(state, '已扫码，请在手机上确认')
     case 4: {
       const made = fromLogin(data)
-      return made ? finish(made) : failed('酷狗音乐没有给出登录信息，请重新扫码')
+      return made ? finish(made, data) : failed(client.name + '没有给出登录信息，请重新扫码')
     }
   }
   return failed('酷狗音乐没有同意登录（代码 ' + int(data.status) + '）')
 }
 
 // finish 用新凭据查一次账号信息。凭据已经到手，查不到也不能算登录失败。
-function finish(made) {
+function finish(made, login) {
   signedIn = made
   const step = { step: 'done', credential: made }
-  try { step.profile = profile() } catch (e) { log('登录成功，但没查到账号信息：' + e.message) }
+  try { step.profile = profile(client === LITE ? login : null) } catch (e) {
+    if (client === LITE) step.profile = { id: made.userid, name: plain(login.nickname) || client.name + '用户', plan: client.name + ' · 会员信息暂不可用' }
+    log('登录成功，但没查到账号信息')
+  }
   return step
 }
 
@@ -1622,6 +1691,7 @@ const REFRESH_AFTER = 7 * DAY, ASSUMED_LIFE = 30 * DAY
 function fromLogin(data, old) {
   const userid = text(first(data.userid, data.KugooID, old && old.userid)), token = text(data.token || old && old.token)
   if (!/^[1-9]\d{0,15}$/.test(userid) || !/^[\w-]{16,512}$/.test(token)) return null
+  if (client === LITE) return { userid, token, platform: 'lite', refreshAfter: Date.now() + REFRESH_AFTER }
   return { userid, token, expiresAt: Date.now() + ASSUMED_LIFE, refreshAfter: Date.now() + REFRESH_AFTER }
 }
 
@@ -1661,6 +1731,15 @@ function readPasted(value) {
 const REFRESH_KEY = ['90b8382a1bb4ccdcf063102053fd75b8', 'f063102053fd75b8']
 function refresh() {
   if (!signedIn) throw fail('auth_required', '还没有登录酷狗音乐')
+  // 概念版登录续期另需客户端固定的加密密钥。不内置这些密钥，也不把凭据交给正式版。
+  // 定期复核当前登录，仅更新下次检查时间，不推算或延长令牌的有效期。
+  if (client === LITE) {
+    try { userInfo() } catch (e) {
+      if (e.code === 'auth_expired') throw fail('auth_required', '酷狗概念版登录已失效，请重新扫码')
+      throw e
+    }
+    return { step: 'done', credential: fromLogin(signedIn) }
+  }
   const now = Date.now(), old = signedIn, params = locked({})
   let answer
   try {
@@ -1697,34 +1776,66 @@ function status() {
 
 function memberKey() { return 'member:' + crypto.md5(account().id).slice(0, 12) }
 
-function profile() {
+function userInfo() {
   const now = Math.floor(Date.now() / SECOND)
   const info = ask('/v3/get_my_info', Object.assign({ router: 'usercenter.kugou.com', query: { plat: 1 }, body: {
     visit_time: now, usertype: 1, userid: int(account().id), p: rsaPlain(JSON.stringify({ token: account().token, clienttime: now })).toUpperCase(),
   } }, MINE)).data || {}
-  const { plan, until } = membership()
-  if (plan) store.set(memberKey(), 1, 3 * DAY / SECOND)
-  else store.delete(memberKey())
+  if (client === LITE && !Object.keys(info).length) throw incomplete()
+  return info
+}
+
+function profile(login) {
+  let info
+  try { info = userInfo() } catch (e) {
+    if (!login || e.code === 'auth_expired' || e.code === 'rate_limited') throw e
+    info = login
+  }
+  const { plan, until, unknown } = membership()
+  if (client !== LITE) {
+    if (plan) store.set(memberKey(), 1, 3 * DAY / SECOND)
+    else store.delete(memberKey())
+  }
+  const fallback = unknown ? '会员信息暂不可用' : '普通用户'
   return compact({
-    id: account().id, name: plain(info.nickname) || '酷狗音乐用户', avatar: https(first(info.pic, info.bg_pic)).replace('{size}', '165'),
-    plan: plan || '普通用户', planExpiresAt: until, access: plan ? ['free', 'vip'] : ['free'],
+    id: account().id, name: plain(info.nickname) || plain(login && login.nickname) || client.name + '用户', avatar: https(first(info.pic, info.bg_pic)).replace('{size}', '165'),
+    plan: plan || (client === LITE ? '酷狗概念版 · ' : '') + fallback, planExpiresAt: until, access: plan ? ['free', 'vip'] : ['free'],
   })
 }
 
-// membership 看有没有会员。查不到时当作没有，只影响显示：能不能播放以取地址的结果为准。
+// 概念版的主会员在 busi_vip 中，顶层的正式版会员、附赠的 tvip 都不能替代它。
+function liteMembership(data) {
+  const products = list(data.busi_vip).concat(list(data.products))
+  if (data.busi_type === 'concept' && data.product_type) products.push(data)
+  for (const type of ['svip', 'wvip']) {
+    for (const item of products) {
+      if (!item || item.product_type !== type || item.busi_type && item.busi_type !== 'concept') continue
+      if (item.is_vip != null && int(item.is_vip) !== 1) continue
+      const until = [item.paid_vip_expire_time, item.vip_end_time, item.vip_endtime, item.vip_expire_time, item.end_time].map(memberEnd).find(end => end > 0)
+      if (until ? until <= Date.now() : !int(item.is_vip)) continue
+      const name = plain(first(item.product_name, item.vip_name)) || (type === 'svip' ? 'VIP' : '随心畅听包')
+      return { plan: name.includes('概念版') ? name : '酷狗概念版 ' + name, until: until || undefined }
+    }
+  }
+  return Array.isArray(data.busi_vip) || Array.isArray(data.products) || products.length ? {} : { unknown: true }
+}
+function memberEnd(value) { return beijing(value) || int(value) * (int(value) > 1e11 ? 1 : SECOND) }
+
 function membership() {
   let data = {}
   try { data = ask('/v1/get_union_vip', Object.assign({ base: 'https://kugouvip.kugou.com', query: { busi_type: 'concept' } }, MINE)).data || {} } catch (e) {
     if (e.code === 'auth_expired') throw e
-    log('没查到会员信息：' + e.message)
+    log('没查到会员信息')
+    if (client === LITE) return { unknown: true }
   }
-  const ends = value => beijing(value) || int(value) * (int(value) > 1e11 ? 1 : SECOND)
+  if (client === LITE) return liteMembership(data)
+  if (data.busi_type === 'concept' && data.product_type) return {}
   const best = end => end > Date.now()
-  const supreme = ends(first(data.su_vip_end_time, data.su_vip_endtime)), normal = ends(first(data.vip_end_time, data.vip_endtime))
+  const supreme = memberEnd(first(data.su_vip_end_time, data.su_vip_endtime)), normal = memberEnd(first(data.vip_end_time, data.vip_endtime))
   if (best(supreme)) return { plan: '超级VIP', until: supreme }
   if (best(normal)) return { plan: '豪华VIP', until: normal }
-  const other = list(data.busi_vip).find(item => int(item.is_vip))
-  return other ? { plan: '会员', until: ends(first(other.vip_end_time, other.paid_vip_expire_time)) || undefined } : int(data.is_vip) ? { plan: '会员' } : {}
+  const other = list(data.busi_vip).find(item => item && item.busi_type !== 'concept' && !['svip', 'tvip', 'wvip'].includes(item.product_type) && int(item.is_vip))
+  return other ? { plan: '会员', until: memberEnd(first(other.vip_end_time, other.paid_vip_expire_time)) || undefined } : int(data.is_vip) ? { plan: '会员' } : {}
 }
 
 // ---- 能存多久 ----

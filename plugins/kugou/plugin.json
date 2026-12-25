@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "fyms.kugou",
   "name": "酷狗音乐",
-  "version": "0.1.4",
-  "description": "测试版。搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
+  "version": "0.2.0",
+  "description": "测试版。支持酷狗音乐和酷狗概念版扫码登录，按所选版本的账号权限播放",
   "author": "FYMS",
   "homepage": "https://www.kugou.com",
   "runtime": "js",
@@ -30,7 +30,7 @@
           { "node": "my.artists", "label": "关注的歌手", "auth": "required" },
           { "node": "my.daily", "label": "每日推荐", "auth": "required" }
         ],
-        "auth": { "resolve": "optional" },
+        "auth": { "resolve": "optional", "get": "optional", "children": "optional" },
         "write": [
           "favorite.track", "favorite.artist", "favorite.playlist",
           "playlist.create", "playlist.delete", "playlist.add", "playlist.remove"
