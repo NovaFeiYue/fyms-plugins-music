@@ -466,8 +466,14 @@ function children(q) {
   return read(ref, q)
 }
 
+// rowsIn 读一定该有的列表。少了就是没有取到，不能当成空的：FYMS 会以为歌单里的歌都删了。
+function rowsIn(answer, field) {
+  if (!Array.isArray(answer[field])) throw fail('unavailable', '汽水音乐的回答缺了一部分，稍后再试')
+  return answer[field]
+}
+
 function albumTracks(ref) {
-  const items = tracks(app('albums/' + wantID(ref), { ignore_tracks: false }).tracks).map((item, i) => Object.assign(item, { trackNo: i + 1 }))
+  const items = tracks(rowsIn(app('albums/' + wantID(ref), { ignore_tracks: false }), 'tracks')).map((item, i) => Object.assign(item, { trackNo: i + 1 }))
   return { items, total: items.length }
 }
 
@@ -507,12 +513,12 @@ const PLAYLIST_PAGE = 40
 function playlistTracks(ref, q) {
   const cursor = startAt(q)
   const answer = askPlaylist(ref, cursor, clamp(q.limit, 1, PLAYLIST_PAGE))
-  const songs = list(answer.media_resources).filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track))
+  const songs = rowsIn(answer, 'media_resources').filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track))
   return { items: tracks(songs), next: more(answer, cursor) }
 }
 
 function chartTracks(ref) {
-  const items = list(askChart(ref).track_ranks).map((row, i) => track(row.track, { rank: i + 1, rankChange: int(row.rank && row.rank.rank_delta) || undefined })).filter(Boolean)
+  const items = rowsIn(askChart(ref), 'track_ranks').map((row, i) => track(row.track, { rank: i + 1, rankChange: int(row.rank && row.rank.rank_delta) || undefined })).filter(Boolean)
   return { items, total: items.length }
 }
 

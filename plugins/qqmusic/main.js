@@ -16,6 +16,21 @@ function int(value) {
   return Number.isFinite(n) ? n : 0
 }
 function list(value) { return Array.isArray(value) ? value : [] }
+
+// rowsOf 和 countOf 读一定该有的列表和总数。少了就是没有取到，不能当成空的：FYMS 会以为歌单里的歌都删了。
+// 列表是 null、总数又写明是 0 的，才是真的没有。
+function rowsOf(data, field, total) {
+  const rows = data && data[field]
+  if (Array.isArray(rows)) return rows
+  if (rows === null && total === 0) return []
+  throw incomplete()
+}
+function countOf(data, field) {
+  const value = data ? data[field] : undefined, count = value === null || value === '' ? NaN : Number(value)
+  if (!(count >= 0)) throw incomplete()
+  return Math.trunc(count)
+}
+function incomplete() { return fail('unavailable', 'QQ 音乐的回答缺了一部分，稍后再试') }
 function clamp(value, min, max) { return Math.min(Math.max(int(value) || max, min), max) }
 
 // compact 去掉没有值的字段：空文字、null、undefined、空数组。0 和 false 留着。
@@ -387,7 +402,9 @@ function send(requests, as, login, bucket, extra) {
   if (login) headers.Cookie = loginCookie()
   const left = remaining()
   if (left < 300) throw fail('unavailable', 'QQ 音乐回应太慢，时间用完了')
-  const response = http.fetch(GATEWAY + '?sign=' + sign(body), { method: 'POST', headers, body, bucket, timeoutMs: Math.min(left, 10 * SECOND) })
+  const response = http.fetch(GATEWAY + '?sign=' + sign(body), {
+    method: 'POST', headers, body, bucket, timeoutMs: Math.min(left, 10 * SECOND), redirect: 'manual', // 请求里有登录信息，不能跟着跳到别的网站
+  })
   const answer = response.status === 200 ? parseJSON(response.body) : undefined
   if (!answer || typeof answer !== 'object') throw fail('unavailable', 'QQ 音乐返回了看不懂的内容（状态码 ' + response.status + '）')
   return answer
@@ -818,7 +835,7 @@ function trackInfoRequest(key, values) {
 }
 
 // rawTracks 按编号批量查歌曲原始数据。查不到的不在结果里。
-function rawTracks(mids) { return list(askOne(...trackInfoRequest('mids', mids)).tracks).filter(song => song && song.mid) }
+function rawTracks(mids) { return rowsOf(askOne(...trackInfoRequest('mids', mids)), 'tracks').filter(song => song && song.mid) }
 
 // knownTrack 返回这首歌的 hint 内容，没有或缺字段时查一次。
 function knownTrack(ref, hint, fields) {
@@ -839,9 +856,9 @@ function get(q) {
 function getTrack(ref) {
   const answer = ask({ req: ['music.pf_song_detail_svr', 'get_song_detail_yqq', { song_mid: ref.id }] }).req
   if (int(answer.code) === 404) throw fail('not_found', '这首歌已经下架')
-  const data = need(answer)
-  const found = track(data.track_info)
-  if (!found) throw fail('not_found', '这首歌已经下架')
+  const data = need(answer), song = data.track_info
+  const found = track(song)
+  if (!found) throw song && song.mid === '' ? fail('not_found', '这首歌已经下架') : incomplete()
   const info = data.info || {}
   const words = name => list(info[name] && info[name].content).map(item => plain(item.value)).filter(Boolean)
   return Object.assign(found, compact({ genres: words('genre') }))
@@ -859,6 +876,7 @@ function getAlbum(ref) {
   const answers = ask({ detail: ['music.musichallAlbum.AlbumInfoServer', 'GetAlbumDetail', { albumMId: ref.id }], songs: albumSongsRequest(ref.id, 0, 1) })
   if (answers.detail.code) throw albumFailure(answers.detail)
   const detail = answers.detail.data || {}, basic = detail.basicInfo || {}
+  if (!text(basic.albumMid)) throw incomplete()
   const songs = answers.songs.data || {}
   return album({
     mid: basic.albumMid, title: basic.albumName, subtitle: basic.tranName, date: basic.publishDate, kind: albumKind(basic.albumType),
@@ -889,8 +907,9 @@ function getArtist(ref) {
     songs: ['musichall.song_list_server', 'GetSingerSongList', { singerMid: ref.id, order: 1, begin: 0, num: 1 }],
     albums: ['music.musichallAlbum.AlbumListServer', 'GetAlbumList', { singerMid: ref.id, order: 0, begin: 0, num: 1 }],
   })
-  const found = list(need(answers.detail).singer_list)[0]
-  if (!found || !text(found.basic_info && found.basic_info.singer_mid)) throw fail('not_found', '找不到这位歌手')
+  const found = rowsOf(need(answers.detail), 'singer_list')[0]
+  if (!found) throw fail('not_found', '找不到这位歌手')
+  if (!text(found.basic_info && found.basic_info.singer_mid)) throw incomplete()
   const more = found.ex_info || {}
   return artist({
     mid: found.basic_info.singer_mid, name: found.basic_info.name, aliases: [more.foreign_name], description: more.desc,
@@ -912,12 +931,12 @@ function readPlaylist(data) {
 }
 
 function getPlaylist(ref) {
-  const info = readPlaylist(askOne(...playlistRequest(ref.id, 0, 1))).dirinfo || {} // 写 0 首反而会返回全部
+  const info = readPlaylist(askOne(...playlistRequest(ref.id, 0, 1))).dirinfo || {} // 删掉的有自己的代码，见 readPlaylist。 写 0 首反而会返回全部
   const found = playlist({
     id: ref.id, title: info.title, covers: [info.picurl, info.picurl2], owner: info.host_nick || info.creator && info.creator.nick,
     description: info.desc, tags: list(info.tag).map(tag => tag.name), count: info.songnum, plays: info.listennum, updated: info.mtime,
   })
-  if (!found || !found.title) throw fail('not_found', '这张歌单已经删除')
+  if (!found || !found.title) throw incomplete()
   return found
 }
 
@@ -925,7 +944,7 @@ function getChart(ref) {
   const answer = ask({ req: chartRequest(ref.id, 0, 3, '') }).req
   if (int(answer.code) === 10000) throw fail('not_found', '没有这个榜单')
   const found = chart(need(answer).data || {})
-  if (!found) throw fail('not_found', '没有这个榜单')
+  if (!found) throw NOT_SONGS.includes(int(ref.id)) ? fail('not_found', '没有这个榜单') : incomplete()
   return found
 }
 function chartRequest(id, offset, count, period) {
@@ -966,8 +985,8 @@ function albumTracks(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const answer = ask({ req: albumSongsRequest(ref.id, begin, size) }).req
   if (answer.code) throw albumFailure(answer)
-  const data = answer.data || {}
-  return paged(tracks(data.songList), begin, list(data.songList).length, int(data.totalNum))
+  const total = countOf(answer.data, 'totalNum'), rows = rowsOf(answer.data, 'songList', total)
+  return paged(tracks(rows), begin, rows.length, total)
 }
 
 // 歌手的作品按他做什么分开：演唱的谁都能查，作词、作曲这些只有手机 App 身份能问。
@@ -978,7 +997,8 @@ function artistTracks(ref, q) {
   if (role) return Object.assign(artistWorks(ref, role, q), { filters })
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = askOne('musichall.song_list_server', 'GetSingerSongList', { singerMid: ref.id, order: 1, begin, num: size })
-  return Object.assign(paged(tracks(data.songList), begin, list(data.songList).length, int(data.totalNum)), { filters })
+  const total = countOf(data, 'totalNum'), rows = rowsOf(data, 'songList', total)
+  return Object.assign(paged(tracks(rows), begin, rows.length, total), { filters })
 }
 
 function artistWorks(ref, role, q) {
@@ -994,11 +1014,12 @@ function artistWorks(ref, role, q) {
 function artistAlbums(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, 100)
   const data = askOne('music.musichallAlbum.AlbumListServer', 'GetAlbumList', { singerMid: ref.id, order: 0, begin, num: size })
-  const items = list(data.albumList).map(row => album({
+  const total = countOf(data, 'total'), rows = rowsOf(data, 'albumList', total)
+  const items = rows.map(row => album({
     mid: row.albumMid, title: row.albumName, subtitle: row.albumTranName, date: row.publishDate, kind: albumKind(row.albumType), count: row.totalNum,
     artists: plain(row.singerName) ? [{ name: plain(row.singerName) }] : [],
   })).filter(Boolean)
-  return paged(items, begin, list(data.albumList).length, int(data.total))
+  return paged(items, begin, rows.length, total)
 }
 
 function similarArtists(ref, q) {
@@ -1010,8 +1031,8 @@ function playlistTracks(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = readPlaylist(askOne(...playlistRequest(ref.id, begin, size)))
   // 有下架的歌时返回的会比要的少，翻页要按要了多少算，不然会重复。
-  const total = int(data.total_song_num)
-  return paged(tracks(data.songlist), begin, Math.min(size, Math.max(total - begin, 0)), total)
+  const total = countOf(data, 'total_song_num')
+  return paged(tracks(rowsOf(data, 'songlist', total)), begin, Math.min(size, Math.max(total - begin, 0)), total)
 }
 
 function chartTracks(ref, q) {
@@ -1020,15 +1041,15 @@ function chartTracks(ref, q) {
   if (period && !/^[\d_-]{4,12}$/.test(period)) throw fail('unsupported', '没有这一期')
   const answer = ask({ req: chartRequest(ref.id, begin, size, period) }).req
   if (int(answer.code) === 10000) throw fail('not_found', '没有这个榜单')
-  const data = need(answer), top = data.data || {}
+  const data = need(answer), top = data.data || {}, total = countOf(top, 'totalNum')
   const places = new Map(list(top.song).map(place => [int(place.songId), place]))
-  const songs = list(data.songInfoList)
+  const songs = rowsOf(data, 'songInfoList', total)
   const items = songs.map((song, i) => {
     const place = places.get(int(song.id)) || list(top.song)[i] || {}
     return track(song, { rank: int(place.rank) || begin + i + 1, rankChange: rankChange(place) })
   }).filter(Boolean)
   const step = Math.max(list(top.song).length, songs.length)
-  return Object.assign(paged(items, begin, step, int(top.totalNum)), { filters: q.cursor ? undefined : periodFilter(top, period) })
+  return Object.assign(paged(items, begin, step, total), { filters: q.cursor ? undefined : periodFilter(top, period) })
 }
 
 // rankChange：上升是正数，下降是负数，没动是 0。新上榜的和用百分比表示热度的不写。
@@ -1202,7 +1223,7 @@ function newTracks(q) {
 
 const GUESS_RADIO = 99 // 猜你喜欢要登录，单独做成入口
 function radioGroups() {
-  return list(askOne('pf.radiosvr', 'GetRadiolist', { ct: '24' }).radio_list).map(group => ({
+  return rowsOf(askOne('pf.radiosvr', 'GetRadiolist', { ct: '24' }), 'radio_list').map(group => ({
     title: plain(group.title), layout: 'cards',
     items: list(group.list).filter(row => int(row.id) > 0 && int(row.id) !== GUESS_RADIO)
       .map(row => compact({ ref: { type: 'radio', id: String(row.id) }, title: plain(row.title), cover: picture(row.pic_url) })),
@@ -1219,8 +1240,8 @@ function myLiked(q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const request = playlistRequest(0, begin, size, { dirid: LIKED, enc_host_uin: euin(), userinfo: 0 })
   const data = readPlaylist(askOne(...request, MINE))
-  const total = int(data.total_song_num)
-  return paged(tracks(data.songlist), begin, Math.min(size, Math.max(total - begin, 0)), total)
+  const total = countOf(data, 'total_song_num')
+  return paged(tracks(rowsOf(data, 'songlist', total)), begin, Math.min(size, Math.max(total - begin, 0)), total)
 }
 
 // euin 是加密后的用户标识。凭据里没有时查一次：粘贴 Cookie 登录的可能没有。
@@ -1238,7 +1259,7 @@ function euin() {
 
 const OWN_PLAYLISTS = ['music.musicasset.PlaylistBaseRead', 'GetPlaylistByUin']
 const FAVORITE_PLAYLISTS = ['music.musicasset.PlaylistFavRead', 'CgiGetPlaylistFavInfo']
-function ownRows(data) { return list(data.v_playlist).filter(row => int(row.dirId) !== LIKED && !row.invalid) }
+function ownRows(data) { return rowsOf(data, 'v_playlist').filter(row => int(row.dirId) !== LIKED && !row.invalid) }
 
 function myPlaylists() {
   const answers = ask({
@@ -1257,19 +1278,19 @@ function myPlaylists() {
 function myAlbums(q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, 100)
   const data = askOne('music.musicasset.AlbumFavRead', 'CgiGetAlbumFavInfo', { euin: euin(), offset: begin, size }, MINE)
-  const rows = list(data.v_list)
+  const total = countOf(data, 'total'), rows = rowsOf(data, 'v_list', total)
   const items = rows.map(row => album({
     mid: row.mid || row.albumMid || row.albummid, title: row.name || row.albumName || row.albumname, date: row.pubtime ? new Date(row.pubtime * SECOND + 8 * HOUR).toISOString() : row.publishDate,
     count: row.songnum || row.songNum, artists: credits(row.v_singer || row.singer),
   })).filter(Boolean)
-  return paged(items, begin, rows.length, int(data.total))
+  return paged(items, begin, rows.length, total)
 }
 
 function myArtists(q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, 100)
   const data = askOne('music.concern.RelationList', 'GetFollowSingerList', { HostUin: euin(), From: begin, Size: size }, MINE)
-  const rows = list(data.List)
-  return paged(rows.map(row => artist({ mid: row.MID, name: row.Name })).filter(Boolean), begin, rows.length, int(data.Total))
+  const total = countOf(data, 'Total'), rows = rowsOf(data, 'List', total)
+  return paged(rows.map(row => artist({ mid: row.MID, name: row.Name })).filter(Boolean), begin, rows.length, total)
 }
 
 // 猜你喜欢只认手机 App 身份，还要会话。会话失效和登录过期是同一个返回码，先换会话再试一次。
@@ -1593,12 +1614,21 @@ function favoritePlaylists(items, on) {
 
 // 关注歌手一次只能一位。
 function favoriteArtists(items, on) {
+  return oneByOne(idsOf(items), id => change('Concern.ConcernSystemServer', 'cgi_concern_user_v2', { opertype: on ? 1 : 0, source: 0, userinfo: { usertype: 1, userid: id } }))
+}
+
+// oneByOne 给一次只能改一项的用。时间不够，或对方说太频繁，就停下来，剩下的标上 later：没有做，FYMS 可以放心接着要。
+const WRITE_TIME = 2500 // 等限速加上一个请求。剩下的比这少就不发，免得发到一半断了，不知道做成没有
+function oneByOne(ids, run) {
   const done = [], failed = []
-  for (const id of idsOf(items)) {
+  const stop = (message, extra) => Object.assign({ done, failed: failed.concat(ids.slice(done.length + failed.length).map(id => ({ id, message, later: true }))) }, extra)
+  for (const id of ids) {
+    if (remaining() < WRITE_TIME) return stop('时间不够，还没有轮到，请再试一次')
     try {
-      change('Concern.ConcernSystemServer', 'cgi_concern_user_v2', { opertype: on ? 1 : 0, source: 0, userinfo: { usertype: 1, userid: id } })
+      run(id)
       done.push(id)
     } catch (e) {
+      if (e.code === 'rate_limited') return stop(e.message, { retryAfterMs: e.retryAfterMs })
       if (e.code !== 'forbidden') throw e // 登录过期、连不上，后面的也不用试了
       failed.push({ id, message: e.message })
     }
@@ -1628,17 +1658,29 @@ function isFavorite(q) {
   const items = list(q.items).filter(item => item.ref && item.ref.id).slice(0, 50)
   if (!items.length) return { ids: [] }
   const ids = idsOf(items)
-  const flagged = map => ids.filter(id => map && map[id])
+  // null 是一个都没有；连这一项都没有就是没查到，FYMS 会拿结果判断取消收藏成了没有，不能猜。
+  const flagged = (data, field) => {
+    if (data[field] === undefined) throw incomplete()
+    return ids.filter(id => data[field] && data[field][id])
+  }
   switch (items[0].ref.type) {
-    case 'track': return { ids: flagged(askOne('music.musicasset.SongFavRead', 'IsSongFanByMid', { v_songMid: ids }, MINE).m_fan) }
-    case 'album': return { ids: flagged(askOne('music.musicasset.AlbumFavRead', 'IsAlbumFan', { uin: account().uin, v_albumMid: ids }, MINE).m_fan) }
+    case 'track': return { ids: flagged(askOne('music.musicasset.SongFavRead', 'IsSongFanByMid', { v_songMid: ids }, MINE), 'm_fan') }
+    case 'album': return { ids: flagged(askOne('music.musicasset.AlbumFavRead', 'IsAlbumFan', { uin: account().uin, v_albumMid: ids }, MINE), 'm_fan') }
     case 'artist': {
       const param = { vec_userinfo: ids.map(userid => ({ usertype: 1, userid })), opertype: 5, encrypt_singerid: 1 }
-      return { ids: flagged(askOne('Concern.ConcernSystemServer', 'cgi_qry_concern_status', param, MINE).map_singer_status) }
+      return { ids: flagged(askOne('Concern.ConcernSystemServer', 'cgi_qry_concern_status', param, MINE), 'map_singer_status') }
     }
-    case 'playlist': {
-      const saved = list(askOne(...FAVORITE_PLAYLISTS, { uin: euin(), offset: 0, size: 1000 }, MINE).v_list).map(row => text(row.tid))
-      return { ids: ids.filter(id => saved.includes(id)) }
+    case 'playlist': { // 没有按编号查的接口，翻到都找着了，或者翻完
+      const saved = new Set(), missing = () => ids.some(id => !saved.has(id))
+      for (let at = 0, total = 1; missing() && at < total;) {
+        const data = askOne(...FAVORITE_PLAYLISTS, { uin: euin(), offset: at, size: 1000 }, MINE)
+        total = countOf(data, 'total')
+        const rows = rowsOf(data, 'v_list', total)
+        if (!rows.length && at < total) throw incomplete()
+        for (const row of rows) saved.add(text(row.tid))
+        at += rows.length
+      }
+      return { ids: ids.filter(id => saved.has(id)) }
     }
   }
   throw fail('unsupported', '不支持收藏这种内容')
@@ -1646,7 +1688,7 @@ function isFavorite(q) {
 
 // ownDir 查自己建的歌单的目录编号，写操作只认它。不是自己建的不给改。
 function ownDir(ref, action) {
-  const row = list(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE).v_playlist).find(item => text(item.tid) === text(ref && ref.id))
+  const row = rowsOf(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE), 'v_playlist').find(item => text(item.tid) === text(ref && ref.id))
   if (!row) throw fail('forbidden', '只能' + action + '自己建的歌单')
   return int(row.dirId)
 }
@@ -1658,8 +1700,8 @@ function playlistCreate(q) {
   const made = data.result || data
   const id = text(made.tid)
   if (int(id) > 0) return { ref: { type: 'playlist', id } }
-  // 返回里没有编号时，从自己的歌单里找刚建的那张。
-  const row = ownRows(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE)).filter(item => int(item.dirId) === int(made.dirId) || !made.dirId && plain(item.dirName) === title)
+  // 返回里没有编号时，从自己的歌单里找刚建的那张。只按名字找的要是这几分钟里建的，免得认成以前同名的。
+  const row = ownRows(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE)).filter(item => int(item.dirId) === int(made.dirId) || !made.dirId && plain(item.dirName) === title && Date.now() - int(item.createTime) * SECOND < 10 * MINUTE)
     .sort((a, b) => int(b.createTime) - int(a.createTime))[0]
   if (!row) throw fail('unavailable', '歌单建好了，但还查不到，请稍后刷新')
   return { ref: { type: 'playlist', id: text(row.tid) } }

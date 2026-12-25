@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.audius",
   "name": "Audius",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "听独立音乐人的歌：搜索、热门榜、歌单和整首播放，不用登录",
   "author": "FYMS",
   "homepage": "https://audius.co",

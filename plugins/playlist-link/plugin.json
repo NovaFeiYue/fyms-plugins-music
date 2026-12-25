@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.playlist-link",
   "name": "国外歌单导入",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
   "author": "FYMS",
   "homepage": "https://github.com/NovaFeiYue/fyms-plugins-music",

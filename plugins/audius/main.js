@@ -40,9 +40,17 @@ function ask(path, params = {}) {
 }
 function one(data) {
   const item = Array.isArray(data) ? data[0] : data
-  if (!item || item.is_delete || item.is_deactivated) throw fail('not_found', 'Audius 上没有这一项了')
+  if (!item || !item.id) throw incomplete() // 真的没有时是 404，见 ask
+  if (item.is_delete || item.is_deactivated) throw fail('not_found', 'Audius 上没有这一项了')
   return item
 }
+
+// rows 读一定该有的列表。不是列表就是没有取到，不能当成空的。
+function rows(data) {
+  if (!Array.isArray(data)) throw incomplete()
+  return data
+}
+function incomplete() { return fail('unavailable', 'Audius 的回答缺了一部分，稍后再试') }
 
 // ---- 把 Audius 的写法换成 FYMS 的 ----
 
@@ -92,7 +100,7 @@ function artist(item) {
 // page 取一页。下一页按这一页要了多少往后数：有的项会被去掉，不能按剩下的数。
 function page(path, params, q, convert, keep = () => true) {
   const offset = Math.max(Number(q.cursor) || 0, 0), limit = Math.min(Math.max(q.limit || 50, 1), MOST)
-  const got = list(ask(path, { ...params, limit, offset }))
+  const got = rows(ask(path, { ...params, limit, offset }))
   return { items: got.filter(keep).map(convert).filter(Boolean), ...compact({ next: got.length >= limit ? String(offset + limit) : undefined }) }
 }
 
@@ -124,7 +132,7 @@ function children(q) {
   switch (q.ref.type + '.' + q.relation) {
     case 'playlist.tracks':
     case 'album.tracks': { // 这个接口不分页，一次给全部
-      const offset = Math.max(Number(q.cursor) || 0, 0), all = list(ask('/playlists/' + id + '/tracks')).map(track).filter(Boolean)
+      const offset = Math.max(Number(q.cursor) || 0, 0), all = rows(ask('/playlists/' + id + '/tracks')).map(track).filter(Boolean)
       const items = all.slice(offset, offset + q.limit).map((item, i) => q.ref.type !== 'album' ? item : { ...item, trackNo: offset + i + 1, album: item.album && { ...item.album, id: q.ref.id } })
       return offset + q.limit < all.length ? { items, next: String(offset + q.limit), total: all.length } : { items, total: all.length }
     }

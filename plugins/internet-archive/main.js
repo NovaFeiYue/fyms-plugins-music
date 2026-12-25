@@ -120,7 +120,9 @@ function open(id) {
   const saved = store.get('item:' + id)
   if (saved) return saved
   const answer = ask(SITE + '/metadata/' + id), meta = answer.metadata
-  if (!meta) throw fail('not_found', 'archive.org 上没有这一项了')
+  if (!Object.keys(answer).length || answer.is_dark) throw fail('not_found', 'archive.org 上没有这一项了') // 没有的项回一个空的 {}
+  // 少了资料或文件列表就是没有取到。存下来的话，里面的歌一整天都会被当成没有了。
+  if (!meta || !Array.isArray(answer.files) || !answer.files.length && answer.files_count > 0) throw fail('unavailable', 'archive.org 的回答缺了一部分，稍后再试')
   const item = {
     album: compact({ ...albumOf(id, meta), description: [text(meta.venue), text(meta.coverage), plain(meta.description)].filter(line => line.length > 1).join('\n'), genres: list(meta.genre).map(String).slice(0, 5) }),
     audio: /^(etree|audio)$/.test(text(meta.mediatype)),

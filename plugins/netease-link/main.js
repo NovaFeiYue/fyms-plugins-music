@@ -68,10 +68,10 @@ function readHead(id, ctx) {
   const saved = store.get(key)
   if (saved) return saved
   const found = ask('/api/v6/playlist/detail', 'id=' + id + '&n=1', ctx).playlist
-  if (!found) throw fail('unavailable', '网易云音乐没有给出歌单内容')
+  if (!found || !Array.isArray(found.trackIds) || !found.trackIds.length && found.trackCount > 0) throw fail('unavailable', '网易云音乐没有给出歌单内容')
   const list = {
     title: String(found.name || '网易云歌单'), owner: String(found.creator && found.creator.nickname || ''),
-    cover: String(found.coverImgUrl || '').replace(/^http:/, 'https:'), ids: (found.trackIds || []).map(item => item.id),
+    cover: String(found.coverImgUrl || '').replace(/^http:/, 'https:'), ids: found.trackIds.map(item => item.id),
   }
   store.set(key, list, KEEP_SECONDS)
   return list
@@ -79,8 +79,10 @@ function readHead(id, ctx) {
 
 // readTracks 按编号查歌名，次序照歌单里的来。查不到的跳过。
 function readTracks(ids, ctx) {
-  const songs = ask('/api/v3/song/detail', 'c=' + encodeURIComponent(JSON.stringify(ids.map(id => ({ id })))), ctx).songs || []
-  const known = new Map(songs.map(song => [song.id, song]))
+  const { songs, privileges } = ask('/api/v3/song/detail', 'c=' + encodeURIComponent(JSON.stringify(ids.map(id => ({ id })))), ctx)
+  const known = new Map((songs || []).map(song => [song.id, song])), told = new Set((privileges || []).map(one => one.id))
+  // 没有了的歌不在 songs 里，但 privileges 里照样有它；两边都没有，就是回答残缺，不能当成歌单变短了。
+  if (ids.some(id => !known.has(id) && !told.has(id))) throw fail('unavailable', '网易云音乐的回答缺了一部分，稍后再试')
   return ids.map(id => known.get(id)).filter(song => song && song.name).map(song => {
     const track = { title: song.name, artists: (song.ar || []).map(artist => artist.name).filter(Boolean) }
     if (song.al && song.al.name) track.album = song.al.name

@@ -194,7 +194,10 @@ function deezer({ type, id }, cursor, ctx) {
   if (type === 'track') return compact({ title: text(head.title), cover: head.album && { url: head.album.cover_xl }, tracks: [song(head, nativeSongs([head], '/track/' + id, type, ctx))], total: 1 })
   const start = Number(cursor) || 0
   const path = '/' + type + '/' + id + '/tracks?index=' + start + '&limit=' + DEEZER_PAGE, page = deezerAsk(path, type, ctx)
-  const items = page.data || [], native = nativeSongs(items, path, type, ctx), total = Number(page.total) || Number(head.nb_tracks) || items.length, end = start + items.length
+  // 少了这一页的歌或总数，或者说后面还有却给了空的，都是没有取到，不能当成到底了。
+  const items = page.data, total = Number(page.total)
+  if (!Array.isArray(items) || page.total === null || !(total >= 0) || !items.length && start < total) throw fail('unavailable', 'Deezer 的回答缺了一部分，稍后再试')
+  const native = nativeSongs(items, path, type, ctx), end = start + items.length
   return compact({
     title: text(head.title) || 'Deezer 歌单', owner: text(head.creator && head.creator.name || head.artist && head.artist.name),
     cover: (head.picture_xl || head.cover_xl) && { url: head.picture_xl || head.cover_xl },

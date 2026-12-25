@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.netease-link",
   "name": "网易云歌单导入",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
   "author": "FYMS",
   "homepage": "https://music.163.com",

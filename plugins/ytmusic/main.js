@@ -354,11 +354,14 @@ function children(q) {
 
 function playlistTracks(id, cursor) {
   let shelf
-  if (cursor) shelf = { contents: find(ask('browse', { continuation: cursor }).onResponseReceivedActions, 'continuationItems')[0] }
-  else {
+  if (cursor) {
+    shelf = { contents: find(ask('browse', { continuation: cursor }).onResponseReceivedActions, 'continuationItems')[0] }
+    if (!Array.isArray(shelf.contents)) throw fail('unavailable', 'YouTube Music 没有给出后面的歌，稍后再试') // 不能当成到底了
+  } else {
     const page = browseTo('VL' + id)
     shelf = find(page.contents, 'musicPlaylistShelfRenderer')[0]
     if (!shelf && !plain(headerOf(page).title)) throw missing('这张歌单')
+    if (!shelf && playlistDetail('playlist', id, page).trackCount) throw fail('unavailable', 'YouTube Music 没有给出歌单里的歌，稍后再试')
   }
   const items = entries(shelf && shelf.contents).filter(item => item.ref.type === 'track')
   const token = nextToken(shelf)

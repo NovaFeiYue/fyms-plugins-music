@@ -2,6 +2,10 @@ name: 发布
 
 # 合并后给还没发布过的版本打包，更新索引，发布到 GitHub Pages。
 # 要先在 Settings → Pages 里把来源选成 GitHub Actions。
+#
+# 分成三步，各自只有要用的权限：打包时运行别人的镜像，只能读；提交只能写仓库；部署只能写 Pages。
+# 用到的 Action 都写明完整的提交号，镜像写明摘要（见 config.sh）：标签可以被改指到别的内容。
+# 哪一步失败了，在 Actions 里点「Re-run failed jobs」接着做，不用从头来。
 on:
   push:
     branches: [main]
@@ -11,36 +15,66 @@ concurrency:
   group: publish
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 jobs:
-  publish:
+  build:
+    name: 打包
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: 打包新版本
+        run: bash .github/plugins.sh pack "$RUNNER_TEMP/packages"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          if-no-files-found: error
+          overwrite: true
+
+  save:
+    name: 核对并提交
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      ready: ${{ steps.save.outputs.ready }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+      - id: save
+        run: bash .github/save.sh "$RUNNER_TEMP/packages"
+      - if: steps.save.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: packages
+
+  deploy:
+    name: 部署
+    needs: save
+    if: needs.save.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: main
-      - name: 打包新版本
-        run: bash .github/plugins.sh pack
-      - name: 保存新的安装包
-        run: |
-          git add packages
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "发布新版本"
-            git push
-          fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: packages
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
