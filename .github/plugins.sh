@@ -53,4 +53,3 @@ if ! compgen -G 'packages/*.fyp' > /dev/null; then
   exit 1
 fi
 [[ "$changed" == 0 && -f packages/index.json ]] || fyms index packages -name "$REPO_NAME"
-python3 .github/enrich.py packages # 镜像太旧，不会写图标和用途，这里补上
