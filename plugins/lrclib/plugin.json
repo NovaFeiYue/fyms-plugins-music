@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.lrclib",
   "name": "LRCLIB 歌词",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
   "author": "FYMS",
   "homepage": "https://lrclib.net",

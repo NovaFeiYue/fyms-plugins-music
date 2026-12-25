@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.ytmusic",
   "name": "YouTube Music",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
   "author": "FYMS",
   "homepage": "https://music.youtube.com",

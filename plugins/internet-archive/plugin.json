@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.internet-archive",
   "name": "Internet Archive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
   "author": "FYMS",
   "homepage": "https://archive.org/details/audio",

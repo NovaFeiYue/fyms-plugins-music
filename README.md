@@ -13,7 +13,6 @@
 | [Internet Archive](./plugins/internet-archive/README.md) | 现场录音、网络厂牌和 78 转老唱片，按专辑搜。不用登录，没有地区限制 |
 | [LRCLIB 歌词](./plugins/lrclib/README.md) | 给没有歌词的歌补歌词，有的带逐字时间。不用登录 |
 | [国外歌单导入](./plugins/playlist-link/README.md) | 粘贴 Spotify、Apple Music、Deezer 的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录 |
-| [网易云歌单导入](./plugins/netease-link/README.md) | 粘贴网易云音乐的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录，也不从网易云播放。装了「网易云音乐」就不用它，请只留一个 |
 
 > 这些插件都不是官方出品，与腾讯音乐（QQ 音乐、酷狗音乐）、抖音集团、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
 
@@ -72,6 +71,8 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 
 装了「网易云音乐」的，网易云的歌直接从网易云播放。其他的要先有别的音乐来源，例如 QQ 音乐、YouTube Music 插件或本地歌曲，否则找不到歌。Spotify 的歌单只读得到前 100 首。
 
+「[网易云歌单导入](./plugins/netease-link/README.md)」已经并入「网易云音乐」。还装着它的照常能用，装好「网易云音乐」以后可以卸载，导入过的歌单照常更新。
+
 ## 用不了时
 
 - **「发现」里装不了，说需要更新 FYMS**：版本太旧，见上面「需要什么」。
@@ -83,6 +84,7 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 | 目录 | 内容 |
 | --- | --- |
 | `plugins/` | 插件源码，每个目录一个 |
+| `icons/` | 图标：SVG 源文件，和转成 `icon.png` 的脚本 |
 | `packages/` | 已发布的安装包和索引，由自动发布生成，不要手改 |
 
 想自己写插件，看 [FYMS 官方插件仓库](https://github.com/NovaFeiYue/fyms-plugins)里的文档。

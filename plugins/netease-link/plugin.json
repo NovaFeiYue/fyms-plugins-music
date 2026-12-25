@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.netease-link",
   "name": "网易云歌单导入",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
   "author": "FYMS",
   "homepage": "https://music.163.com",
@@ -29,5 +29,6 @@
   },
   "limits": { "memoryMb": 128, "buckets": { "default": { "everyMs": 500, "burst": 4 } } },
   "settings": [],
-  "dataVersion": 1
+  "dataVersion": 1,
+  "replacedBy": "fyms.netease"
 }

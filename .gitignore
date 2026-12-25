@@ -1,3 +1,5 @@
 settings.local.json
 *.fyp
 !packages/*.fyp
+node_modules/
+package-lock.json
