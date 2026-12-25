@@ -1,0 +1,6211 @@
+{
+ "track": {
+  "status_info": {
+   "now": 1798122364,
+   "now_ts_ms": 1798122364785
+  },
+  "lyric": {
+   "type": "krc",
+   "content": "",
+   "translations": {}
+  },
+  "track": {
+   "id": "7623708409731287057",
+   "album": {
+    "id": "7623708409731270673",
+    "name": "等晴天",
+    "release_date": 1776124800,
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/ocfUxOiQPBBFSf2IAISA2ACSEYNgsqQjDtZ5EB",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "b0a583"
+     },
+     {
+      "rgb": "897e5d"
+     }
+    ],
+    "playing_wave_color": null,
+    "paused_wave_color": null
+   },
+   "artists": [
+    {
+     "id": "6799901283898624002",
+     "name": "周深",
+     "url_avatar": {
+      "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "state": {
+      "blocked_by_me": false
+     },
+     "simple_display_name": "周深",
+     "user_artist_type": 2
+    }
+   ],
+   "duration": 268921,
+   "name": "等晴天",
+   "preview": {
+    "duration": 30001,
+    "start": 77760,
+    "vid": "v10ad6g50000d76g7ufog65nasms7rbg",
+    "bit_rates": [
+     {
+      "br": 68694,
+      "size": 257604,
+      "quality": "medium"
+     },
+     {
+      "br": 132697,
+      "size": 497616,
+      "quality": "higher"
+     },
+     {
+      "br": 260804,
+      "size": 978015,
+      "quality": "highest"
+     }
+    ]
+   },
+   "state": {},
+   "vid": "v10ad6g50000d8ue6mvog65l5q61dvbg",
+   "label_info": {
+    "only_vip_download": true,
+    "quality_only_vip_can_download": [
+     "medium",
+     "higher",
+     "highest"
+    ],
+    "quality_only_vip_can_play": [
+     "lossless"
+    ],
+    "is_original": true,
+    "quality_map": {
+     "spatial": {
+      "play_detail": {
+       "condition": "benefit_play_spatial",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_spatial",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "hi_res": {
+      "play_detail": {
+       "condition": "benefit_play_hi_res",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": null
+     },
+     "medium": {
+      "play_detail": {
+       "condition": "benefit_play_medium",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_medium",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "higher": {
+      "play_detail": {
+       "condition": "benefit_play_higher",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_higher",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "highest": {
+      "play_detail": {
+       "condition": "benefit_play_highest",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_highest",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "lossless": {
+      "play_detail": {
+       "condition": "benefit_play_lossless",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_lossless",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     }
+    }
+   },
+   "sim_id": 7623709782934816820,
+   "bit_rates": [
+    {
+     "br": 68176,
+     "size": 2291763,
+     "quality": "medium"
+    },
+    {
+     "br": 132190,
+     "size": 4443611,
+     "quality": "higher"
+    },
+    {
+     "br": 260219,
+     "size": 8747306,
+     "quality": "highest"
+    }
+   ],
+   "audition_info": {
+    "vid": "v10ad6g50000d76g7ufog65nasms7rbg",
+    "start_time_ms": 77760,
+    "duration_ms": 30001
+   },
+   "song_maker_team": {
+    "composers": [
+     {
+      "name": "夏伟淳@壹橙Music"
+     }
+    ],
+    "lyricists": [
+     {
+      "name": "黄依依@壹橙Music"
+     },
+     {
+      "name": "夏伟淳@壹橙Music"
+     }
+    ]
+   },
+   "media_type": "track",
+   "chorus": {
+    "duration": 0,
+    "start": 77760
+   },
+   "limited_free_info": null,
+   "vocal": 1,
+   "lang_codes": [
+    "ZH"
+   ],
+   "first_vocal": {
+    "duration": 51072,
+    "start": 26688
+   },
+   "sharable_platforms": [
+    "link",
+    "aweme",
+    "duoshan"
+   ],
+   "sim_id_v3": 472805589762,
+   "plug_status": {
+    "can_plug": false,
+    "is_plugged": false
+   },
+   "tags": [
+    {
+     "category": {
+      "tag_id": 1,
+      "tag_name": "Genre"
+     },
+     "first_level_tag": {
+      "tag_id": 6730932201380170498,
+      "tag_name": "Pop"
+     }
+    },
+    {
+     "category": {
+      "tag_id": 1,
+      "tag_name": "Genre"
+     },
+     "first_level_tag": {
+      "tag_id": 6730932201380170498,
+      "tag_name": "Pop"
+     },
+     "second_level_tag": {
+      "tag_id": 6826166022211373057,
+      "tag_name": "Chinese Pop"
+     }
+    }
+   ],
+   "is_support_bell": false,
+   "check_context": "{\"req_time\":1798122364}",
+   "lyric_poster": {
+    "disabled": false
+   }
+  },
+  "track_player": {
+   "expire_at": 1798208764,
+   "video_model": "{\"video_duration\": 268.922, \"video_list\": [{\"main_url\": \"https://v11-luna.douyinvod.com/fake/highest.m4a\", \"backup_url\": \"https://v3-luna.douyinvod.com/fake/highest.m4a\", \"video_meta\": {\"quality\": \"highest\", \"vtype\": \"m4a\", \"bitrate\": 257457, \"codec_type\": \"aac\", \"size\": 8654501, \"file_id\": \"240b77dc1ef643449cfe4f0850078a0b\", \"file_hash\": \"bd131439982feadc8c08dd633af42426\", \"real_bitrate\": 257457, \"audio_sample_rate\": \"44100\"}, \"gear_des_key\": \"0:M4A|1:audio|2:aac|5:highest|10000:105\"}, {\"main_url\": \"https://v11-luna.douyinvod.com/fake/medium.m4a\", \"backup_url\": \"https://v3-luna.douyinvod.com/fake/medium.m4a\", \"video_meta\": {\"quality\": \"medium\", \"vtype\": \"m4a\", \"bitrate\": 65415, \"codec_type\": \"aac\", \"size\": 2198958, \"file_id\": \"58d9960e94344973a015185ee3b8510f\", \"file_hash\": \"d43a05e43ab57ecc8d026a5295bc1fe5\", \"real_bitrate\": 65415, \"audio_sample_rate\": \"44100\"}, \"gear_des_key\": \"0:M4A|1:audio|2:aac|5:medium|10000:105\"}, {\"main_url\": \"https://v11-luna.douyinvod.com/fake/higher.m4a\", \"backup_url\": \"https://v3-luna.douyinvod.com/fake/higher.m4a\", \"video_meta\": {\"quality\": \"higher\", \"vtype\": \"m4a\", \"bitrate\": 129429, \"codec_type\": \"aac\", \"size\": 4350806, \"file_id\": \"5e7d9dded6ca4231ad1911f6dbb7b78b\", \"file_hash\": \"36d044faa782ca5d157d53d909c37b9b\", \"real_bitrate\": 129429, \"audio_sample_rate\": \"44100\"}, \"gear_des_key\": \"0:M4A|1:audio|2:aac|5:higher|10000:105\"}]}"
+  },
+  "risk_result": 0,
+  "expire_at": 1798124164
+ },
+ "vip": {
+  "status_info": {
+   "now": 1798122365,
+   "now_ts_ms": 1798122365979
+  },
+  "lyric": {
+   "type": "krc",
+   "content": "",
+   "translations": {}
+  },
+  "track": {
+   "id": "6705003948140398594",
+   "album": {
+    "id": "6705003891840256001",
+    "name": "华纳我爱经典系列 Beyond",
+    "release_date": 925488000,
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/a9ef1dc07b634fffac4e7874540750ba",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "9b3e2a"
+     },
+     {
+      "rgb": "642314"
+     }
+    ],
+    "playing_wave_color": null,
+    "paused_wave_color": null
+   },
+   "artists": [
+    {
+     "id": "6816686865278568450",
+     "name": "Beyond",
+     "url_avatar": {
+      "uri": "tos-cn-v-2774c002/ocAJAfqWDBAlFAetx4EjIbELOBQELwJg9GZpyC",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "state": {
+      "blocked_by_me": false
+     },
+     "simple_display_name": "Beyond",
+     "user_artist_type": 1
+    }
+   ],
+   "duration": 239507,
+   "name": "海阔天空",
+   "preview": {
+    "duration": 30001,
+    "start": 157248,
+    "vid": "v10ad6g50000cebusobc77u98nr4v9t0",
+    "bit_rates": [
+     {
+      "br": 132684,
+      "size": 497566,
+      "quality": "higher"
+     }
+    ]
+   },
+   "state": {},
+   "vid": "v10ad6aa0000c046717f9skdjtl77npg",
+   "label_info": {
+    "only_vip_download": true,
+    "only_vip_playable": true,
+    "quality_only_vip_can_download": [
+     "medium",
+     "higher",
+     "highest"
+    ],
+    "quality_only_vip_can_play": [
+     "lossless"
+    ],
+    "is_original": true,
+    "quality_map": {
+     "highest": {
+      "play_detail": {
+       "condition": "benefit_play_highest",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_highest",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "lossless": {
+      "play_detail": {
+       "condition": "benefit_play_lossless",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_lossless",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "spatial": {
+      "play_detail": {
+       "condition": "benefit_play_spatial",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_spatial",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "hi_res": {
+      "play_detail": {
+       "condition": "benefit_play_hi_res",
+       "need_vip": true,
+       "need_purchase": false
+      },
+      "download_detail": null
+     },
+     "medium": {
+      "play_detail": {
+       "condition": "benefit_play_medium",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_medium",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     },
+     "higher": {
+      "play_detail": {
+       "condition": "benefit_play_higher",
+       "need_vip": false,
+       "need_purchase": false
+      },
+      "download_detail": {
+       "condition": "benefit_download_higher",
+       "need_vip": true,
+       "need_purchase": false
+      }
+     }
+    }
+   },
+   "sim_id": 6814496557828671490,
+   "bit_rates": [
+    {
+     "br": 66131,
+     "size": 1979876,
+     "quality": "medium"
+    },
+    {
+     "br": 132172,
+     "size": 3957802,
+     "quality": "higher"
+    },
+    {
+     "br": 324238,
+     "size": 9707182,
+     "quality": "highest"
+    }
+   ],
+   "audition_info": {
+    "vid": "v10ad6g50000cebusobc77u98nr4v9t0",
+    "start_time_ms": 157248,
+    "duration_ms": 30001
+   },
+   "song_maker_team": {
+    "composers": [
+     {
+      "name": "Wong Ka Kui"
+     }
+    ],
+    "lyricists": [
+     {
+      "name": "Wong Ka Kui"
+     }
+    ]
+   },
+   "media_type": "track",
+   "chorus": {
+    "duration": 0,
+    "start": 76224
+   },
+   "limited_free_info": {
+    "queue_types": [],
+    "expire_time": 0,
+    "sign_version": "",
+    "limited_free_type": "",
+    "rewind_prev_intercept_type": "",
+    "intercept_type": ""
+   },
+   "vocal": 1,
+   "lang_codes": [
+    "CT"
+   ],
+   "first_vocal": {
+    "duration": 56448,
+    "start": 19776
+   },
+   "sharable_platforms": [
+    "link",
+    "aweme",
+    "duoshan"
+   ],
+   "sim_id_v3": 328607476994,
+   "plug_status": {
+    "can_plug": false,
+    "is_plugged": false
+   },
+   "tags": [
+    {
+     "category": {
+      "tag_id": 1,
+      "tag_name": "Genre"
+     },
+     "first_level_tag": {
+      "tag_id": 6730932201380170498,
+      "tag_name": "Pop"
+     }
+    },
+    {
+     "category": {
+      "tag_id": 1,
+      "tag_name": "Genre"
+     },
+     "first_level_tag": {
+      "tag_id": 6730932201380170498,
+      "tag_name": "Pop"
+     },
+     "second_level_tag": {
+      "tag_id": 6826173281297516545,
+      "tag_name": "Cantopop"
+     }
+    }
+   ],
+   "is_support_bell": true,
+   "check_context": "{\"version\":\"1796374797-7275494398921136806-tag_ids\",\"req_time\":1798122365}",
+   "lyric_poster": {
+    "disabled": false
+   }
+  },
+  "track_player": {
+   "expire_at": 1798208765,
+   "video_model": "{\"video_duration\": 30.001, \"video_list\": [{\"main_url\": \"https://v11-luna.douyinvod.com/fake/higher.m4a\", \"backup_url\": \"https://v3-luna.douyinvod.com/fake/higher.m4a\", \"video_meta\": {\"quality\": \"higher\", \"vtype\": \"m4a\", \"bitrate\": 129881, \"codec_type\": \"aac\", \"size\": 487073, \"file_id\": \"317b1ee832e146539dae3c3f13d850d0\", \"file_hash\": \"2e6f22364df5826b7348b134ee26eb43\", \"real_bitrate\": 129881, \"audio_sample_rate\": \"44100\"}, \"gear_des_key\": \"0:M4A|1:audio|2:aac|5:higher|10000:105\"}]}"
+  },
+  "risk_result": 0,
+  "expire_at": 1798124165
+ },
+ "gone": {
+  "status_code": 1000005,
+  "status_info": {
+   "log_id": "20261224222607DF7B474F2F182AD5E267",
+   "now": 1798122367,
+   "status_msg": "ERR_RESOURCE_NOT_FOUND",
+   "now_ts_ms": 1798122367164
+  }
+ },
+ "s_track": {
+  "data": {
+   "extra": {
+    "background_color": "",
+    "empty_search": 2,
+    "search_related_info": ""
+   },
+   "result_groups": [
+    {
+     "data": [
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "6705003948140398594",
+        "item_type": "track",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {
+         "base_info": {
+          "duration_ms": 239507,
+          "explicit": false,
+          "id": "6705003948140398594",
+          "item_type": "track",
+          "limiter": {
+           "background_play": false,
+           "can_plug": false,
+           "download_status": 0,
+           "sharable_platforms": [],
+           "share_status": 1
+          },
+          "name": "海阔天空",
+          "relation_media": "",
+          "song_maker_team": {
+           "composers": [
+            {
+             "name": "Wong Ka Kui"
+            }
+           ],
+           "lyricists": [
+            {
+             "name": "Wong Ka Kui"
+            }
+           ]
+          },
+          "sub_name": "",
+          "time_published": 0
+         },
+         "commerce_info": {
+          "digital_track_info": {
+           "amount": 0,
+           "asset_covers": [],
+           "count_purchased": 0,
+           "online_date": 0,
+           "payment_item_id": 0,
+           "payment_item_type": 0,
+           "purchase_cnt_limit": 0,
+           "sale_period": 0
+          },
+          "icon_info": {
+           "type": "svip"
+          },
+          "payment_type": 3,
+          "playable_condition": "membership_type == 'svip'",
+          "quality_map": {
+           "higher": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_higher",
+             "icon_condition": ""
+            }
+           },
+           "highest": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_highest",
+             "icon_condition": ""
+            }
+           },
+           "immersive": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_immersive",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "lossless": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_lossless && membership_type == \"svip\"",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "medium": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_medium",
+             "icon_condition": ""
+            }
+           }
+          }
+         },
+         "display_info": {
+          "cover_url": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/a9ef1dc07b634fffac4e7874540750ba",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          },
+          "label_info": {
+           "instrumental": false,
+           "is_original": true,
+           "tags": [
+            {
+             "category": {
+              "tag_id": 1,
+              "tag_name": "Genre"
+             },
+             "first_level_tag": {
+              "tag_id": 6730932201380170498,
+              "tag_name": "Pop"
+             }
+            },
+            {
+             "category": {
+              "tag_id": 1,
+              "tag_name": "Genre"
+             },
+             "first_level_tag": {
+              "tag_id": 6730932201380170498,
+              "tag_name": "Pop"
+             },
+             "second_level_tag": {
+              "tag_id": 6826173281297516545,
+              "tag_name": "Cantopop"
+             }
+            }
+           ]
+          }
+         },
+         "media_state": {
+          "is_collected": false,
+          "is_plug": false
+         },
+         "player_info": {
+          "player_type": 0,
+          "vid": ""
+         },
+         "related_info": {
+          "album_link": {
+           "id": "6705003891840256001",
+           "name": "华纳我爱经典系列 Beyond",
+           "release_date": 925488000
+          },
+          "artist_links": [
+           {
+            "count_tracks": 0,
+            "id": "6816686865278568450",
+            "name": "Beyond",
+            "simple_display_name": "Beyond",
+            "state": {
+             "blocked_by_me": false
+            },
+            "url_avatar": {
+             "expire_time": 0,
+             "height": 0,
+             "need_complete_url": false,
+             "template": "",
+             "template_prefix": "tplv-b829550vbb",
+             "uri": "tos-cn-v-2774c002/ocAJAfqWDBAlFAetx4EjIbELOBQELwJg9GZpyC",
+             "urls": [
+              "https://p3-luna.douyinpic.com/img/",
+              "https://p6-luna.douyinpic.com/img/"
+             ],
+             "width": 0
+            },
+            "user_artist_type": 1
+           }
+          ]
+         }
+        },
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "f08120c5921a23df-7ee30dd25d403fd2",
+        "item_type": "track",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "7710232319483594803",
+        "item_type": "track",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {
+         "base_info": {
+          "duration_ms": 127272,
+          "explicit": false,
+          "id": "7710232319483594803",
+          "item_type": "track",
+          "limiter": {
+           "background_play": false,
+           "can_plug": false,
+           "download_status": 0,
+           "sharable_platforms": [],
+           "share_status": 1
+          },
+          "name": "海阔天空-BEYOND (现场感)",
+          "relation_media": "",
+          "song_maker_team": {
+           "composers": [
+            {
+             "name": "高磊"
+            }
+           ],
+           "lyricists": [
+            {
+             "name": "/"
+            }
+           ]
+          },
+          "sub_name": "",
+          "time_published": 0
+         },
+         "commerce_info": {
+          "digital_track_info": {
+           "amount": 0,
+           "asset_covers": [],
+           "count_purchased": 0,
+           "online_date": 0,
+           "payment_item_id": 0,
+           "payment_item_type": 0,
+           "purchase_cnt_limit": 0,
+           "sale_period": 0
+          },
+          "icon_info": {
+           "type": ""
+          },
+          "payment_type": 2,
+          "playable_condition": "1 == 1",
+          "quality_map": {
+           "higher": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_higher",
+             "icon_condition": ""
+            }
+           },
+           "highest": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_highest",
+             "icon_condition": ""
+            }
+           },
+           "immersive": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_immersive",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "lossless": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_lossless && membership_type == \"svip\"",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "medium": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_medium",
+             "icon_condition": ""
+            }
+           }
+          }
+         },
+         "display_info": {
+          "card_items": [
+           {
+            "entity": {
+             "cover": {
+              "anchor": {
+               "background_color": {
+                "alpha": "",
+                "rgb": "0c056d"
+               },
+               "link": "",
+               "require_login": true,
+               "show_jump_arrow": true,
+               "style_version": 0,
+               "sweep_light_cnt": 0,
+               "text": {
+                "contents": [
+                 "登录后推荐更准 >"
+                ],
+                "fallback_text": "登录后推荐更准 >",
+                "trunc_pos": 0
+               },
+               "type": "vip",
+               "wave_on": false
+              }
+             }
+            },
+            "is_show": true,
+            "priority_display": false,
+            "type": "cover"
+           }
+          ],
+          "cover_url": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/owR2IOLfAfIfxW2ACAGKIIAvmvsAgEA1AQIoeo",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          },
+          "label_info": {
+           "instrumental": false,
+           "is_original": false,
+           "tags": [
+            {
+             "category": {
+              "tag_id": 1,
+              "tag_name": "Genre"
+             },
+             "first_level_tag": {
+              "tag_id": 6730932201384315650,
+              "tag_name": "R&B/Soul"
+             }
+            }
+           ]
+          }
+         },
+         "media_state": {
+          "is_collected": false,
+          "is_plug": false
+         },
+         "player_info": {
+          "full": {
+           "bit_rates": [
+            {
+             "br": 68270,
+             "quality": "medium",
+             "size": 1085842
+            },
+            {
+             "br": 132252,
+             "quality": "higher",
+             "size": 2103483
+            },
+            {
+             "br": 260301,
+             "quality": "highest",
+             "size": 4140095
+            }
+           ],
+           "duration": {
+            "duration_ms": 127272,
+            "end_ms": 127272,
+            "start_ms": 0
+           },
+           "vid": "v0dad6g10000dc03vmnog65joklqjuvg",
+           "video_model_info": {
+            "expire_at": 1798209666,
+            "vid": "v0dad6g10000dc03vmnog65joklqjuvg",
+            "video_model": "{\"status\":10,\"message\":\"success\",\"version\":3,\"video_id\":\"v0d",
+            "video_model_type": 1
+           }
+          },
+          "player_type": 1,
+          "preview": {
+           "bit_rates": [
+            {
+             "br": 68270,
+             "quality": "medium",
+             "size": 1085842
+            },
+            {
+             "br": 132252,
+             "quality": "higher",
+             "size": 2103483
+            },
+            {
+             "br": 260301,
+             "quality": "highest",
+             "size": 4140095
+            }
+           ],
+           "duration": {
+            "duration_ms": 30000,
+            "end_ms": 30000,
+            "start_ms": 0
+           },
+           "vid": "v0dad6g10000dc03vmnog65joklqjuvg"
+          },
+          "vid": "v0dad6g10000dc03vmnog65joklqjuvg"
+         },
+         "related_info": {
+          "album_link": {
+           "id": "7710232319483316275",
+           "name": "最后一页-江语晨 (现场感)",
+           "release_date": 1795132802
+          },
+          "artist_links": [
+           {
+            "count_tracks": 0,
+            "id": "7701714940575565867",
+            "name": "高磊",
+            "simple_display_name": "高磊",
+            "state": {
+             "blocked_by_me": false
+            },
+            "url_avatar": {
+             "expire_time": 0,
+             "height": 0,
+             "need_complete_url": false,
+             "template": "",
+             "template_prefix": "tplv-b829550vbb",
+             "uri": "tos-cn-v-2774c002/owGCwdUFHfkDVWyaAAAz34f9aNBFDfEVAIIIRh",
+             "urls": [
+              "https://p3-luna.douyinpic.com/img/",
+              "https://p6-luna.douyinpic.com/img/"
+             ],
+             "width": 0
+            },
+            "user_artist_type": 1
+           }
+          ]
+         }
+        },
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "36aa37505c45347d-83970874466beaa3",
+        "item_type": "track",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "7650510774650751010",
+        "item_type": "track",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {
+         "base_info": {
+          "duration_ms": 283272,
+          "explicit": false,
+          "id": "7650510774650751010",
+          "item_type": "track",
+          "limiter": {
+           "background_play": false,
+           "can_plug": false,
+           "download_status": 0,
+           "sharable_platforms": [],
+           "share_status": 1
+          },
+          "name": "海阔天空-粤语版",
+          "relation_media": "",
+          "song_maker_team": {
+           "composers": [
+            {
+             "name": "叶先生"
+            }
+           ],
+           "lyricists": [
+            {
+             "name": "叶先生"
+            }
+           ]
+          },
+          "sub_name": "",
+          "time_published": 0
+         },
+         "commerce_info": {
+          "digital_track_info": {
+           "amount": 0,
+           "asset_covers": [],
+           "count_purchased": 0,
+           "online_date": 0,
+           "payment_item_id": 0,
+           "payment_item_type": 0,
+           "purchase_cnt_limit": 0,
+           "sale_period": 0
+          },
+          "icon_info": {
+           "type": ""
+          },
+          "payment_type": 2,
+          "playable_condition": "1 == 1",
+          "quality_map": {
+           "higher": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_higher",
+             "icon_condition": ""
+            }
+           },
+           "highest": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_highest",
+             "icon_condition": ""
+            }
+           },
+           "immersive": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_immersive",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "lossless": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_lossless && membership_type == \"svip\"",
+             "icon_condition": "\"svip\""
+            }
+           },
+           "medium": {
+            "download_detail": {
+             "condition": "",
+             "icon_condition": ""
+            },
+            "play_detail": {
+             "condition": "benefit_play_medium",
+             "icon_condition": ""
+            }
+           }
+          }
+         },
+         "display_info": {
+          "card_items": [
+           {
+            "entity": {
+             "cover": {
+              "anchor": {
+               "background_color": {
+                "alpha": "",
+                "rgb": "363f49"
+               },
+               "link": "",
+               "require_login": true,
+               "show_jump_arrow": true,
+               "style_version": 0,
+               "sweep_light_cnt": 0,
+               "text": {
+                "contents": [
+                 "登录后推荐更准 >"
+                ],
+                "fallback_text": "登录后推荐更准 >",
+                "trunc_pos": 0
+               },
+               "type": "vip",
+               "wave_on": false
+              }
+             }
+            },
+            "is_show": true,
+            "priority_display": false,
+            "type": "cover"
+           }
+          ],
+          "cover_url": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/f610a4786c77469ca033e6614d782c92",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          },
+          "label_info": {
+           "instrumental": false,
+           "is_original": true,
+           "tags": [
+            {
+             "category": {
+              "tag_id": 1,
+              "tag_name": "Genre"
+             },
+             "first_level_tag": {
+              "tag_id": 6730932201380170498,
+              "tag_name": "Pop"
+             }
+            }
+           ]
+          }
+         },
+         "media_state": {
+          "is_collected": false,
+          "is_plug": false
+         },
+         "player_info": {
+          "full": {
+           "bit_rates": [
+            {
+             "br": 68199,
+             "quality": "medium",
+             "size": 2414610
+            },
+            {
+             "br": 132193,
+             "quality": "higher",
+             "size": 4680303
+            },
+            {
+             "br": 260221,
+             "quality": "highest",
+             "size": 9213153
+            }
+           ],
+           "duration": {
+            "duration_ms": 283272,
+            "end_ms": 283272,
+            "start_ms": 0
+           },
+           "vid": "v0dad6g10000d8m1an7og65s8jkslgv0",
+           "video_model_info": {
+            "expire_at": 1798209666,
+            "vid": "v0dad6g10000d8m1an7og65s8jkslgv0",
+            "video_model": "{\"status\":10,\"message\":\"success\",\"version\":3,\"video_id\":\"v0d",
+            "video_model_type": 1
+           }
+          },
+          "player_type": 1,
+          "preview": {
+           "bit_rates": [
+            {
+             "br": 260221,
+             "quality": "highest",
+             "size": 9213153
+            },
+            {
+             "br": 68199,
+             "quality": "medium",
+             "size": 2414610
+            },
+            {
+             "br": 132193,
+             "quality": "higher",
+             "size": 4680303
+            }
+           ],
+           "duration": {
+            "duration_ms": 30000,
+            "end_ms": 30000,
+            "start_ms": 0
+           },
+           "vid": "v0dad6g10000d8m1an7og65s8jkslgv0"
+          },
+          "vid": "v0dad6g10000d8m1an7og65s8jkslgv0"
+         },
+         "related_info": {
+          "album_link": {
+           "id": "7650510774650718242",
+           "name": "海阔天空-粤语版",
+           "release_date": 1781222402
+          },
+          "artist_links": [
+           {
+            "count_tracks": 0,
+            "id": "7644116745108375595",
+            "name": "叶博耀",
+            "simple_display_name": "叶博耀",
+            "state": {
+             "blocked_by_me": false
+            },
+            "url_avatar": {
+             "expire_time": 0,
+             "height": 0,
+             "need_complete_url": false,
+             "template": "",
+             "template_prefix": "tplv-b829550vbb",
+             "uri": "tos-cn-v-2774c002/ooA8EiYtohIkrUBgTQhaWAWAAErZAS48AEiP0",
+             "urls": [
+              "https://p3-luna.douyinpic.com/img/",
+              "https://p6-luna.douyinpic.com/img/"
+             ],
+             "width": 0
+            },
+            "user_artist_type": 1
+           }
+          ]
+         }
+        },
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "d0bdebce89e3d713-409edae2e8b3c4e3",
+        "item_type": "track",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      }
+     ],
+     "description": "",
+     "display_title": "",
+     "display_type": "",
+     "display_view_all": false,
+     "has_more": true,
+     "id": "tracks",
+     "next_cursor": "20"
+    }
+   ]
+  },
+  "err_msg": "",
+  "err_no": 0,
+  "now": 1798123266
+ },
+ "s_artist": {
+  "data": {
+   "extra": {
+    "background_color": "",
+    "empty_search": 2,
+    "search_related_info": ""
+   },
+   "result_groups": [
+    {
+     "data": [
+      {
+       "entity": {
+        "album": {},
+        "artist": {
+         "base_info": {
+          "alias": [
+           "しゅう しん",
+           "深深",
+           "卡布"
+          ],
+          "born": {
+           "birth_date": "1992年09月29日"
+          },
+          "career": {
+           "occupations": [
+            "DJ"
+           ]
+          },
+          "count_albums": 125,
+          "count_tracks": 309,
+          "full_display_name": "周深",
+          "id": "6799901283898624002",
+          "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+          "name": "周深",
+          "name_translation": "Charlie",
+          "nationality": "中国",
+          "search_explain_info": "",
+          "simple_display_name": "周深",
+          "url_avatar": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation": {
+          "user_artist_type": 1
+         },
+         "state": {
+          "blocked_by_me": false
+         }
+        },
+        "deeplink": {},
+        "id": "6799901283898624002",
+        "item_type": "artist",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "2f1632e6ff8dd4d9-01dec48f5e87cc48",
+        "item_type": "artist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {
+         "base_info": {
+          "alias": [],
+          "born": {
+           "birth_date": ""
+          },
+          "career": {
+           "occupations": []
+          },
+          "count_albums": 2,
+          "count_tracks": 2,
+          "full_display_name": "周深的真心粉",
+          "id": "7393262612572506153",
+          "intro": "华语音乐人，代表作《香港回归27周年》",
+          "name": "周深的真心粉",
+          "name_translation": "",
+          "nationality": "中国",
+          "search_explain_info": "",
+          "simple_display_name": "周深的真心粉",
+          "url_avatar": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/oE8nmBE2lABVgMC0EnDtBmK8nQiuZfXiWAClfA",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation": {
+          "user_artist_type": 1
+         },
+         "state": {
+          "blocked_by_me": false
+         }
+        },
+        "deeplink": {},
+        "id": "7393262612572506153",
+        "item_type": "artist",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "9116c893601a66c7-88c722da3739274a",
+        "item_type": "artist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {
+         "base_info": {
+          "alias": [],
+          "born": {
+           "birth_date": ""
+          },
+          "career": {
+           "occupations": []
+          },
+          "count_albums": 1,
+          "count_tracks": 1,
+          "full_display_name": "白浅熙想嫁给周深",
+          "id": "7172044899641772045",
+          "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+          "name": "白浅熙想嫁给周深",
+          "name_translation": "",
+          "nationality": "中国",
+          "search_explain_info": "",
+          "simple_display_name": "白浅熙想嫁给周深",
+          "url_avatar": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/oswApEcyPDmAAAiCizKEBPx8YWrZBULP50jJA",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation": {
+          "user_artist_type": 1
+         },
+         "state": {
+          "blocked_by_me": false
+         }
+        },
+        "deeplink": {},
+        "id": "7172044899641772045",
+        "item_type": "artist",
+        "playlist": {},
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "780919037c3c8625-974a63c55b07d0c4",
+        "item_type": "artist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      }
+     ],
+     "description": "",
+     "display_title": "",
+     "display_type": "",
+     "display_view_all": false,
+     "has_more": true,
+     "id": "artists",
+     "next_cursor": "20"
+    }
+   ]
+  },
+  "err_msg": "",
+  "err_no": 0,
+  "now": 1798122373
+ },
+ "s_playlist": {
+  "data": {
+   "extra": {
+    "background_color": "",
+    "empty_search": 2,
+    "search_related_info": ""
+   },
+   "result_groups": [
+    {
+     "data": [
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "7590229753400410154",
+        "item_type": "playlist",
+        "playlist": {
+         "base_info": {
+          "create_time": 1767343204,
+          "desc": "仅歌曲，不含伴奏",
+          "id": "7590229753400410154",
+          "is_private": false,
+          "owner_id": "_000xM8h0oHQAHFZKXfc1DdSBK-rX7rhpRiX",
+          "review_status": "Accept",
+          "search_explain_info": "",
+          "sub_title": "",
+          "title": "周深全部歌曲",
+          "type": 2,
+          "update_time": 1798121166
+         },
+         "display_info": {
+          "cover_gradient_effect_color": [
+           {
+            "alpha": "",
+            "rgb": "6a7884"
+           },
+           {
+            "alpha": "",
+            "rgb": "121212"
+           }
+          ],
+          "cover_shadow_color": {
+           "alpha": "",
+           "rgb": "141a1f"
+          },
+          "playlist_video_button": {
+           "reason": "",
+           "switch": 0
+          },
+          "snack_bar_color": {
+           "alpha": "",
+           "rgb": "54606b"
+          },
+          "url_cover": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-i-b829550vbb/0baa4516a20b4a9fbd581f2f26f0dd9f",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation_info": {
+          "owner": {
+           "artist_id": "0",
+           "id": "2810820029066512",
+           "medium_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+            ],
+            "width": 0
+           },
+           "nickname": "用户乙",
+           "thumb_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+            ],
+            "width": 0
+           }
+          },
+          "user_artist_info": 0
+         },
+         "resource_cnt": {
+          "douyin_like_video_cnt": 0,
+          "media_count": 218,
+          "mv_cnt": 0,
+          "track_cnt": 218,
+          "ugc_video_cnt": 0
+         },
+         "state": {
+          "is_collected": false,
+          "is_plug": false
+         }
+        },
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "49624145d93b5cdc-3af75129c0786790",
+        "item_type": "playlist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "7488645332889911331",
+        "item_type": "playlist",
+        "playlist": {
+         "base_info": {
+          "create_time": 1743717562,
+          "desc": "",
+          "id": "7488645332889911331",
+          "is_private": false,
+          "owner_id": "_0006L8xnNFFJuD91JDejeiwlTBoPpCVMn0Z",
+          "review_status": "Accept",
+          "search_explain_info": "",
+          "sub_title": "",
+          "title": "周深的所有歌曲",
+          "type": 2,
+          "update_time": 1798116695
+         },
+         "display_info": {
+          "cover_gradient_effect_color": [
+           {
+            "alpha": "",
+            "rgb": "96533b"
+           },
+           {
+            "alpha": "",
+            "rgb": "121212"
+           }
+          ],
+          "cover_shadow_color": {
+           "alpha": "",
+           "rgb": "27130c"
+          },
+          "playlist_video_button": {
+           "reason": "",
+           "switch": 0
+          },
+          "snack_bar_color": {
+           "alpha": "",
+           "rgb": "7c422d"
+          },
+          "url_cover": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-v-2774c002/o4on33GsUEliWuIAiztwEwB9igfABAEACE39A5",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation_info": {
+          "owner": {
+           "artist_id": "0",
+           "id": "910842496291886",
+           "medium_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143"
+            ],
+            "width": 0
+           },
+           "nickname": "用户丙",
+           "thumb_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oADZVVfFA0fYqFAAjMxCAaNyEVIAgEsg9iBArW.jpeg?from=3782654143"
+            ],
+            "width": 0
+           }
+          },
+          "user_artist_info": 0
+         },
+         "resource_cnt": {
+          "douyin_like_video_cnt": 0,
+          "media_count": 148,
+          "mv_cnt": 0,
+          "track_cnt": 148,
+          "ugc_video_cnt": 0
+         },
+         "state": {
+          "is_collected": false,
+          "is_plug": false
+         }
+        },
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "60f9efa1de4cea1c-b840c46fb52104df",
+        "item_type": "playlist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      },
+      {
+       "entity": {
+        "album": {},
+        "artist": {},
+        "deeplink": {},
+        "id": "7195504001864482876",
+        "item_type": "playlist",
+        "playlist": {
+         "base_info": {
+          "create_time": 1675846621,
+          "desc": "",
+          "id": "7195504001864482876",
+          "is_private": false,
+          "owner_id": "_000p3aMmmqQPy0efiEDHROfLFJ9ttFFR_FI",
+          "review_status": "Accept",
+          "search_explain_info": "",
+          "sub_title": "",
+          "title": "周深｜热门歌曲",
+          "type": 2,
+          "update_time": 1798116486
+         },
+         "display_info": {
+          "cover_gradient_effect_color": [
+           {
+            "alpha": "",
+            "rgb": "5c4923"
+           },
+           {
+            "alpha": "",
+            "rgb": "121212"
+           }
+          ],
+          "cover_shadow_color": {
+           "alpha": "",
+           "rgb": "2a1f09"
+          },
+          "playlist_video_button": {
+           "reason": "",
+           "switch": 0
+          },
+          "snack_bar_color": {
+           "alpha": "",
+           "rgb": "4f3e1d"
+          },
+          "url_cover": {
+           "expire_time": 0,
+           "height": 0,
+           "need_complete_url": false,
+           "template": "",
+           "template_prefix": "tplv-b829550vbb",
+           "uri": "tos-cn-i-b829550vbb/d54b9b3db5cb44c4ad8f4093fab590ab",
+           "urls": [
+            "https://p3-luna.douyinpic.com/img/",
+            "https://p6-luna.douyinpic.com/img/"
+           ],
+           "width": 0
+          }
+         },
+         "relation_info": {
+          "owner": {
+           "artist_id": "0",
+           "id": "3756385368281646",
+           "medium_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143"
+            ],
+            "width": 0
+           },
+           "nickname": "用户甲",
+           "thumb_avatar_url": {
+            "expire_time": 0,
+            "height": 0,
+            "need_complete_url": true,
+            "template": "",
+            "template_prefix": "",
+            "uri": "",
+            "urls": [
+             "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143",
+             "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143",
+             "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_bd141a5b47e553c06fbe2cbff05b8324.jpeg?from=3782654143"
+            ],
+            "width": 0
+           }
+          },
+          "user_artist_info": 0
+         },
+         "resource_cnt": {
+          "douyin_like_video_cnt": 0,
+          "media_count": 48,
+          "mv_cnt": 0,
+          "track_cnt": 48,
+          "ugc_video_cnt": 0
+         },
+         "state": {
+          "is_collected": false,
+          "is_plug": false
+         }
+        },
+        "scene_mode": {},
+        "search_segment": {},
+        "track": {},
+        "video": {}
+       },
+       "meta": {
+        "activity_match": {},
+        "display_style": {},
+        "doc_id": "23c6cbf1679b040b-97fb83c429c286c3",
+        "item_type": "playlist",
+        "lyrics_match": {
+         "match_end_index": 0,
+         "match_start_index": 0,
+         "snippet": ""
+        },
+        "track_match": {}
+       }
+      }
+     ],
+     "description": "",
+     "display_title": "",
+     "display_type": "",
+     "display_view_all": false,
+     "has_more": true,
+     "id": "playlists",
+     "next_cursor": "20"
+    }
+   ]
+  },
+  "err_msg": "",
+  "err_no": 0,
+  "now": 1798122376
+ },
+ "sug": {
+  "data": {
+   "sugs": [
+    {
+     "content_type": "artist",
+     "group_id": "7684662431063312438",
+     "suggestion": "周"
+    },
+    {
+     "content_type": "artist",
+     "group_id": "7701927651729655843",
+     "suggestion": "周杰伦"
+    },
+    {
+     "content_type": "artist",
+     "group_id": "7525991897170151487",
+     "suggestion": "周深"
+    }
+   ]
+  },
+  "err_msg": "",
+  "err_no": 0,
+  "now": 1798122379
+ },
+ "album": {
+  "status_info": {
+   "now": 1798122366,
+   "now_ts_ms": 1798122366029
+  },
+  "album_info": {
+   "id": "7623708409731270673",
+   "name": "等晴天",
+   "artists": [
+    {
+     "id": "6799901283898624002",
+     "name": "周深",
+     "url_avatar": {
+      "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "state": {
+      "blocked_by_me": false
+     },
+     "simple_display_name": "周深",
+     "user_artist_type": 2
+    }
+   ],
+   "company": "太合麥田",
+   "count_tracks": 1,
+   "state": {},
+   "url_cover": {
+    "uri": "tos-cn-v-2774c002/ocfUxOiQPBBFSf2IAISA2ACSEYNgsqQjDtZ5EB",
+    "urls": [
+     "https://p3-luna.douyinpic.com/img/",
+     "https://p6-luna.douyinpic.com/img/"
+    ],
+    "template_prefix": "tplv-b829550vbb"
+   },
+   "release_date": 1776124800,
+   "pclines": [
+    "© ℗ 2026 太合麦田（天津）音乐有限公司"
+   ],
+   "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+   "cover_gradient_effect_color": [
+    {
+     "rgb": "b0a583"
+    },
+    {
+     "rgb": "121212"
+    }
+   ],
+   "cover_shadow_color": {
+    "rgb": "241f0f"
+   },
+   "snack_bar_color": {
+    "rgb": "908562"
+   }
+  },
+  "tracks": [
+   {
+    "id": "7623708409731287057",
+    "album": {
+     "id": "7623708409731270673",
+     "name": "等晴天",
+     "release_date": 1776124800,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/ocfUxOiQPBBFSf2IAISA2ACSEYNgsqQjDtZ5EB",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "b0a583"
+      },
+      {
+       "rgb": "897e5d"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 268921,
+    "name": "等晴天",
+    "preview": {
+     "duration": 30001,
+     "start": 77760,
+     "vid": "v10ad6g50000d76g7ufog65nasms7rbg",
+     "bit_rates": [
+      {
+       "br": 68694,
+       "size": 257604,
+       "quality": "medium"
+      },
+      {
+       "br": 132697,
+       "size": 497616,
+       "quality": "higher"
+      },
+      {
+       "br": 260804,
+       "size": 978015,
+       "quality": "highest"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v10ad6g50000d8ue6mvog65l5q61dvbg",
+    "label_info": {
+     "only_vip_download": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "is_original": true,
+     "quality_map": {
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      }
+     }
+    },
+    "sim_id": 7623709782934816820,
+    "bit_rates": [
+     {
+      "br": 68176,
+      "size": 2291763,
+      "quality": "medium"
+     },
+     {
+      "br": 132190,
+      "size": 4443611,
+      "quality": "higher"
+     },
+     {
+      "br": 260219,
+      "size": 8747306,
+      "quality": "highest"
+     }
+    ],
+    "audition_info": {
+     "vid": "v10ad6g50000d76g7ufog65nasms7rbg",
+     "start_time_ms": 77760,
+     "duration_ms": 30001
+    },
+    "song_maker_team": {
+     "composers": [
+      {
+       "name": "夏伟淳@壹橙Music"
+      }
+     ],
+     "lyricists": [
+      {
+       "name": "黄依依@壹橙Music"
+      },
+      {
+       "name": "夏伟淳@壹橙Music"
+      }
+     ]
+    },
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 77760
+    },
+    "limited_free_info": null,
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 51072,
+     "start": 26688
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 51264,
+     "start": 77760
+    },
+    "sim_id_v3": 472805589762,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     }
+    ],
+    "is_support_bell": false,
+    "check_context": "{\"req_time\":1798122366}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   }
+  ]
+ },
+ "artist": {
+  "status_info": {
+   "now": 1798122368,
+   "now_ts_ms": 1798122368594
+  },
+  "artist_info": {
+   "id": "6799901283898624002",
+   "name": "周深",
+   "count_albums": 125,
+   "count_tracks": 225,
+   "state": {
+    "blocked_by_me": false
+   },
+   "url_avatar": {
+    "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+    "urls": [
+     "https://p3-luna.douyinpic.com/img/",
+     "https://p6-luna.douyinpic.com/img/"
+    ],
+    "template_prefix": "tplv-b829550vbb"
+   },
+   "artist_profile": {
+    "name": "周深",
+    "alias": [
+     "しゅう しん",
+     "深深",
+     "卡布"
+    ],
+    "born": {
+     "birth_date": "1992年09月29日"
+    },
+    "name_translation": "Charlie",
+    "career": {
+     "occupations": [
+      "DJ"
+     ]
+    },
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "nationality": "中国",
+    "full_display_name": "周深"
+   },
+   "simple_display_name": "周深",
+   "full_display_name": "周深",
+   "user_artist_type": 2
+  },
+  "hot_tracks": [
+   {
+    "id": "7332639514693617698",
+    "album": {
+     "id": "7332639514693584930",
+     "name": "小美满（电影《热辣滚烫》热辣陪伴曲）",
+     "release_date": 1707148800,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/oQCKQEDfjInAmWAJx4AXe5FCbaIAGXI1f2IeGY",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "82462b"
+      },
+      {
+       "rgb": "4c2514"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 214200,
+    "name": "小美满（电影《热辣滚烫》热辣陪伴曲）",
+    "preview": {
+     "duration": 30001,
+     "start": 60480,
+     "vid": "v02ad6g10000cn1g0rbc77ufc4t4om60",
+     "bit_rates": [
+      {
+       "br": 68710,
+       "size": 257663,
+       "quality": "medium"
+      },
+      {
+       "br": 132742,
+       "size": 497784,
+       "quality": "higher"
+      },
+      {
+       "br": 260774,
+       "size": 977903,
+       "quality": "highest"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v02ad6g10000cn1fr53c77u5o2afb46g",
+    "label_info": {
+     "only_vip_download": true,
+     "only_vip_playable": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "is_original": true,
+     "quality_map": {
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      }
+     }
+    },
+    "sim_id": 7332703380693616674,
+    "bit_rates": [
+     {
+      "br": 66137,
+      "size": 1770843,
+      "quality": "medium"
+     },
+     {
+      "br": 132200,
+      "size": 3539664,
+      "quality": "higher"
+     },
+     {
+      "br": 260230,
+      "size": 6967684,
+      "quality": "highest"
+     }
+    ],
+    "audition_info": {
+     "vid": "v02ad6g10000cn1g0rbc77ufc4t4om60",
+     "start_time_ms": 60480,
+     "duration_ms": 30001
+    },
+    "song_maker_team": {
+     "composers": [
+      {
+       "name": "彭飞"
+      }
+     ],
+     "lyricists": [
+      {
+       "name": "李聪"
+      }
+     ]
+    },
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 60480
+    },
+    "limited_free_info": {
+     "queue_types": [],
+     "expire_time": 0,
+     "sign_version": "",
+     "limited_free_type": "",
+     "rewind_prev_intercept_type": "",
+     "intercept_type": ""
+    },
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 43200,
+     "start": 17280
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 25343,
+     "start": 60480
+    },
+    "sim_id_v3": 380071536898,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"version\":\"1796195361-6675285747290811625-tag_ids\",\"req_time\":1798122368}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   },
+   {
+    "id": "7128280144858318850",
+    "album": {
+     "id": "7128280135739901953",
+     "name": "想到你“深”边 -夏日歌会Live版",
+     "release_date": 1660348800,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/4c10fcd8566f4f2098eab169a501a826",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "315869"
+      },
+      {
+       "rgb": "172d37"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 250354,
+    "name": "若梦",
+    "preview": {
+     "duration": 30001,
+     "start": 164736,
+     "vid": "v10ad6g50000d8anjsnog65lfeijo1kg",
+     "bit_rates": [
+      {
+       "br": 68700,
+       "size": 257627,
+       "quality": "medium"
+      },
+      {
+       "br": 132729,
+       "size": 497734,
+       "quality": "higher"
+      },
+      {
+       "br": 260829,
+       "size": 978111,
+       "quality": "highest"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v10ad6g50000cbr5vujc77uaj89r3vrg",
+    "label_info": {
+     "only_vip_download": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "quality_map": {
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      }
+     }
+    },
+    "sim_id": 7114996580310059012,
+    "bit_rates": [
+     {
+      "br": 66133,
+      "size": 2069604,
+      "quality": "medium"
+     },
+     {
+      "br": 132165,
+      "size": 4136791,
+      "quality": "higher"
+     },
+     {
+      "br": 260167,
+      "size": 8143271,
+      "quality": "highest"
+     }
+    ],
+    "audition_info": {
+     "vid": "v10ad6g50000d8anjsnog65lfeijo1kg",
+     "start_time_ms": 164736,
+     "duration_ms": 30001
+    },
+    "song_maker_team": {
+     "composers": [
+      {
+       "name": "和汇慧/王梓同"
+      }
+     ],
+     "lyricists": [
+      {
+       "name": "王明毓"
+      }
+     ]
+    },
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 85056
+    },
+    "limited_free_info": null,
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 66816,
+     "start": 18240
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 71424,
+     "start": 164736
+    },
+    "sim_id_v3": 440649424898,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6776550069551303429,
+       "tag_name": "Chinese Style"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"version\":\"1796374811-4793509302772588047-tag_ids\",\"req_time\":1798122368}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   },
+   {
+    "id": "7104174300910848007",
+    "album": {
+     "id": "7104174303062525982",
+     "name": "起风了",
+     "release_date": 1599091200,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/b405bc0cb5184940974a20bb5b655c8d",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "162a88"
+      },
+      {
+       "rgb": "06134b"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 323796,
+    "name": "起风了（live版）",
+    "preview": {
+     "duration": 30047,
+     "start": 163392,
+     "vid": "v03ad6g10000cbfmd7rc77u6c35898tg",
+     "bit_rates": [
+      {
+       "br": 68582,
+       "size": 257587,
+       "quality": "medium"
+      },
+      {
+       "br": 132525,
+       "size": 497751,
+       "quality": "higher"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v02ad6g10000cabhhnjc77u7skd3gq9g",
+    "label_info": {
+     "only_vip_download": true,
+     "only_vip_playable": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "quality_map": {
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      },
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      }
+     }
+    },
+    "sim_id": 6814490514214094850,
+    "bit_rates": [
+     {
+      "br": 66114,
+      "size": 2675964,
+      "quality": "medium"
+     },
+     {
+      "br": 132159,
+      "size": 5349867,
+      "quality": "higher"
+     },
+     {
+      "br": 260161,
+      "size": 10531454,
+      "quality": "highest"
+     }
+    ],
+    "audition_info": {
+     "vid": "v03ad6g10000cbfmd7rc77u6c35898tg",
+     "start_time_ms": 163392,
+     "duration_ms": 30047
+    },
+    "song_maker_team": {
+     "composers": [
+      {
+       "name": "高桥优"
+      }
+     ],
+     "lyricists": [
+      {
+       "name": "米果"
+      }
+     ]
+    },
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 73536
+    },
+    "limited_free_info": {
+     "queue_types": [],
+     "expire_time": 0,
+     "sign_version": "",
+     "limited_free_type": "",
+     "rewind_prev_intercept_type": "",
+     "intercept_type": ""
+    },
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 48768,
+     "start": 24768
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 25727,
+     "start": 163392
+    },
+    "sim_id_v3": 320245616642,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"version\":\"1796708806-401986031769031849-tag_ids\",\"req_time\":1798122368}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   }
+  ],
+  "hot_albums": [
+   {
+    "id": "7712815119194048518",
+    "name": "生如歌",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "company": "Universal Music China",
+    "count_tracks": 2,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/o4gOEINzeIM9a4iDIWuAFJGzLjeAFCmAAIzSAe",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1796083200,
+    "pclines": [
+     "© ℗ 2026 Hang Zhou Ba Bi Te Yin Yue You Xian Gong Si, under exclusive lisence to Universal Music China"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "a09842"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "27250c"
+    },
+    "snack_bar_color": {
+     "rgb": "847d32"
+    }
+   },
+   {
+    "id": "7709424657128982534",
+    "name": "《十万狂花入梦来》影视原声大碟",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     },
+     {
+      "id": "6806134901079803905",
+      "name": "黄霄雲",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oQhHQBBgBoAwmiE0CyiPAAwKiPGA44EdsAB5Wf",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "黄霄雲",
+      "user_artist_type": 2
+     },
+     {
+      "id": "6815148185426593794",
+      "name": "丁当",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/6d5e8dee803b458fb1ff354d5f0270c1",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "丁当",
+      "user_artist_type": 2
+     }
+    ],
+    "count_tracks": 6,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/oMiALRwZKGI1sGArmh4FGeXehIIyIAL6AHAeeG",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1794931200,
+    "pclines": [
+     "℗ 北京造梦嘉文化传媒有限公司"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "3a3b46"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "14161f"
+    },
+    "snack_bar_color": {
+     "rgb": "31323c"
+    }
+   },
+   {
+    "id": "7709403794412750854",
+    "name": "《十万狂花入梦来》影视原声大碟",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "count_tracks": 1,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/ogFDAiK9SLVEfCHAmDDU2EkpgfTzE4FAAMfaGa",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1794931200,
+    "pclines": [
+     "℗ 北京造梦嘉文化传媒有限公司"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "4a3e36"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "24180f"
+    },
+    "snack_bar_color": {
+     "rgb": "3f352d"
+    }
+   }
+  ],
+  "has_more_tracks": true,
+  "has_more_albums": true,
+  "has_locate_item": false,
+  "locate_item_cursor": ""
+ },
+ "arttracks": {
+  "status_info": {
+   "now": 1798122371,
+   "now_ts_ms": 1798122371099
+  },
+  "tracks": [
+   {
+    "id": "6825993399162636290",
+    "album": {
+     "id": "7037024261663361028",
+     "name": "可它爱着这个世界",
+     "release_date": 0,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/66a336fc8511427498c71b98ff3d55f8",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "756470"
+      },
+      {
+       "rgb": "4c4049"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 216320,
+    "name": "可它爱着这个世界",
+    "preview": {
+     "duration": 57148,
+     "start": 159168,
+     "vid": "v10ad6g50000d7nq0c7og65tfjf8p4ig",
+     "bit_rates": [
+      {
+       "br": 68415,
+       "size": 488899,
+       "quality": "medium"
+      },
+      {
+       "br": 132364,
+       "size": 945875,
+       "quality": "higher"
+      },
+      {
+       "br": 260469,
+       "size": 1861314,
+       "quality": "highest"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v10ad6440000c0d2pkjkt8n1f59q86c0",
+    "label_info": {
+     "only_vip_download": true,
+     "only_vip_playable": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "is_original": true,
+     "quality_map": {
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      },
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      }
+     }
+    },
+    "sim_id": 6826556738301331459,
+    "bit_rates": [
+     {
+      "br": 66142,
+      "size": 1788485,
+      "quality": "medium"
+     },
+     {
+      "br": 132180,
+      "size": 3574936,
+      "quality": "higher"
+     }
+    ],
+    "audition_info": {
+     "vid": "v10ad6g50000d7nq0c7og65tfjf8p4ig",
+     "start_time_ms": 159168,
+     "duration_ms": 57148
+    },
+    "song_maker_team": {},
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 44736
+    },
+    "limited_free_info": {
+     "queue_types": [],
+     "expire_time": 0,
+     "sign_version": "",
+     "limited_free_type": "",
+     "rewind_prev_intercept_type": "",
+     "intercept_type": ""
+    },
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 29376,
+     "start": 15360
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 31487,
+     "start": 44736
+    },
+    "sim_id_v3": 209642498,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"req_time\":1798122371}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   },
+   {
+    "id": "7188060815067449345",
+    "album": {
+     "id": "7188060812493785089",
+     "name": "人是_",
+     "release_date": 1673625600,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/7e1b4b3105664154bf1d8a52f9e44e76",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "343e4c"
+      },
+      {
+       "rgb": "14191f"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 275429,
+    "name": "人是_ (电影《流浪地球2》定义主题曲)",
+    "preview": {
+     "duration": 60001,
+     "start": 164544,
+     "vid": "v10ad6g50000d6j664vog65o9a6fj8g0",
+     "bit_rates": [
+      {
+       "br": 68412,
+       "size": 513097,
+       "quality": "medium"
+      },
+      {
+       "br": 132408,
+       "size": 993064,
+       "quality": "higher"
+      },
+      {
+       "br": 260471,
+       "size": 1953539,
+       "quality": "highest"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v10ad6g50000cf0huejc77u1qbn9l4ng",
+    "label_info": {
+     "only_vip_download": true,
+     "only_vip_playable": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "is_original": true,
+     "quality_map": {
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      },
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      }
+     }
+    },
+    "sim_id": 7188061349094623289,
+    "bit_rates": [
+     {
+      "br": 66128,
+      "size": 2276721,
+      "quality": "medium"
+     },
+     {
+      "br": 132186,
+      "size": 4550996,
+      "quality": "higher"
+     },
+     {
+      "br": 260210,
+      "size": 8958705,
+      "quality": "highest"
+     }
+    ],
+    "audition_info": {
+     "vid": "v10ad6g50000d6j664vog65o9a6fj8g0",
+     "start_time_ms": 164544,
+     "duration_ms": 60001
+    },
+    "song_maker_team": {
+     "composers": [
+      {
+       "name": "钱雷"
+      }
+     ],
+     "lyricists": [
+      {
+       "name": "唐恬"
+      }
+     ]
+    },
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 79488
+    },
+    "limited_free_info": {
+     "queue_types": [],
+     "expire_time": 0,
+     "sign_version": "",
+     "limited_free_type": "",
+     "rewind_prev_intercept_type": "",
+     "intercept_type": ""
+    },
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 40896,
+     "start": 38592
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 93888,
+     "start": 164544
+    },
+    "sim_id_v3": 267867394,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"req_time\":1798122371}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   },
+   {
+    "id": "6826731989043791873",
+    "album": {
+     "id": "7037015362600175629",
+     "name": "独白",
+     "release_date": 0,
+     "url_cover": {
+      "uri": "tos-cn-v-2774c002/384f46c8653d4e43b49b36379d1376d5",
+      "urls": [
+       "https://p3-luna.douyinpic.com/img/",
+       "https://p6-luna.douyinpic.com/img/"
+      ],
+      "template_prefix": "tplv-b829550vbb"
+     },
+     "cover_gradient_effect_color": [
+      {
+       "rgb": "9fa5a8"
+      },
+      {
+       "rgb": "787f82"
+      }
+     ],
+     "playing_wave_color": null,
+     "paused_wave_color": null
+    },
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "duration": 248451,
+    "name": "独白",
+    "preview": {
+     "duration": 60001,
+     "start": 158784,
+     "vid": "v10ad6g50000d2s0m4nog65p7av54ej0",
+     "bit_rates": [
+      {
+       "br": 132414,
+       "size": 993106,
+       "quality": "higher"
+      }
+     ]
+    },
+    "state": {},
+    "vid": "v07ad6c70000c0a5ceo38hu00bjtagt0",
+    "label_info": {
+     "only_vip_download": true,
+     "only_vip_playable": true,
+     "quality_only_vip_can_download": [
+      "medium",
+      "higher",
+      "highest"
+     ],
+     "quality_only_vip_can_play": [
+      "lossless"
+     ],
+     "quality_map": {
+      "medium": {
+       "play_detail": {
+        "condition": "benefit_play_medium",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_medium",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "higher": {
+       "play_detail": {
+        "condition": "benefit_play_higher",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_higher",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "highest": {
+       "play_detail": {
+        "condition": "benefit_play_highest",
+        "need_vip": false,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_highest",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "lossless": {
+       "play_detail": {
+        "condition": "benefit_play_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_lossless",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "spatial": {
+       "play_detail": {
+        "condition": "benefit_play_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": {
+        "condition": "benefit_download_spatial",
+        "need_vip": true,
+        "need_purchase": false
+       }
+      },
+      "hi_res": {
+       "play_detail": {
+        "condition": "benefit_play_hi_res",
+        "need_vip": true,
+        "need_purchase": false
+       },
+       "download_detail": null
+      }
+     }
+    },
+    "sim_id": 6877449295671330819,
+    "bit_rates": [
+     {
+      "br": 66133,
+      "size": 2053880,
+      "quality": "medium"
+     },
+     {
+      "br": 132167,
+      "size": 4105417,
+      "quality": "higher"
+     }
+    ],
+    "audition_info": {
+     "vid": "v10ad6g50000d2s0m4nog65p7av54ej0",
+     "start_time_ms": 158784,
+     "duration_ms": 60001
+    },
+    "song_maker_team": {},
+    "media_type": "track",
+    "chorus": {
+     "duration": 0,
+     "start": 81984
+    },
+    "limited_free_info": {
+     "queue_types": [],
+     "expire_time": 0,
+     "sign_version": "",
+     "limited_free_type": "",
+     "rewind_prev_intercept_type": "",
+     "intercept_type": ""
+    },
+    "vocal": 1,
+    "lang_codes": [
+     "ZH"
+    ],
+    "first_vocal": {
+     "duration": 50688,
+     "start": 31296
+    },
+    "sharable_platforms": [
+     "link",
+     "aweme",
+     "duoshan"
+    ],
+    "playable_range": {
+     "duration": 61248,
+     "start": 158784
+    },
+    "sim_id_v3": 320080769794,
+    "plug_status": {
+     "can_plug": false,
+     "is_plugged": false
+    },
+    "tags": [
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      },
+      "second_level_tag": {
+       "tag_id": 6826166022211373057,
+       "tag_name": "Chinese Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6730932201380170498,
+       "tag_name": "Pop"
+      }
+     },
+     {
+      "category": {
+       "tag_id": 1,
+       "tag_name": "Genre"
+      },
+      "first_level_tag": {
+       "tag_id": 6776550069551303429,
+       "tag_name": "Chinese Style"
+      }
+     }
+    ],
+    "is_support_bell": true,
+    "check_context": "{\"version\":\"1796708727-953982777343009706-tag_ids\",\"req_time\":1798122371}",
+    "lyric_poster": {
+     "disabled": false
+    }
+   }
+  ],
+  "has_more": true,
+  "next_cursor": "20"
+ },
+ "artalbums": {
+  "status_info": {
+   "now": 1798122372,
+   "now_ts_ms": 1798122372325
+  },
+  "albums": [
+   {
+    "id": "7712815119194048518",
+    "name": "生如歌",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "company": "Universal Music China",
+    "count_tracks": 2,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/o4gOEINzeIM9a4iDIWuAFJGzLjeAFCmAAIzSAe",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1796083200,
+    "pclines": [
+     "© ℗ 2026 Hang Zhou Ba Bi Te Yin Yue You Xian Gong Si, under exclusive lisence to Universal Music China"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "a09842"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "27250c"
+    },
+    "snack_bar_color": {
+     "rgb": "847d32"
+    }
+   },
+   {
+    "id": "7709424657128982534",
+    "name": "《十万狂花入梦来》影视原声大碟",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     },
+     {
+      "id": "6806134901079803905",
+      "name": "黄霄雲",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oQhHQBBgBoAwmiE0CyiPAAwKiPGA44EdsAB5Wf",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "黄霄雲",
+      "user_artist_type": 2
+     },
+     {
+      "id": "6815148185426593794",
+      "name": "丁当",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/6d5e8dee803b458fb1ff354d5f0270c1",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "丁当",
+      "user_artist_type": 2
+     }
+    ],
+    "count_tracks": 6,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/oMiALRwZKGI1sGArmh4FGeXehIIyIAL6AHAeeG",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1794931200,
+    "pclines": [
+     "℗ 北京造梦嘉文化传媒有限公司"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "3a3b46"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "14161f"
+    },
+    "snack_bar_color": {
+     "rgb": "31323c"
+    }
+   },
+   {
+    "id": "7709403794412750854",
+    "name": "《十万狂花入梦来》影视原声大碟",
+    "artists": [
+     {
+      "id": "6799901283898624002",
+      "name": "周深",
+      "url_avatar": {
+       "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "state": {
+       "blocked_by_me": false
+      },
+      "simple_display_name": "周深",
+      "user_artist_type": 2
+     }
+    ],
+    "count_tracks": 1,
+    "state": {},
+    "url_cover": {
+     "uri": "tos-cn-v-2774c002/ogFDAiK9SLVEfCHAmDDU2EkpgfTzE4FAAMfaGa",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "release_date": 1794931200,
+    "pclines": [
+     "℗ 北京造梦嘉文化传媒有限公司"
+    ],
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "4a3e36"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "cover_shadow_color": {
+     "rgb": "24180f"
+    },
+    "snack_bar_color": {
+     "rgb": "3f352d"
+    }
+   }
+  ],
+  "has_more": true,
+  "next_cursor": "52"
+ },
+ "square": {
+  "status_info": {
+   "now": 1798122373,
+   "now_ts_ms": 1798122373565
+  },
+  "has_more": true,
+  "items": [
+   {
+    "id": "7031084035897870344",
+    "type": "playlist",
+    "entity": {
+     "playlist": {
+      "id": "7031084035897870344",
+      "title": "「日系」今天也要元气满满喔✧*｡(ˊᗜˋ*)",
+      "url_cover": {
+       "uri": "ies-music/A62BEEC9-9CB5-4C3F-8B10-A7B750DDC03A_1_201_a.jpeg",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "desc": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+      "count_tracks": 13,
+      "create_time": 1661771069,
+      "update_time": 1798115333,
+      "review_status": "Accept",
+      "type": 3,
+      "from_feed": true,
+      "cover_gradient_effect_color": [
+       {
+        "rgb": "9cbbca"
+       },
+       {
+        "rgb": "121212"
+       }
+      ],
+      "cover_shadow_color": {
+       "rgb": "121c21"
+      },
+      "resource_cnt": {
+       "track_cnt": 26
+      },
+      "snack_bar_color": {
+       "rgb": "9cbbca",
+       "alpha": "CC"
+      },
+      "all_sort_types": [
+       1,
+       4,
+       5
+      ],
+      "shuffle_play_button_color": {
+       "rgb": "eef4f7"
+      },
+      "shuffle_play_text_color": {
+       "rgb": "333e44"
+      },
+      "public_title": "「日系」今天也要元气满满喔✧*｡(ˊᗜˋ*)"
+     }
+    },
+    "fallback_type": "fallback_tcc_downgrade",
+    "card_context": {}
+   },
+   {
+    "id": "7031079796462602253",
+    "type": "playlist",
+    "entity": {
+     "playlist": {
+      "id": "7031079796462602253",
+      "title": "「粤语」呢喃女声，复古情深",
+      "url_cover": {
+       "uri": "ies-music/pgc_cover_dae7511b3c95b3b60a12e90ec2a0e197",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "desc": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+      "count_tracks": 1,
+      "create_time": 1655781515,
+      "update_time": 1798108061,
+      "review_status": "Accept",
+      "type": 3,
+      "from_feed": true,
+      "cover_gradient_effect_color": [
+       {
+        "rgb": "93716c"
+       },
+       {
+        "rgb": "121212"
+       }
+      ],
+      "cover_shadow_color": {
+       "rgb": "1d1716"
+      },
+      "resource_cnt": {
+       "track_cnt": 47
+      },
+      "snack_bar_color": {
+       "rgb": "93716c",
+       "alpha": "CC"
+      },
+      "all_sort_types": [
+       1,
+       4,
+       5
+      ],
+      "shuffle_play_button_color": {
+       "rgb": "f4f1f1"
+      },
+      "shuffle_play_text_color": {
+       "rgb": "252221"
+      },
+      "public_title": "「粤语」呢喃女声，复古情深"
+     }
+    },
+    "fallback_type": "fallback_tcc_downgrade",
+    "card_context": {}
+   },
+   {
+    "id": "7031082140934916110",
+    "type": "playlist",
+    "entity": {
+     "playlist": {
+      "id": "7031082140934916110",
+      "title": "轻爵士&情调——咖 啡 馆✨",
+      "url_cover": {
+       "uri": "ies-music/6F6E30FF-BD43-4400-AC38-68B56C13F2F2.jpeg",
+       "urls": [
+        "https://p3-luna.douyinpic.com/img/",
+        "https://p6-luna.douyinpic.com/img/"
+       ],
+       "template_prefix": "tplv-b829550vbb"
+      },
+      "desc": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+      "count_tracks": 4,
+      "create_time": 1662621767,
+      "update_time": 1798122352,
+      "review_status": "Accept",
+      "type": 3,
+      "from_feed": true,
+      "cover_gradient_effect_color": [
+       {
+        "rgb": "95846a"
+       },
+       {
+        "rgb": "121212"
+       }
+      ],
+      "cover_shadow_color": {
+       "rgb": "1e1a15"
+      },
+      "resource_cnt": {
+       "track_cnt": 46
+      },
+      "snack_bar_color": {
+       "rgb": "95846a",
+       "alpha": "CC"
+      },
+      "all_sort_types": [
+       1,
+       4,
+       5
+      ],
+      "shuffle_play_button_color": {
+       "rgb": "f5f3f0"
+      },
+      "shuffle_play_text_color": {
+       "rgb": "36332e"
+      },
+      "public_title": "轻爵士&情调——咖 啡 馆✨"
+     }
+    },
+    "fallback_type": "fallback_tcc_downgrade",
+    "card_context": {}
+   }
+  ],
+  "categories": null
+ },
+ "chart": {
+  "status_info": {
+   "now": 1798122447,
+   "now_ts_ms": 1798122447749
+  },
+  "chart": {
+   "id": "7036274230471712007",
+   "count_tracks": 50,
+   "period": "daily",
+   "release_time": 1798092000,
+   "title": "热歌榜",
+   "track_ranks": [
+    {
+     "rank": {
+      "rank_delta": "1",
+      "rank_type": "up",
+      "track_id": "7360557436765325328"
+     },
+     "track": {
+      "id": "7360557436765325328",
+      "album": {
+       "id": "7360557459259951121",
+       "name": "OK了",
+       "release_date": 1713830400,
+       "url_cover": {
+        "uri": "tos-cn-v-2774c002/oYAAcEfrMDAs6V9oFDCeBrUSFARIgIfzPakWLA",
+        "urls": [
+         "https://p3-luna.douyinpic.com/img/",
+         "https://p6-luna.douyinpic.com/img/"
+        ],
+        "template_prefix": "tplv-b829550vbb"
+       },
+       "cover_gradient_effect_color": [
+        {
+         "rgb": "89758a"
+        },
+        {
+         "rgb": "615162"
+        }
+       ],
+       "recommend_reason_background_color": {
+        "rgb": "524553",
+        "alpha": "8c"
+       },
+       "featured_comment_tag_color": {
+        "rgb": "b8a1b9"
+       },
+       "background_color": "615162",
+       "playing_wave_color": {
+        "rgb": "9a869b"
+       },
+       "paused_wave_color": {
+        "rgb": "777077",
+        "alpha": "bf"
+       }
+      },
+      "artists": [
+       {
+        "id": "6854075609723701250",
+        "name": "KnowKnow",
+        "url_avatar": {
+         "uri": "tos-cn-v-2774c002/409fa554864246ac949c6b2f01c94225",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "state": {
+         "blocked_by_me": false
+        },
+        "simple_display_name": "KnowKnow",
+        "user_artist_type": 2
+       },
+       {
+        "id": "7360562625087309841",
+        "name": "陈泽",
+        "url_avatar": {
+         "uri": "tos-cn-v-2774c002/oESz8ciAKAyp35gDaJwe7bAEBfFEiDAzjCAUeE",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "state": {
+         "blocked_by_me": false
+        },
+        "simple_display_name": "陈泽",
+        "user_artist_type": 2
+       }
+      ],
+      "duration": 151765,
+      "name": "OK了 (Vroom)",
+      "preview": {
+       "duration": 60001,
+       "start": 50688,
+       "vid": "v10ad6g50000d986u4vog65g4dpa0pjg",
+       "bit_rates": [
+        {
+         "br": 68426,
+         "size": 513197,
+         "quality": "medium"
+        },
+        {
+         "br": 132408,
+         "size": 993062,
+         "quality": "higher"
+        },
+        {
+         "br": 260467,
+         "size": 1953506,
+         "quality": "highest"
+        }
+       ]
+      },
+      "state": {},
+      "vid": "v10ad6g50000coiv8u7og65gjq6itpp0",
+      "label_info": {
+       "only_vip_download": true,
+       "quality_only_vip_can_download": [
+        "medium",
+        "higher",
+        "highest"
+       ],
+       "quality_only_vip_can_play": [
+        "lossless"
+       ],
+       "is_original": true,
+       "quality_map": {
+        "medium": {
+         "play_detail": {
+          "condition": "benefit_play_medium",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_medium",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "higher": {
+         "play_detail": {
+          "condition": "benefit_play_higher",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_higher",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "highest": {
+         "play_detail": {
+          "condition": "benefit_play_highest",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_highest",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "lossless": {
+         "play_detail": {
+          "condition": "benefit_play_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "spatial": {
+         "play_detail": {
+          "condition": "benefit_play_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "hi_res": {
+         "play_detail": {
+          "condition": "benefit_play_hi_res",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": null
+        }
+       }
+      },
+      "sim_id": 7360558505318680591,
+      "bit_rates": [
+       {
+        "br": 66175,
+        "size": 1255393,
+        "quality": "medium"
+       },
+       {
+        "br": 132222,
+        "size": 2508365,
+        "quality": "higher"
+       },
+       {
+        "br": 260262,
+        "size": 4937366,
+        "quality": "highest"
+       }
+      ],
+      "audition_info": {
+       "vid": "v10ad6g50000d986u4vog65g4dpa0pjg",
+       "start_time_ms": 50688,
+       "duration_ms": 60001
+      },
+      "song_maker_team": {
+       "composers": [
+        {
+         "name": "KNOWKNOW"
+        }
+       ],
+       "lyricists": [
+        {
+         "name": "KNOWKNOW"
+        }
+       ]
+      },
+      "media_type": "track",
+      "chorus": {
+       "duration": 0,
+       "start": 50688
+      },
+      "limited_free_info": null,
+      "vocal": 1,
+      "lang_codes": [
+       "ZH"
+      ],
+      "first_vocal": {
+       "duration": 44544,
+       "start": 6144
+      },
+      "sharable_platforms": [
+       "link",
+       "aweme",
+       "duoshan"
+      ],
+      "playable_range": {
+       "duration": 16511,
+       "start": 50688
+      },
+      "sim_id_v3": 25212136450,
+      "plug_status": {
+       "can_plug": false,
+       "is_plugged": false
+      },
+      "tags": [
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6730932201380252418,
+         "tag_name": "Hip Hop/Rap"
+        }
+       }
+      ],
+      "is_support_bell": true,
+      "check_context": "{\"version\":\"1797433532-8481844831659658920-tag_ids\",\"req_time\":1798122447}",
+      "lyric_poster": {
+       "disabled": false
+      }
+     }
+    },
+    {
+     "rank": {
+      "rank_delta": "1",
+      "rank_type": "up",
+      "track_id": "7197717475881682977"
+     },
+     "track": {
+      "id": "7197717475881682977",
+      "album": {
+       "id": "7155891021140723715",
+       "name": "我还是成龙",
+       "release_date": 1545235200,
+       "url_cover": {
+        "uri": "tos-cn-v-2774c002/4c6397deccbe429caa058df6ff2cd9f7",
+        "urls": [
+         "https://p3-luna.douyinpic.com/img/",
+         "https://p6-luna.douyinpic.com/img/"
+        ],
+        "template_prefix": "tplv-b829550vbb"
+       },
+       "cover_gradient_effect_color": [
+        {
+         "rgb": "42413d"
+        },
+        {
+         "rgb": "1b1a18"
+        }
+       ],
+       "recommend_reason_background_color": {
+        "rgb": "191816",
+        "alpha": "8c"
+       },
+       "featured_comment_tag_color": {
+        "rgb": "a8a7a3"
+       },
+       "background_color": "1b1a18",
+       "playing_wave_color": {
+        "rgb": "84817b"
+       },
+       "paused_wave_color": {
+        "rgb": "706f6d",
+        "alpha": "bf"
+       }
+      },
+      "artists": [
+       {
+        "id": "6816659944444528642",
+        "name": "成龙",
+        "url_avatar": {
+         "uri": "tos-cn-v-2774c002/35242b89b2594729a46434394f380756",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "state": {
+         "blocked_by_me": false
+        },
+        "simple_display_name": "成龙",
+        "user_artist_type": 1
+       }
+      ],
+      "duration": 292905,
+      "name": "谢谢一辈子",
+      "preview": {
+       "duration": 30001,
+       "start": 71232,
+       "vid": "v10ad6g50000db454mnog65neuoltdrg",
+       "bit_rates": [
+        {
+         "br": 68871,
+         "size": 258330,
+         "quality": "medium"
+        },
+        {
+         "br": 132882,
+         "size": 498425,
+         "quality": "higher"
+        },
+        {
+         "br": 260916,
+         "size": 978664,
+         "quality": "highest"
+        }
+       ]
+      },
+      "state": {},
+      "vid": "v0dad6g10000cfhmrqbc77uegr50ku90",
+      "label_info": {
+       "only_vip_download": true,
+       "only_vip_playable": true,
+       "quality_only_vip_can_download": [
+        "medium",
+        "higher",
+        "highest"
+       ],
+       "quality_only_vip_can_play": [
+        "lossless"
+       ],
+       "is_original": true,
+       "quality_map": {
+        "higher": {
+         "play_detail": {
+          "condition": "benefit_play_higher",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_higher",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "highest": {
+         "play_detail": {
+          "condition": "benefit_play_highest",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_highest",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "lossless": {
+         "play_detail": {
+          "condition": "benefit_play_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "spatial": {
+         "play_detail": {
+          "condition": "benefit_play_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "hi_res": {
+         "play_detail": {
+          "condition": "benefit_play_hi_res",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": null
+        },
+        "medium": {
+         "play_detail": {
+          "condition": "benefit_play_medium",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_medium",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        }
+       }
+      },
+      "sim_id": 6886681841751820299,
+      "bit_rates": [
+       {
+        "br": 68190,
+        "size": 2496659,
+        "quality": "medium"
+       },
+       {
+        "br": 132203,
+        "size": 4840396,
+        "quality": "higher"
+       },
+       {
+        "br": 260230,
+        "size": 9527883,
+        "quality": "highest"
+       }
+      ],
+      "audition_info": {
+       "vid": "v10ad6g50000db454mnog65neuoltdrg",
+       "start_time_ms": 71232,
+       "duration_ms": 30001
+      },
+      "song_maker_team": {
+       "composers": [
+        {
+         "name": "周杰伦"
+        }
+       ],
+       "lyricists": [
+        {
+         "name": "李安修"
+        }
+       ]
+      },
+      "media_type": "track",
+      "chorus": {
+       "duration": 0,
+       "start": 71232
+      },
+      "limited_free_info": null,
+      "vocal": 1,
+      "lang_codes": [
+       "ZH"
+      ],
+      "first_vocal": {
+       "duration": 48384,
+       "start": 22848
+      },
+      "sharable_platforms": [
+       "link",
+       "aweme",
+       "duoshan"
+      ],
+      "playable_range": {
+       "duration": 44351,
+       "start": 71232
+      },
+      "sim_id_v3": 269816834,
+      "plug_status": {
+       "can_plug": false,
+       "is_plugged": false
+      },
+      "tags": [
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6730932201380170498,
+         "tag_name": "Pop"
+        }
+       },
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6730932201380170498,
+         "tag_name": "Pop"
+        },
+        "second_level_tag": {
+         "tag_id": 6826166022211373057,
+         "tag_name": "Chinese Pop"
+        }
+       }
+      ],
+      "is_support_bell": true,
+      "check_context": "{\"version\":\"1798009775-4211077795225169873-tag_ids\",\"req_time\":1798122447}",
+      "lyric_poster": {
+       "disabled": false
+      }
+     }
+    },
+    {
+     "rank": {
+      "rank_delta": "3",
+      "rank_type": "up",
+      "track_id": "6849381964508596226"
+     },
+     "track": {
+      "id": "6849381964508596226",
+      "album": {
+       "id": "6849381964370167809",
+       "name": "天龙八部之宿敌",
+       "release_date": 1316476800,
+       "url_cover": {
+        "uri": "tos-cn-v-2774c002/ocAKAfQcBAA1iAcW88iym8EXHAoEPVLwxks4SB",
+        "urls": [
+         "https://p3-luna.douyinpic.com/img/",
+         "https://p6-luna.douyinpic.com/img/"
+        ],
+        "template_prefix": "tplv-b829550vbb"
+       },
+       "cover_gradient_effect_color": [
+        {
+         "rgb": "b1ada6"
+        },
+        {
+         "rgb": "8c877f"
+        }
+       ],
+       "recommend_reason_background_color": {
+        "rgb": "75716b",
+        "alpha": "8c"
+       },
+       "featured_comment_tag_color": {
+        "rgb": "d8d3cc"
+       },
+       "background_color": "8c877f",
+       "playing_wave_color": {
+        "rgb": "b8b4ad"
+       },
+       "paused_wave_color": {
+        "rgb": "81807d",
+        "alpha": "bf"
+       }
+      },
+      "artists": [
+       {
+        "id": "6796950321215047681",
+        "name": "许嵩",
+        "url_avatar": {
+         "uri": "tos-cn-v-2774c002/oEfZItaYKrOfAAhCEHB0IXKrgAFRBmCVAqDQAE",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "state": {
+         "blocked_by_me": false
+        },
+        "simple_display_name": "许嵩",
+        "user_artist_type": 2
+       }
+      ],
+      "duration": 263340,
+      "name": "天龙八部之宿敌",
+      "preview": {
+       "duration": 60001,
+       "start": 163392,
+       "vid": "v10ad6g50000d8uclc7og65s24fnvsj0",
+       "bit_rates": [
+        {
+         "br": 68404,
+         "size": 513030,
+         "quality": "medium"
+        },
+        {
+         "br": 132413,
+         "size": 993098,
+         "quality": "higher"
+        },
+        {
+         "br": 260474,
+         "size": 1953557,
+         "quality": "highest"
+        }
+       ]
+      },
+      "state": {},
+      "vid": "v10ad6g50000d8ucisnog65hi3e6iu20",
+      "label_info": {
+       "only_vip_download": true,
+       "quality_only_vip_can_download": [
+        "medium",
+        "higher",
+        "highest"
+       ],
+       "quality_only_vip_can_play": [
+        "lossless"
+       ],
+       "is_original": true,
+       "quality_map": {
+        "highest": {
+         "play_detail": {
+          "condition": "benefit_play_highest",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_highest",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "lossless": {
+         "play_detail": {
+          "condition": "benefit_play_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_lossless",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "spatial": {
+         "play_detail": {
+          "condition": "benefit_play_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_spatial",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "hi_res": {
+         "play_detail": {
+          "condition": "benefit_play_hi_res",
+          "need_vip": true,
+          "need_purchase": false
+         },
+         "download_detail": null
+        },
+        "medium": {
+         "play_detail": {
+          "condition": "benefit_play_medium",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_medium",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        },
+        "higher": {
+         "play_detail": {
+          "condition": "benefit_play_higher",
+          "need_vip": false,
+          "need_purchase": false
+         },
+         "download_detail": {
+          "condition": "benefit_download_higher",
+          "need_vip": true,
+          "need_purchase": false
+         }
+        }
+       }
+      },
+      "sim_id": 6814588182072395778,
+      "bit_rates": [
+       {
+        "br": 68189,
+        "size": 2244629,
+        "quality": "medium"
+       },
+       {
+        "br": 132196,
+        "size": 4351566,
+        "quality": "higher"
+       },
+       {
+        "br": 260229,
+        "size": 8566097,
+        "quality": "highest"
+       }
+      ],
+      "audition_info": {
+       "vid": "v10ad6g50000d8uclc7og65s24fnvsj0",
+       "start_time_ms": 163392,
+       "duration_ms": 60001
+      },
+      "song_maker_team": {
+       "composers": [
+        {
+         "name": "許嵩"
+        }
+       ],
+       "lyricists": [
+        {
+         "name": "许嵩"
+        }
+       ]
+      },
+      "media_type": "track",
+      "relation_media": "游戏《天龙八部3》主题曲",
+      "chorus": {
+       "duration": 0,
+       "start": 62208
+      },
+      "limited_free_info": null,
+      "vocal": 1,
+      "lang_codes": [
+       "ZH"
+      ],
+      "first_vocal": {
+       "duration": 39936,
+       "start": 22272
+      },
+      "sharable_platforms": [
+       "link",
+       "aweme",
+       "duoshan"
+      ],
+      "playable_range": {
+       "duration": 83136,
+       "start": 163392
+      },
+      "sim_id_v3": 385685011714,
+      "plug_status": {
+       "can_plug": false,
+       "is_plugged": false
+      },
+      "tags": [
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6730932201380170498,
+         "tag_name": "Pop"
+        }
+       },
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6776550069551303429,
+         "tag_name": "Chinese Style"
+        }
+       },
+       {
+        "category": {
+         "tag_id": 1,
+         "tag_name": "Genre"
+        },
+        "first_level_tag": {
+         "tag_id": 6730932201380170498,
+         "tag_name": "Pop"
+        },
+        "second_level_tag": {
+         "tag_id": 6826166022211373057,
+         "tag_name": "Chinese Pop"
+        }
+       }
+      ],
+      "is_support_bell": false,
+      "check_context": "{\"req_time\":1798122447}",
+      "lyric_poster": {
+       "disabled": false
+      }
+     }
+    }
+   ],
+   "check_sum": "3581ee321376d275bf7a99859403f8ab",
+   "style": {
+    "desc": "汽水音乐内每日热度最高的50首歌，每日更新",
+    "bg_url": {
+     "uri": "tos-cn-i-b829550vbb/discover-mix-tophits",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "title_url": {
+     "uri": "tos-cn-i-b829550vbb/hot-title-scale85-center.png",
+     "urls": [
+      "https://p3-luna.douyinpic.com/img/",
+      "https://p6-luna.douyinpic.com/img/"
+     ],
+     "template_prefix": "tplv-b829550vbb"
+    },
+    "cover_gradient_effect_color": [
+     {
+      "rgb": "5B2DBD"
+     },
+     {
+      "rgb": "121212"
+     }
+    ],
+    "snack_bar_color": {
+     "rgb": "FFFFFF",
+     "alpha": "1F"
+    }
+   }
+  }
+ },
+ "pl": {
+  "status_info": {
+   "now": 1798122456,
+   "now_ts_ms": 1798122456929
+  },
+  "has_more": true,
+  "next_cursor": "30",
+  "playlist": {
+   "id": "7590229753400410154",
+   "title": "周深全部歌曲",
+   "url_cover": {
+    "uri": "tos-cn-i-b829550vbb/0baa4516a20b4a9fbd581f2f26f0dd9f",
+    "urls": [
+     "https://p3-luna.douyinpic.com/img/",
+     "https://p6-luna.douyinpic.com/img/"
+    ],
+    "template_prefix": "tplv-b829550vbb"
+   },
+   "desc": "仅歌曲，不含伴奏",
+   "count_tracks": 139,
+   "owner": {
+    "id": "2810820029066512",
+    "nickname": "用户乙",
+    "medium_avatar_url": {
+     "uri": "aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF",
+     "urls": [
+      "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+      "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+      "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+     ],
+     "need_complete_url": true
+    },
+    "thumb_avatar_url": {
+     "uri": "aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF",
+     "urls": [
+      "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+      "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+      "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+     ],
+     "need_complete_url": true
+    },
+    "secret": false,
+    "test_tag": 0,
+    "vip_stage": "",
+    "is_vip": false,
+    "public_name": "用户乙",
+    "is_luna_user": true
+   },
+   "create_time": 1767343204,
+   "update_time": 1798121166,
+   "review_status": "Accept",
+   "type": 2,
+   "from_feed": false,
+   "cover_gradient_effect_color": [
+    {
+     "rgb": "6a7884"
+    },
+    {
+     "rgb": "121212"
+    }
+   ],
+   "cover_shadow_color": {
+    "rgb": "141a1f"
+   },
+   "resource_cnt": {
+    "track_cnt": 234
+   },
+   "user_artist_info": {
+    "user_artist_type": 0,
+    "user_brief": {
+     "id": "2810820029066512",
+     "nickname": "用户乙",
+     "medium_avatar_url": {
+      "uri": "aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF",
+      "urls": [
+       "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+       "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+       "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+      ],
+      "need_complete_url": true
+     },
+     "thumb_avatar_url": {
+      "uri": "aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF",
+      "urls": [
+       "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+       "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143",
+       "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oM5gzKwmAEAkjAFqAeADICEqfsAB6CEnDDk9aF.jpeg?from=3782654143"
+      ],
+      "need_complete_url": true
+     },
+     "secret": false,
+     "test_tag": 0,
+     "vip_stage": "",
+     "is_vip": false,
+     "public_name": "用户乙",
+     "is_luna_user": true
+    }
+   },
+   "snack_bar_color": {
+    "rgb": "54606b"
+   },
+   "current_sort_type": 1,
+   "all_sort_types": [
+    1,
+    4,
+    5
+   ],
+   "shuffle_play_button_color": {
+    "rgb": "eef2f6"
+   },
+   "shuffle_play_text_color": {
+    "rgb": "2a3138"
+   },
+   "public_title": "周深全部歌曲"
+  },
+  "media_resources": [
+   {
+    "id": "7640045382110398465",
+    "type": "track",
+    "entity": {
+     "track_wrapper": {
+      "track": {
+       "id": "7640045382110398465",
+       "album": {
+        "id": "7641098059837212673",
+        "name": "来不及勇敢 (电影《昨日青空》青春告白曲)",
+        "release_date": 1780531200,
+        "url_cover": {
+         "uri": "tos-cn-v-2774c002/oEKsAFGAAEUALAKMxgeCzebqYK31uXaUFIDenE",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "cover_gradient_effect_color": [
+         {
+          "rgb": "5784b7"
+         },
+         {
+          "rgb": "385e8a"
+         }
+        ],
+        "recommend_reason_background_color": {
+         "rgb": "315074",
+         "alpha": "8c"
+        },
+        "featured_comment_tag_color": {
+         "rgb": "8cb8eb"
+        },
+        "background_color": "385e8a",
+        "playing_wave_color": {
+         "rgb": "6a95c6"
+        },
+        "paused_wave_color": {
+         "rgb": "677586",
+         "alpha": "bf"
+        }
+       },
+       "artists": [
+        {
+         "id": "6799901283898624002",
+         "name": "周深",
+         "url_avatar": {
+          "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+          "urls": [
+           "https://p3-luna.douyinpic.com/img/",
+           "https://p6-luna.douyinpic.com/img/"
+          ],
+          "template_prefix": "tplv-b829550vbb"
+         },
+         "state": {
+          "blocked_by_me": false
+         },
+         "simple_display_name": "周深",
+         "user_artist_type": 2
+        }
+       ],
+       "duration": 251368,
+       "name": "来不及勇敢 (电影《昨日青空》青春告白曲)",
+       "preview": {
+        "duration": 30001,
+        "start": 165888,
+        "vid": "v10ad6g50000d85aa67og65ju28ilep0",
+        "bit_rates": [
+         {
+          "br": 68703,
+          "size": 257639,
+          "quality": "medium"
+         },
+         {
+          "br": 132706,
+          "size": 497648,
+          "quality": "higher"
+         },
+         {
+          "br": 260804,
+          "size": 978018,
+          "quality": "highest"
+         }
+        ]
+       },
+       "state": {},
+       "vid": "v10ad6g50000d85a5rvog65srds7k470",
+       "label_info": {
+        "only_vip_download": true,
+        "quality_only_vip_can_download": [
+         "medium",
+         "higher",
+         "highest"
+        ],
+        "quality_only_vip_can_play": [
+         "lossless"
+        ],
+        "is_original": true,
+        "quality_map": {
+         "medium": {
+          "play_detail": {
+           "condition": "benefit_play_medium",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_medium",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "higher": {
+          "play_detail": {
+           "condition": "benefit_play_higher",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_higher",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "highest": {
+          "play_detail": {
+           "condition": "benefit_play_highest",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_highest",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "lossless": {
+          "play_detail": {
+           "condition": "benefit_play_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "spatial": {
+          "play_detail": {
+           "condition": "benefit_play_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "hi_res": {
+          "play_detail": {
+           "condition": "benefit_play_hi_res",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": null
+         }
+        }
+       },
+       "sim_id": 6814705585578051585,
+       "bit_rates": [
+        {
+         "br": 68178,
+         "size": 2142241,
+         "quality": "medium"
+        },
+        {
+         "br": 132193,
+         "size": 4153666,
+         "quality": "higher"
+        },
+        {
+         "br": 260223,
+         "size": 8176517,
+         "quality": "highest"
+        }
+       ],
+       "audition_info": {
+        "vid": "v10ad6g50000d85aa67og65ju28ilep0",
+        "start_time_ms": 165888,
+        "duration_ms": 30001
+       },
+       "song_maker_team": {
+        "composers": [
+         {
+          "name": "金灿灿"
+         }
+        ],
+        "lyricists": [
+         {
+          "name": "樊帆"
+         },
+         {
+          "name": "钱雷"
+         }
+        ]
+       },
+       "media_type": "track",
+       "chorus": {
+        "duration": 0,
+        "start": 74688
+       },
+       "limited_free_info": null,
+       "vocal": 1,
+       "lang_codes": [
+        "ZH"
+       ],
+       "first_vocal": {
+        "duration": 40128,
+        "start": 34560
+       },
+       "sharable_platforms": [
+        "link",
+        "aweme",
+        "duoshan"
+       ],
+       "playable_range": {
+        "duration": 43392,
+        "start": 165888
+       },
+       "sim_id_v3": 249862146,
+       "plug_status": {
+        "can_plug": false,
+        "is_plugged": false
+       },
+       "tags": [
+        {
+         "category": {
+          "tag_id": 1,
+          "tag_name": "Genre"
+         },
+         "first_level_tag": {
+          "tag_id": 6730932201380170498,
+          "tag_name": "Pop"
+         }
+        },
+        {
+         "category": {
+          "tag_id": 1,
+          "tag_name": "Genre"
+         },
+         "first_level_tag": {
+          "tag_id": 6730932201380170498,
+          "tag_name": "Pop"
+         },
+         "second_level_tag": {
+          "tag_id": 6826166022211373057,
+          "tag_name": "Chinese Pop"
+         }
+        }
+       ],
+       "is_support_bell": true,
+       "check_context": "{\"version\":\"1796000030-4120288468030465911-tag_ids\",\"req_time\":1798122456}",
+       "lyric_poster": {
+        "disabled": false
+       }
+      },
+      "limited_free_info": null
+     }
+    },
+    "collect_info": {
+     "source_app_id": 8478
+    },
+    "index": "0"
+   },
+   {
+    "id": "7276154520072210443",
+    "type": "track",
+    "entity": {
+     "track_wrapper": {
+      "track": {
+       "id": "7276154520072210443",
+       "album": {
+        "id": "7276151791972567103",
+        "name": "回味",
+        "release_date": 1440028800,
+        "url_cover": {
+         "uri": "tos-cn-v-2774c002/ow6GIAZazEYFTEobKDEAsfnJAUyeDB6hCAN0He",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "cover_gradient_effect_color": [
+         {
+          "rgb": "40403f"
+         },
+         {
+          "rgb": "1a1a19"
+         }
+        ],
+        "recommend_reason_background_color": {
+         "rgb": "181817",
+         "alpha": "8c"
+        },
+        "featured_comment_tag_color": {
+         "rgb": "a7a7a5"
+        },
+        "background_color": "1a1a19",
+        "playing_wave_color": {
+         "rgb": "80807f"
+        },
+        "paused_wave_color": {
+         "rgb": "6e6e6e",
+         "alpha": "bf"
+        }
+       },
+       "artists": [
+        {
+         "id": "6799901283898624002",
+         "name": "周深",
+         "url_avatar": {
+          "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+          "urls": [
+           "https://p3-luna.douyinpic.com/img/",
+           "https://p6-luna.douyinpic.com/img/"
+          ],
+          "template_prefix": "tplv-b829550vbb"
+         },
+         "state": {
+          "blocked_by_me": false
+         },
+         "simple_display_name": "周深",
+         "user_artist_type": 2
+        }
+       ],
+       "duration": 244480,
+       "name": "烦",
+       "preview": {
+        "duration": 60047,
+        "start": 124608,
+        "vid": "v03ad6g10000cjt1qjbc77uaa1d3t64g",
+        "bit_rates": [
+         {
+          "br": 68434,
+          "size": 513256,
+          "quality": "medium"
+         },
+         {
+          "br": 132444,
+          "size": 993333,
+          "quality": "higher"
+         },
+         {
+          "br": 260488,
+          "size": 1953665,
+          "quality": "highest"
+         }
+        ]
+       },
+       "state": {},
+       "vid": "v03ad6g10000cjt1q83c77uej6mes1qg",
+       "label_info": {
+        "only_vip_download": true,
+        "only_vip_playable": true,
+        "quality_only_vip_can_download": [
+         "medium",
+         "higher",
+         "highest"
+        ],
+        "quality_only_vip_can_play": [
+         "lossless"
+        ],
+        "quality_map": {
+         "hi_res": {
+          "play_detail": {
+           "condition": "benefit_play_hi_res",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": null
+         },
+         "medium": {
+          "play_detail": {
+           "condition": "benefit_play_medium",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_medium",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "higher": {
+          "play_detail": {
+           "condition": "benefit_play_higher",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_higher",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "highest": {
+          "play_detail": {
+           "condition": "benefit_play_highest",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_highest",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "lossless": {
+          "play_detail": {
+           "condition": "benefit_play_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "spatial": {
+          "play_detail": {
+           "condition": "benefit_play_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         }
+        }
+       },
+       "sim_id": 6814501571435448321,
+       "bit_rates": [
+        {
+         "br": 68187,
+         "size": 2083572,
+         "quality": "medium"
+        },
+        {
+         "br": 132193,
+         "size": 4039377,
+         "quality": "higher"
+        },
+        {
+         "br": 260222,
+         "size": 7951515,
+         "quality": "highest"
+        }
+       ],
+       "audition_info": {
+        "vid": "v03ad6g10000cjt1qjbc77uaa1d3t64g",
+        "start_time_ms": 124608,
+        "duration_ms": 60047
+       },
+       "song_maker_team": {
+        "composers": [
+         {
+          "name": "陈珊妮"
+         }
+        ],
+        "lyricists": [
+         {
+          "name": "陈珊妮"
+         }
+        ]
+       },
+       "media_type": "track",
+       "chorus": {
+        "duration": 0,
+        "start": 75840
+       },
+       "limited_free_info": null,
+       "vocal": 1,
+       "lang_codes": [
+        "ZH"
+       ],
+       "first_vocal": {
+        "duration": 48192,
+        "start": 27648
+       },
+       "sharable_platforms": [
+        "link",
+        "aweme",
+        "duoshan"
+       ],
+       "playable_range": {
+        "duration": 37056,
+        "start": 124608
+       },
+       "sim_id_v3": 350993180162,
+       "plug_status": {
+        "can_plug": false,
+        "is_plugged": false
+       },
+       "tags": [
+        {
+         "category": {
+          "tag_id": 1,
+          "tag_name": "Genre"
+         },
+         "first_level_tag": {
+          "tag_id": 6730932201380170498,
+          "tag_name": "Pop"
+         },
+         "second_level_tag": {
+          "tag_id": 6826166022211373057,
+          "tag_name": "Chinese Pop"
+         }
+        },
+        {
+         "category": {
+          "tag_id": 1,
+          "tag_name": "Genre"
+         },
+         "first_level_tag": {
+          "tag_id": 6730932201380170498,
+          "tag_name": "Pop"
+         }
+        }
+       ],
+       "is_support_bell": true,
+       "check_context": "{\"version\":\"1797776287-2039274315811183107-tag_ids\",\"req_time\":1798122456}",
+       "lyric_poster": {
+        "disabled": false
+       }
+      },
+      "limited_free_info": null
+     }
+    },
+    "collect_info": {
+     "source_app_id": 8478
+    },
+    "index": "0"
+   },
+   {
+    "id": "7574733485472352283",
+    "type": "track",
+    "entity": {
+     "track_wrapper": {
+      "track": {
+       "id": "7574733485472352283",
+       "album": {
+        "id": "7574733485472270363",
+        "name": "《月歌行》影视原声带",
+        "release_date": 1672070400,
+        "url_cover": {
+         "uri": "tos-cn-v-2774c002/oEo6SBQkEAGXAaFzQOBaCW4foaLTzPGIfABdeA",
+         "urls": [
+          "https://p3-luna.douyinpic.com/img/",
+          "https://p6-luna.douyinpic.com/img/"
+         ],
+         "template_prefix": "tplv-b829550vbb"
+        },
+        "cover_gradient_effect_color": [
+         {
+          "rgb": "b39b9d"
+         },
+         {
+          "rgb": "8e7475"
+         }
+        ],
+        "recommend_reason_background_color": {
+         "rgb": "776262",
+         "alpha": "8c"
+        },
+        "featured_comment_tag_color": {
+         "rgb": "ebe0e0"
+        },
+        "background_color": "8e7475",
+        "playing_wave_color": {
+         "rgb": "bea7a8"
+        },
+        "paused_wave_color": {
+         "rgb": "837b7c",
+         "alpha": "bf"
+        }
+       },
+       "artists": [
+        {
+         "id": "6799901283898624002",
+         "name": "周深",
+         "url_avatar": {
+          "uri": "tos-cn-v-2774c002/oYBmAoBhEAzM8EiT8fsuWM0Ax37D1wpmADBAiz",
+          "urls": [
+           "https://p3-luna.douyinpic.com/img/",
+           "https://p6-luna.douyinpic.com/img/"
+          ],
+          "template_prefix": "tplv-b829550vbb"
+         },
+         "state": {
+          "blocked_by_me": false
+         },
+         "simple_display_name": "周深",
+         "user_artist_type": 2
+        }
+       ],
+       "duration": 190377,
+       "name": "逐月（《月歌行》影视剧主题曲）",
+       "preview": {
+        "duration": 60001,
+        "start": 81216,
+        "vid": "v02ad6g10000d87q1rvog65qtivnfmig",
+        "bit_rates": [
+         {
+          "br": 68422,
+          "size": 513172,
+          "quality": "medium"
+         },
+         {
+          "br": 132440,
+          "size": 993301,
+          "quality": "higher"
+         },
+         {
+          "br": 260498,
+          "size": 1953735,
+          "quality": "highest"
+         }
+        ]
+       },
+       "state": {},
+       "vid": "v0dad6g10000d4fsts7og65tdrthrlj0",
+       "label_info": {
+        "only_vip_download": true,
+        "only_vip_playable": true,
+        "quality_only_vip_can_download": [
+         "medium",
+         "higher",
+         "highest"
+        ],
+        "quality_only_vip_can_play": [
+         "lossless"
+        ],
+        "is_original": true,
+        "quality_map": {
+         "medium": {
+          "play_detail": {
+           "condition": "benefit_play_medium",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_medium",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "higher": {
+          "play_detail": {
+           "condition": "benefit_play_higher",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_higher",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "highest": {
+          "play_detail": {
+           "condition": "benefit_play_highest",
+           "need_vip": false,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_highest",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "lossless": {
+          "play_detail": {
+           "condition": "benefit_play_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_lossless",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "spatial": {
+          "play_detail": {
+           "condition": "benefit_play_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": {
+           "condition": "benefit_download_spatial",
+           "need_vip": true,
+           "need_purchase": false
+          }
+         },
+         "hi_res": {
+          "play_detail": {
+           "condition": "benefit_play_hi_res",
+           "need_vip": true,
+           "need_purchase": false
+          },
+          "download_detail": null
+         }
+        }
+       },
+       "sim_id": 7212033799067011131,
+       "bit_rates": [
+        {
+         "br": 68215,
+         "size": 1623339,
+         "quality": "medium"
+        },
+        {
+         "br": 132207,
+         "size": 3146157,
+         "quality": "higher"
+        },
+        {
+         "br": 260241,
+         "size": 6192999,
+         "quality": "highest"
+        }
+       ],
+       "audition_info": {
+        "vid": "v02ad6g10000d87q1rvog65qtivnfmig",
+        "start_time_ms": 81216,
+        "duration_ms": 60001
+       },
+       "song_maker_team": {
+        "composers": [
+         {
+          "name": "园田芳雄"
+         }
+        ],
+        "lyricists": [
+         {
+          "name": "张靓@韶愔音乐"
+         }
+        ]
+       },
+       "media_type": "track",
+       "chorus": {
+        "duration": 0,
+        "start": 81216
+       },
+       "limited_free_info": null,
+       "vocal": 1,
+       "lang_codes": [
+        "ZH"
+       ],
+       "first_vocal": {
+        "duration": 60864,
+        "start": 20352
+       },
+       "sharable_platforms": [
+        "link",
+        "aweme",
+        "duoshan"
+       ],
+       "playable_range": {
+        "duration": 42239,
+        "start": 81216
+       },
+       "sim_id_v3": 174173186,
+       "plug_status": {
+        "can_plug": false,
+        "is_plugged": false
+       },
+       "tags": [
+        {
+         "category": {
+          "tag_id": 1,
+          "tag_name": "Genre"
+         },
+         "first_level_tag": {
+          "tag_id": 6776550069551303429,
+          "tag_name": "Chinese Style"
+         }
+        }
+       ],
+       "is_support_bell": true,
+       "check_context": "{\"req_time\":1798122456}",
+       "lyric_poster": {
+        "disabled": false
+       }
+      },
+      "limited_free_info": null
+     }
+    },
+    "collect_info": {
+     "source_app_id": 8478
+    },
+    "index": "0"
+   }
+  ],
+  "session_id": ""
+ }
+}

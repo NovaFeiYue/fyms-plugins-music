@@ -1,0 +1,5913 @@
+{
+ "song": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 5,
+   "page": 1,
+   "total": 400,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "correctionrelate": "",
+   "lists": [
+    {
+     "HQFileHash": "1B56126A8A03924F1DD066259C095CBC",
+     "HQFileSize": 10792943,
+     "HQBitrate": 320,
+     "HQPrivilege": 10,
+     "HQDuration": 269,
+     "HQPayType": 3,
+     "HQPrice": 200,
+     "HQFailProcess": 4,
+     "HQExtName": "mp3",
+     "HQPkgPrice": 1,
+     "A320Privilege": 10,
+     "SQFileHash": "0A69169202DE95AAF24A9944CCF0730D",
+     "SQFileSize": 31633244,
+     "SQPkgPrice": 1,
+     "SQExtName": "flac",
+     "SQDuration": 269,
+     "SQPayType": 3,
+     "SQPrice": 200,
+     "SQBitrate": 937,
+     "SQFailProcess": 4,
+     "SQPrivilege": 10,
+     "ASQPrivilege": 10,
+     "TopicRemark": "",
+     "OriOtherName": "",
+     "MvTrac": 3,
+     "Category": 1,
+     "SongName": "晴天",
+     "AudioCdn": 0,
+     "PkgPrice": 1,
+     "HiFiQuality": 3,
+     "QualityLevel": 3,
+     "SongLabel": "",
+     "HasAlbum": 1,
+     "MvType": 2,
+     "mvTotal": 0,
+     "TopicUrl": "",
+     "ID": "32100650",
+     "Price": 200,
+     "Publish": 1,
+     "ResFileHash": "D667BC5EE93F201126697CB3BA745009",
+     "ResFileSize": 55397039,
+     "ResBitrate": 1642,
+     "ResDuration": 269,
+     "SuperFileHash": "",
+     "SuperFileSize": 0,
+     "SuperBitrate": 0,
+     "SuperDuration": 0,
+     "SuperExtName": "",
+     "SingerId": [
+      3520
+     ],
+     "vvid": "",
+     "Privilege": 10,
+     "MvHash": "92B86DA2E11C3C84DE3A944ED12D97F1",
+     "FileName": "周杰伦 - 晴天",
+     "SingerName": "周杰伦",
+     "OriSongName": "晴天",
+     "OtherName": "",
+     "Suffix": "",
+     "Auxiliary": "",
+     "FileHash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+     "FileSize": 4317292,
+     "ExtName": "mp3",
+     "Duration": 269,
+     "Bitrate": 128,
+     "PublishAge": 255,
+     "AlbumID": "966846",
+     "AlbumName": "叶惠美",
+     "AlbumAux": "",
+     "MixSongID": "32100650",
+     "Scid": 20505418,
+     "Audioid": 20505418,
+     "Type": "audio",
+     "OldCpy": 0,
+     "AlbumPrivilege": 10,
+     "PayType": 3,
+     "FailProcess": 4,
+     "IsOriginal": 1,
+     "Uploader": "",
+     "UploaderContent": "",
+     "PublishTime": "",
+     "PublishDate": "2003-07-31",
+     "TagContent": "TOP500 第135名",
+     "RankId": 8888,
+     "Accompany": 1,
+     "FoldType": 0,
+     "Source": "",
+     "SourceID": 0,
+     "TopID": 0,
+     "M4aSize": 0,
+     "recommend_type": 0,
+     "ShowingFlag": 0,
+     "OwnerCount": 2301765,
+     "MatchFlag": 9,
+     "HeatLevel": 6,
+     "Singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520,
+       "ip_id": 0
+      }
+     ],
+     "TagDetails": [
+      {
+       "type": 4,
+       "content": "TOP500 第135名",
+       "version": 1,
+       "rankid": 8888
+      }
+     ],
+     "Res": {
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "isPrepublish": 0,
+     "PrepublishInfo": {
+      "ReserveCount": 0,
+      "PublishTime": "",
+      "DisplayTime": "",
+      "Id": 0
+     },
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+     "AlbumImage": "",
+     "bitflag": 1,
+     "SongID": 689,
+     "version": 2,
+     "Grp": [],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "HQFileHash": "AA3793D03F4DA3E6F7CDD5DDB8DA6E7C",
+     "HQFileSize": 9993618,
+     "HQBitrate": 320,
+     "HQPrivilege": 10,
+     "HQDuration": 249,
+     "HQPayType": 3,
+     "HQPrice": 200,
+     "HQFailProcess": 4,
+     "HQExtName": "mp3",
+     "HQPkgPrice": 1,
+     "A320Privilege": 10,
+     "SQFileHash": "5E3DD2D18C164D1AD8C1EBF44824F8F6",
+     "SQFileSize": 30393811,
+     "SQPkgPrice": 1,
+     "SQExtName": "flac",
+     "SQDuration": 249,
+     "SQPayType": 3,
+     "SQPrice": 200,
+     "SQBitrate": 973,
+     "SQFailProcess": 4,
+     "SQPrivilege": 10,
+     "ASQPrivilege": 10,
+     "TopicRemark": "",
+     "OriOtherName": "Live",
+     "MvTrac": 3,
+     "Category": 1,
+     "SongName": "晴天 (Live)",
+     "AudioCdn": 0,
+     "PkgPrice": 1,
+     "HiFiQuality": 3,
+     "QualityLevel": 3,
+     "SongLabel": "",
+     "HasAlbum": 1,
+     "MvType": 2,
+     "mvTotal": 0,
+     "TopicUrl": "",
+     "ID": "228372093",
+     "Price": 200,
+     "Publish": 1,
+     "ResFileHash": "8E5368082EC139E04D6A67B9C76B0D5F",
+     "ResFileSize": 54393782,
+     "ResBitrate": 1741,
+     "ResDuration": 249,
+     "SuperFileHash": "",
+     "SuperFileSize": 0,
+     "SuperBitrate": 0,
+     "SuperDuration": 0,
+     "SuperExtName": "",
+     "SingerId": [
+      3520
+     ],
+     "vvid": "",
+     "Privilege": 10,
+     "MvHash": "724924F400CEEBFECC82A9C0C70AC56E",
+     "FileName": "周杰伦 - 晴天 (Live)",
+     "SingerName": "周杰伦",
+     "OriSongName": "晴天",
+     "OtherName": "",
+     "Suffix": "(Live)",
+     "Auxiliary": "",
+     "FileHash": "76096C059B26EBAA16B482F921A07BE0",
+     "FileSize": 3997575,
+     "ExtName": "mp3",
+     "Duration": 249,
+     "Bitrate": 128,
+     "PublishAge": 255,
+     "AlbumID": "32414842",
+     "AlbumName": "周杰伦地表最强世界巡回演唱会",
+     "AlbumAux": "",
+     "MixSongID": "228372093",
+     "Scid": 62284096,
+     "Audioid": 62284096,
+     "Type": "audio",
+     "OldCpy": 0,
+     "AlbumPrivilege": 10,
+     "PayType": 3,
+     "FailProcess": 4,
+     "IsOriginal": 0,
+     "Uploader": "",
+     "UploaderContent": "",
+     "PublishTime": "",
+     "PublishDate": "2019-11-01",
+     "TagContent": "",
+     "RankId": 0,
+     "Accompany": 1,
+     "FoldType": 0,
+     "Source": "",
+     "SourceID": 0,
+     "TopID": 0,
+     "M4aSize": 0,
+     "recommend_type": 0,
+     "ShowingFlag": 0,
+     "OwnerCount": 10521,
+     "MatchFlag": 9,
+     "HeatLevel": 3,
+     "Singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520,
+       "ip_id": 0
+      }
+     ],
+     "TagDetails": [],
+     "Res": {
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "isPrepublish": 0,
+     "PrepublishInfo": {
+      "ReserveCount": 0,
+      "PublishTime": "",
+      "DisplayTime": "",
+      "Id": 0
+     },
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20191031/20191031095504454725.jpg",
+     "AlbumImage": "",
+     "bitflag": 1,
+     "SongID": 689,
+     "version": 2,
+     "Grp": [],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20191031/20191031095504454725.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "HQFileHash": "CC22843C0A43BD2AA4FC9B232EBEC426",
+     "HQFileSize": 11976856,
+     "HQBitrate": 320,
+     "HQPrivilege": 10,
+     "HQDuration": 299,
+     "HQPayType": 3,
+     "HQPrice": 200,
+     "HQFailProcess": 4,
+     "HQExtName": "mp3",
+     "HQPkgPrice": 1,
+     "A320Privilege": 10,
+     "SQFileHash": "5ECE2E016176D99FC45B32B228370F88",
+     "SQFileSize": 38044391,
+     "SQPkgPrice": 1,
+     "SQExtName": "flac",
+     "SQDuration": 299,
+     "SQPayType": 3,
+     "SQPrice": 200,
+     "SQBitrate": 1016,
+     "SQFailProcess": 4,
+     "SQPrivilege": 10,
+     "ASQPrivilege": 10,
+     "TopicRemark": "",
+     "OriOtherName": "Live",
+     "MvTrac": 3,
+     "Category": 1,
+     "SongName": "晴天 (Live)",
+     "AudioCdn": 0,
+     "PkgPrice": 1,
+     "HiFiQuality": 3,
+     "QualityLevel": 3,
+     "SongLabel": "",
+     "HasAlbum": 1,
+     "MvType": 2,
+     "mvTotal": 0,
+     "TopicUrl": "",
+     "ID": "68426443",
+     "Price": 200,
+     "Publish": 1,
+     "ResFileHash": "45787FFD91AF603DE04272D3CE6C230A",
+     "ResFileSize": 39266793,
+     "ResBitrate": 1049,
+     "ResDuration": 299,
+     "SuperFileHash": "",
+     "SuperFileSize": 0,
+     "SuperBitrate": 0,
+     "SuperDuration": 0,
+     "SuperExtName": "",
+     "SingerId": [
+      3520
+     ],
+     "vvid": "",
+     "Privilege": 10,
+     "MvHash": "3193A3FBF0BC8642598034997205ACF5",
+     "FileName": "周杰伦 - 晴天 (Live)",
+     "SingerName": "周杰伦",
+     "OriSongName": "晴天",
+     "OtherName": "",
+     "Suffix": "(Live)",
+     "Auxiliary": "",
+     "FileHash": "EB2CD30DD7258994F008E6DBDCE79024",
+     "FileSize": 4790884,
+     "ExtName": "mp3",
+     "Duration": 299,
+     "Bitrate": 128,
+     "PublishAge": 255,
+     "AlbumID": "2996504",
+     "AlbumName": "周杰伦 2004 无与伦比 演唱会 Live CD",
+     "AlbumAux": "",
+     "MixSongID": "68426443",
+     "Scid": 244283,
+     "Audioid": 244283,
+     "Type": "audio",
+     "OldCpy": 0,
+     "AlbumPrivilege": 10,
+     "PayType": 3,
+     "FailProcess": 4,
+     "IsOriginal": 0,
+     "Uploader": "",
+     "UploaderContent": "",
+     "PublishTime": "",
+     "PublishDate": "2005-01-20",
+     "TagContent": "评论过万",
+     "RankId": 0,
+     "Accompany": 1,
+     "FoldType": 0,
+     "Source": "",
+     "SourceID": 0,
+     "TopID": 0,
+     "M4aSize": 0,
+     "recommend_type": 0,
+     "ShowingFlag": 0,
+     "OwnerCount": 14803,
+     "MatchFlag": 9,
+     "HeatLevel": 4,
+     "Singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520,
+       "ip_id": 0
+      }
+     ],
+     "TagDetails": [
+      {
+       "type": 5,
+       "content": "评论过万",
+       "version": 1
+      }
+     ],
+     "Res": {
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "isPrepublish": 0,
+     "PrepublishInfo": {
+      "ReserveCount": 0,
+      "PublishTime": "",
+      "DisplayTime": "",
+      "Id": 0
+     },
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20250407/20250407171310989593.jpg",
+     "AlbumImage": "",
+     "bitflag": 1,
+     "SongID": 689,
+     "version": 2,
+     "Grp": [],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250407/20250407171310989593.jpg",
+      "language": "国语"
+     }
+    }
+   ],
+   "sec_aggre": {},
+   "sec_aggre_v2": [],
+   "aggregation": {},
+   "istag": 0,
+   "istagresult": 0,
+   "allowerr": 0,
+   "isshareresult": 0,
+   "size": 5,
+   "chinesecount": 5,
+   "searchfull": 1,
+   "correctionsubject": "",
+   "AlgPath": "",
+   "from": 0,
+   "subjecttype": 0,
+   "sectag_info": {
+    "is_sectag": 0
+   },
+   "tab": "全部",
+   "version": 2,
+   "pin_topn": 10
+  },
+  "reco_aggre": {
+   "hit": false,
+   "source": ""
+  }
+ },
+ "s_lyric": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 4,
+   "page": 1,
+   "from": 0,
+   "size": 4,
+   "total": 1000,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "lists": [
+    {
+     "TimeLength": 269,
+     "OwnerCount": 2331416,
+     "ExtName": "mp3",
+     "BitRate": 128,
+     "Quality": 2,
+     "FileSize": 4317292,
+     "FileName": "周杰伦 - 晴天",
+     "SingerName": "周杰伦",
+     "SingerID": [
+      3520
+     ],
+     "SongName": "晴天",
+     "FileHash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+     "LyricID": 32100650,
+     "M4asize": 0,
+     "MvHash": "92B86DA2E11C3C84DE3A944ED12D97F1",
+     "MVType": 2,
+     "MVTrac": 3,
+     "MVName": "",
+     "SQBitRate": 937,
+     "320Size": 10792943,
+     "320Hash": "1B56126A8A03924F1DD066259C095CBC",
+     "HasMv": false,
+     "PublishAge": 255,
+     "Genre": "0",
+     "SQType": 0,
+     "SQSize": 31633244,
+     "SQHash": "0A69169202DE95AAF24A9944CCF0730D",
+     "IsRecorder": false,
+     "AlbumID": "966846",
+     "Scid": 20505418,
+     "MixSongID": 32100650,
+     "Privilege": 5,
+     "320Privilege": 5,
+     "SQPrivilege": 5,
+     "FailProcess": 0,
+     "OldCpy": 0,
+     "PayType": 0,
+     "Type": "audio",
+     "FullLyric": "",
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+     "Category": 1,
+     "AlgPath": "",
+     "vvid": "",
+     "Weight": 0,
+     "HQ": {
+      "Hash": "1B56126A8A03924F1DD066259C095CBC",
+      "FileSize": 10792943,
+      "BitRate": 320,
+      "Duration": 269,
+      "ExtName": "mp3",
+      "Privilege": 5,
+      "FailProcess": 0,
+      "PayType": 0,
+      "PkgPrice": 0,
+      "Price": 0
+     },
+     "SQ": {
+      "Hash": "0A69169202DE95AAF24A9944CCF0730D",
+      "FileSize": 31633244,
+      "BitRate": 937,
+      "Duration": 269,
+      "ExtName": "flac",
+      "Privilege": 5,
+      "FailProcess": 0,
+      "PayType": 0,
+      "PkgPrice": 0,
+      "Price": 0
+     },
+     "Res": {
+      "Hash": "D667BC5EE93F201126697CB3BA745009",
+      "FileSize": 55397039,
+      "BitRate": 1642,
+      "Duration": 269,
+      "ExtName": "flac",
+      "Privilege": 5,
+      "FailProcess": 0,
+      "PayType": 0,
+      "PkgPrice": 0,
+      "Price": 0
+     },
+     "Singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520
+      }
+     ],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "TimeLength": 176,
+     "OwnerCount": 26403,
+     "ExtName": "mp3",
+     "BitRate": 128,
+     "Quality": 2,
+     "FileSize": 2829338,
+     "FileName": "蓝心羽 - 晴天",
+     "SingerName": "蓝心羽",
+     "SingerID": [
+      806063
+     ],
+     "SongName": "晴天",
+     "FileHash": "48C685F679FFC7CF08B8A8341CA9DB44",
+     "LyricID": 130783548,
+     "M4asize": 0,
+     "MvHash": "BBAD7DF8DE41B034208A56017BF894A4",
+     "MVType": 2,
+     "MVTrac": 3,
+     "MVName": "",
+     "SQBitRate": 647,
+     "320Size": 7074003,
+     "320Hash": "28F83BBD8CAB043895039E98366AD2B4",
+     "HasMv": false,
+     "PublishAge": 255,
+     "Genre": "0",
+     "SQType": 0,
+     "SQSize": 14324496,
+     "SQHash": "857879479E698D729640A5716DC3E56F",
+     "IsRecorder": false,
+     "AlbumID": "79360569",
+     "Scid": 50359489,
+     "MixSongID": 130783548,
+     "Privilege": 0,
+     "320Privilege": 0,
+     "SQPrivilege": 0,
+     "FailProcess": 0,
+     "OldCpy": 1,
+     "PayType": 0,
+     "Type": "audio",
+     "FullLyric": "",
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20231016/20231016104901469008.jpg",
+     "Category": 1,
+     "AlgPath": "",
+     "vvid": "",
+     "Weight": 0,
+     "HQ": {
+      "Hash": "28F83BBD8CAB043895039E98366AD2B4",
+      "FileSize": 7074003,
+      "BitRate": 320,
+      "Duration": 176,
+      "ExtName": "mp3",
+      "Privilege": 0,
+      "FailProcess": 0,
+      "PayType": 0,
+      "PkgPrice": 0,
+      "Price": 0
+     },
+     "SQ": {
+      "Hash": "857879479E698D729640A5716DC3E56F",
+      "FileSize": 14324496,
+      "BitRate": 647,
+      "Duration": 176,
+      "ExtName": "flac",
+      "Privilege": 0,
+      "FailProcess": 0,
+      "PayType": 0,
+      "PkgPrice": 0,
+      "Price": 0
+     },
+     "Singers": [
+      {
+       "name": "蓝心羽",
+       "id": 806063
+      }
+     ],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20231016/20231016104901469008.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "TimeLength": 144,
+     "OwnerCount": 19780,
+     "ExtName": "mp3",
+     "BitRate": 128,
+     "Quality": 2,
+     "FileSize": 2307776,
+     "FileName": "ProdbyMend - 晴天 (DJ版)",
+     "SingerName": "ProdbyMend",
+     "SingerID": [
+      11329240
+     ],
+     "SongName": "晴天",
+     "FileHash": "50D0FC30AD9803FE29D4D7A175398FB5",
+     "LyricID": 855006207,
+     "M4asize": 0,
+     "MvHash": "EF34368E4F4AE1154716C3CE150FDC71",
+     "MVType": 2,
+     "MVTrac": 3,
+     "MVName": "",
+     "SQBitRate": 764,
+     "320Size": 5769105,
+     "320Hash": "5B8754F9605A677F28CD0910CA9176DB",
+     "HasMv": false,
+     "PublishAge": 255,
+     "Genre": "0",
+     "SQType": 0,
+     "SQSize": 13786324,
+     "SQHash": "3BB3AF6BA8FE4BFEF8B55C92B137386B",
+     "IsRecorder": false,
+     "AlbumID": "179655413",
+     "Scid": 547777034,
+     "MixSongID": 855006207,
+     "Privilege": 8,
+     "320Privilege": 10,
+     "SQPrivilege": 10,
+     "FailProcess": 4,
+     "OldCpy": 0,
+     "PayType": 3,
+     "Type": "audio",
+     "FullLyric": "",
+     "Image": "http://imge.kugou.com/stdmusic/{size}/20260316/20260316165758896842.jpg",
+     "Category": 1,
+     "AlgPath": "",
+     "vvid": "",
+     "Weight": 0,
+     "HQ": {
+      "Hash": "5B8754F9605A677F28CD0910CA9176DB",
+      "FileSize": 5769105,
+      "BitRate": 320,
+      "Duration": 144,
+      "ExtName": "mp3",
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "SQ": {
+      "Hash": "3BB3AF6BA8FE4BFEF8B55C92B137386B",
+      "FileSize": 13786324,
+      "BitRate": 764,
+      "Duration": 144,
+      "ExtName": "flac",
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "Res": {
+      "Hash": "4D9BA8A16F53E6D9EB4486C59595F92B",
+      "FileSize": 29103218,
+      "BitRate": 1614,
+      "Duration": 144,
+      "ExtName": "flac",
+      "Privilege": 10,
+      "FailProcess": 4,
+      "PayType": 3,
+      "PkgPrice": 1,
+      "Price": 200
+     },
+     "Singers": [
+      {
+       "name": "ProdbyMend",
+       "id": 11329240
+      }
+     ],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20260316/20260316165758896842.jpg",
+      "language": "国语"
+     }
+    }
+   ]
+  }
+ },
+ "s_album": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 4,
+   "page": 1,
+   "from": 0,
+   "size": 4,
+   "total": 500,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "lists": [
+    {
+     "albumid": 960399,
+     "albumname": "魔杰座",
+     "singer": "周杰伦",
+     "singerid": "0",
+     "grade": 0,
+     "grade_int": "",
+     "img": "http://imge.kugou.com/stdmusic/240/20241118/20241118160622508429.jpg",
+     "intro": "",
+     "grade_float": "",
+     "company": "",
+     "quality": 2,
+     "title": "魔杰座 - 周杰伦",
+     "collect_count": 0,
+     "publish_time": "2008-10-15",
+     "language": "华语",
+     "privilege": 0,
+     "oldhide": 0,
+     "buyercount": 0,
+     "songcount": 11,
+     "newquality": 1,
+     "cd_url": "",
+     "isfirst": 0,
+     "category": 1,
+     "short_intro": "",
+     "ostremark": "",
+     "auxiliary": "",
+     "chapter_name": "",
+     "play_times": 0,
+     "program_inner": 0,
+     "alg_path": "",
+     "program_def_songs": [],
+     "tag_str": "",
+     "album_aux": "",
+     "play_count": 0,
+     "isouter": 0,
+     "outerdata": {},
+     "special_tag": "56918016",
+     "singerids": [
+      3520
+     ],
+     "singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520
+      }
+     ],
+     "rec_tag": {
+      "desc": "",
+      "type": 0
+     },
+     "jump_url": "",
+     "trans_param": {}
+    },
+    {
+     "albumid": 958909,
+     "albumname": "十一月的萧邦",
+     "singer": "周杰伦",
+     "singerid": "0",
+     "grade": 0,
+     "grade_int": "",
+     "img": "http://imge.kugou.com/stdmusic/240/20250125/20250125121901851911.jpg",
+     "intro": "",
+     "grade_float": "",
+     "company": "",
+     "quality": 2,
+     "title": "十一月的萧邦 - 周杰伦",
+     "collect_count": 0,
+     "publish_time": "2005-11-01",
+     "language": "华语",
+     "privilege": 0,
+     "oldhide": 0,
+     "buyercount": 0,
+     "songcount": 12,
+     "newquality": 1,
+     "cd_url": "",
+     "isfirst": 0,
+     "category": 1,
+     "short_intro": "",
+     "ostremark": "",
+     "auxiliary": "",
+     "chapter_name": "",
+     "play_times": 0,
+     "program_inner": 0,
+     "alg_path": "",
+     "program_def_songs": [],
+     "tag_str": "",
+     "album_aux": "",
+     "play_count": 0,
+     "isouter": 0,
+     "outerdata": {},
+     "special_tag": "56918016",
+     "singerids": [
+      3520
+     ],
+     "singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520
+      }
+     ],
+     "rec_tag": {
+      "desc": "",
+      "type": 0
+     },
+     "jump_url": "",
+     "trans_param": {}
+    },
+    {
+     "albumid": 979856,
+     "albumname": "我很忙",
+     "singer": "周杰伦",
+     "singerid": "0",
+     "grade": 0,
+     "grade_int": "",
+     "img": "http://imge.kugou.com/stdmusic/240/20220705/20220705143006989099.jpg",
+     "intro": "",
+     "grade_float": "",
+     "company": "",
+     "quality": 2,
+     "title": "我很忙 - 周杰伦",
+     "collect_count": 0,
+     "publish_time": "2007-11-02",
+     "language": "华语",
+     "privilege": 0,
+     "oldhide": 0,
+     "buyercount": 0,
+     "songcount": 10,
+     "newquality": 1,
+     "cd_url": "",
+     "isfirst": 0,
+     "category": 1,
+     "short_intro": "",
+     "ostremark": "",
+     "auxiliary": "",
+     "chapter_name": "",
+     "play_times": 0,
+     "program_inner": 0,
+     "alg_path": "",
+     "program_def_songs": [],
+     "tag_str": "",
+     "album_aux": "",
+     "play_count": 0,
+     "isouter": 0,
+     "outerdata": {},
+     "special_tag": "56918016",
+     "singerids": [
+      3520
+     ],
+     "singers": [
+      {
+       "name": "周杰伦",
+       "id": 3520
+      }
+     ],
+     "rec_tag": {
+      "desc": "",
+      "type": 0
+     },
+     "jump_url": "",
+     "trans_param": {}
+    }
+   ]
+  }
+ },
+ "s_author": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 4,
+   "page": 1,
+   "from": 0,
+   "size": 4,
+   "total": 29,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "lists": [
+    {
+     "AuthorId": 3520,
+     "AuthorName": "周杰伦",
+     "IsSettledAuthor": 0,
+     "Avatar": "http://singerimg.kugou.com/uploadpic/softhead/240/20260324/20260324203006202058.jpg",
+     "Heat": 20726097,
+     "Auxiliary": "",
+     "AlbumCount": 49,
+     "AudioCount": 1904,
+     "VideoCount": 2860,
+     "LyricistCount": 18281,
+     "ComposerCount": 84181,
+     "Identity": 1135,
+     "ComplexSongName": "",
+     "FansNum": 26119020,
+     "UserId": 0,
+     "AuthorStatus": 0,
+     "AlgPath": "",
+     "FirstFrameImage": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20260326/20260326154852384779.jpg",
+     "IsReal": 1,
+     "IsPioneer": 0
+    },
+    {
+     "AuthorId": 9895911,
+     "AuthorName": "周杰伦音乐集",
+     "IsSettledAuthor": 0,
+     "Avatar": "",
+     "Heat": 84,
+     "Auxiliary": "",
+     "AlbumCount": 0,
+     "AudioCount": 1,
+     "VideoCount": 0,
+     "LyricistCount": 0,
+     "ComposerCount": 0,
+     "Identity": 1,
+     "ComplexSongName": "",
+     "FansNum": 367,
+     "UserId": 0,
+     "AuthorStatus": 0,
+     "AlgPath": "",
+     "FirstFrameImage": "",
+     "IsReal": 0,
+     "IsPioneer": 0
+    },
+    {
+     "AuthorId": 15304145,
+     "AuthorName": "周杰伦昆凌后援会",
+     "IsSettledAuthor": 0,
+     "Avatar": "",
+     "Heat": 37,
+     "Auxiliary": "",
+     "AlbumCount": 0,
+     "AudioCount": 5,
+     "VideoCount": 0,
+     "LyricistCount": 0,
+     "ComposerCount": 0,
+     "Identity": 9,
+     "ComplexSongName": "",
+     "FansNum": 63,
+     "UserId": 0,
+     "AuthorStatus": 0,
+     "AlgPath": "",
+     "FirstFrameImage": "",
+     "IsReal": 0,
+     "IsPioneer": 0
+    }
+   ]
+  }
+ },
+ "s_special": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 4,
+   "page": 1,
+   "from": 0,
+   "size": 4,
+   "total": 480,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "theme": {
+    "valid": false
+   },
+   "lists": [
+    {
+     "grade": 0,
+     "quality": 0,
+     "quality_new": 0,
+     "version": 0,
+     "high_quality": 0,
+     "isugc": 0,
+     "ispublish": 1,
+     "isvip": 0,
+     "isperiodical": 0,
+     "nper": 0,
+     "iscustom": 0,
+     "specialid": 6409645,
+     "song_count": 194,
+     "specialname": "周杰伦必听热歌｜播放属于我们的青春记忆",
+     "contain": "",
+     "img": "http://imge.kugou.com/soft/collection/150/20261105/20261105174305581202.jpg",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "grade_int": "0",
+     "grade_float": "0",
+     "publish_time": "2023-01-10 00:00:01",
+     "collect_count": "0",
+     "suid": "1000000001",
+     "nickname": "酷乐推荐",
+     "srid": "0",
+     "play_count": "165039",
+     "total_play_count": "41102897",
+     "gid": "collection_3_1000000001_287_0",
+     "alg_path": "",
+     "tag_str": "",
+     "is_mutual": 0,
+     "trans_param": {}
+    },
+    {
+     "grade": 0,
+     "quality": 0,
+     "quality_new": 0,
+     "version": 0,
+     "high_quality": 0,
+     "isugc": 0,
+     "ispublish": 1,
+     "isvip": 0,
+     "isperiodical": 0,
+     "nper": 0,
+     "iscustom": 0,
+     "specialid": 9404077,
+     "song_count": 106,
+     "specialname": "演唱会曲目 | 周杰伦 《嘉年华Ⅱ》巡演",
+     "contain": "",
+     "img": "http://imge.kugou.com/soft/collection/150/20261118/20261118154811427337.jpg",
+     "intro": "",
+     "grade_int": "0",
+     "grade_float": "0",
+     "publish_time": "2026-03-16 16:30:25",
+     "collect_count": "0",
+     "suid": "1000000008",
+     "nickname": "酷狗站-现场看我的",
+     "srid": "0",
+     "play_count": "29779",
+     "total_play_count": "995386",
+     "gid": "collection_3_1000000008_638_0",
+     "alg_path": "",
+     "tag_str": "",
+     "is_mutual": 0,
+     "trans_param": {}
+    },
+    {
+     "grade": 0,
+     "quality": 0,
+     "quality_new": 0,
+     "version": 0,
+     "high_quality": 0,
+     "isugc": 1,
+     "ispublish": 1,
+     "isvip": 0,
+     "isperiodical": 0,
+     "nper": 0,
+     "iscustom": 0,
+     "specialid": 4184876,
+     "song_count": 150,
+     "specialname": "周杰伦丨列表循环150首",
+     "contain": "",
+     "img": "http://c1.kgimg.com/custom/150/20250805/20250805162423174798.jpg",
+     "intro": "",
+     "grade_int": "0",
+     "grade_float": "0",
+     "publish_time": "2021-09-04 03:13:27",
+     "collect_count": "0",
+     "suid": "1000000006",
+     "nickname": "Hisoka",
+     "srid": "0",
+     "play_count": "117310",
+     "total_play_count": "283626604",
+     "gid": "collection_3_1000000006_69_0",
+     "alg_path": "",
+     "tag_str": "",
+     "is_mutual": 0,
+     "trans_param": {}
+    }
+   ]
+  }
+ },
+ "nothing": {
+  "status": 1,
+  "error_code": 0,
+  "error_msg": "",
+  "data": {
+   "pagesize": 5,
+   "page": 1,
+   "total": 0,
+   "correctiontype": 0,
+   "correctionforce": 0,
+   "correctiontip": "",
+   "correctionrelate": "",
+   "lists": [],
+   "sec_aggre": {},
+   "sec_aggre_v2": [],
+   "aggregation": {},
+   "istag": 0,
+   "istagresult": 0,
+   "allowerr": 0,
+   "isshareresult": 0,
+   "size": 5,
+   "chinesecount": 0,
+   "searchfull": 0,
+   "correctionsubject": "",
+   "AlgPath": "",
+   "from": 0,
+   "subjecttype": 0,
+   "sectag_info": {
+    "is_sectag": 0
+   },
+   "tab": "全部",
+   "version": 2,
+   "pin_topn": 10
+  },
+  "reco_aggre": {
+   "hit": false,
+   "source": ""
+  }
+ },
+ "hot": {
+  "status": 1,
+  "errcode": 0,
+  "data": {
+   "timestamp": 1798121938,
+   "list": [
+    {
+     "name": "热搜榜",
+     "keywords": [
+      {
+       "reason": "白日梦醒",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "白日梦醒",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "借满天的雪",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "借满天的雪",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "只为见你一面",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "只为见你一面",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      }
+     ]
+    },
+    {
+     "name": "飙升榜",
+     "keywords": [
+      {
+       "reason": "圣诞星",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "圣诞星",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "圣诞结",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "圣诞结",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "all i want for christmas is you",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "all i want for christmas is you",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      }
+     ]
+    },
+    {
+     "name": "DJ榜",
+     "keywords": [
+      {
+       "reason": "玫瑰也曾温柔过 dj",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "玫瑰也曾温柔过 dj",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "八千里路明月照 dj",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "八千里路明月照 dj",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      },
+      {
+       "reason": "恋火的飞蛾 dj",
+       "json_url": "",
+       "jumpurl": "",
+       "keyword": "恋火的飞蛾 dj",
+       "is_cover_word": 0,
+       "type": 1,
+       "icon": 0
+      }
+     ]
+    }
+   ]
+  },
+  "error": ""
+ },
+ "tip": {
+  "status": 1,
+  "error_code": 0,
+  "ErrorCode": 0,
+  "data": [
+   {
+    "RecordDatas": [
+     {
+      "HintInfo": "周杰伦",
+      "MatchCount": 0,
+      "Hot": 18418,
+      "IsRadio": 0,
+      "IsKlist": 1,
+      "tag_url": "",
+      "Use": "searchkw_context_v2_suggest|musiclib_context_v2_suggest|2steprecall",
+      "recall_stage": "original",
+      "scores": 0.4412058889865875,
+      "la": 0,
+      "icon": 0,
+      "subtitle": "",
+      "busi": "",
+      "complex_ai_action": 0
+     },
+     {
+      "HintInfo": "周杰伦 告白气球",
+      "MatchCount": 0,
+      "Hot": 224,
+      "IsRadio": 0,
+      "IsKlist": 1,
+      "tag_url": "",
+      "Use": "searchkw_context_v2_suggest|musiclib_context_v2_suggest|2steprecall",
+      "recall_stage": "original",
+      "scores": 0.004576616454869509,
+      "la": 0,
+      "icon": 0,
+      "subtitle": "",
+      "busi": "",
+      "complex_ai_action": 0
+     },
+     {
+      "HintInfo": "周杰伦 圣诞星",
+      "MatchCount": 0,
+      "Hot": 336,
+      "IsRadio": 0,
+      "IsKlist": 1,
+      "tag_url": "",
+      "Use": "searchkw_context_v2_suggest|musiclib_context_v2_suggest|2steprecall",
+      "recall_stage": "original",
+      "scores": 0.0028373245149850845,
+      "la": 0,
+      "icon": 0,
+      "subtitle": "",
+      "busi": "",
+      "complex_ai_action": 0
+     }
+    ],
+    "RecordCount": 20,
+    "LableName": ""
+   }
+  ],
+  "SingerShortcut": {
+   "id": 0,
+   "name": "",
+   "img": "",
+   "song_count": 0,
+   "album_count": 0,
+   "fans_count": 0
+  },
+  "Shortcuts": null
+ },
+ "audio": {
+  "status": 1,
+  "error_code": 0,
+  "msg": "",
+  "data": [
+   {
+    "__status": 1,
+    "extra": {
+     "ori_audio_name": "海阔天空",
+     "translated_name": "",
+     "remark": "",
+     "suffix_audio_name": "",
+     "is_search": 0,
+     "is_original": 1,
+     "composer": "黄家驹",
+     "lyrics": "黄家驹",
+     "is_choric": 0,
+     "sort": 6,
+     "bpm": 76,
+     "mixsong_type": 0,
+     "is_break_rule": 2,
+     "addtime": "2016-01-07 14:04:58",
+     "is_recommend": 0,
+     "upload_time": "2014-06-18 10:27:46",
+     "disc": 1,
+     "source": 8,
+     "last_publish_time": 1403058466,
+     "grayscale": 99,
+     "ori_mixsongid": 0,
+     "stolen_level": 2,
+     "bpm_type": "2",
+     "bpm_desc": "中(BPM 76)",
+     "ori_name": "",
+     "lyric_id": 347456961
+    },
+    "authors": [
+     {
+      "sisp": 1,
+      "identity": 1,
+      "base": {
+       "author_id": 7249,
+       "author_name": "BEYOND",
+       "is_publish": 1,
+       "language": "粤语",
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230510/20230510180549236.jpg",
+       "identity": 1127,
+       "type": 3,
+       "country": "中国",
+       "birthday": "1983-01-00"
+      }
+     }
+    ],
+    "tagmap": {
+     "genre0": 589824
+    },
+    "base": {
+     "album_id": 973001,
+     "songname": "海阔天空",
+     "author_name": "BEYOND",
+     "album_name": "乐与怒",
+     "version": 1,
+     "language": "粤语",
+     "publish_date": "1993-05-14",
+     "wide_audio_id": 3261014,
+     "is_publish": 1,
+     "provider": 0,
+     "big_pack_id": 7336252,
+     "final_id": 0,
+     "audio_id": 3261014,
+     "similar_audio_id": 298422022,
+     "is_hot": 1,
+     "_raw_publish": 1,
+     "album_audio_id": 32155307,
+     "audio_group_id": 246
+    },
+    "audio_info": {
+     "filesize": 5198360,
+     "timelength": 324858,
+     "bitrate": 128,
+     "hash_320": "0D04734E75820BEAE8AA202E758931DB",
+     "filesize_320": 13268074,
+     "timelength_320": 324884,
+     "hash_flac": "EF79AF82F05AA5242AB2AAA22CA7DE78",
+     "filesize_flac": 32879211,
+     "timelength_flac": 324825,
+     "bitrate_flac": 809,
+     "hash_high": "183A319BE152A9F9F57E2DDA1AA6EF56",
+     "filesize_high": 33845454,
+     "timelength_high": 324825,
+     "bitrate_high": 833,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname_super": "",
+     "extname": "mp3",
+     "hash": "C41E80A18D1448FA47086372999C7F43"
+    },
+    "album_info": {
+     "album_id": 973001,
+     "album_name": "乐与怒",
+     "publish_date": "1993-05-14",
+     "is_publish": 1,
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+     "category": 1
+    },
+    "class": [
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 31,
+      "level": 0
+     },
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 34,
+      "level": 0
+     },
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 60,
+      "level": 1
+     }
+    ]
+   },
+   {
+    "__status": 1,
+    "extra": {
+     "ori_audio_name": "Love Instrumental",
+     "translated_name": "",
+     "remark": "",
+     "suffix_audio_name": "伴奏",
+     "is_search": 0,
+     "is_original": 4,
+     "composer": "雷颂德",
+     "lyrics": "黄伟文",
+     "is_choric": 0,
+     "sort": 12,
+     "bpm": 106,
+     "mixsong_type": 0,
+     "is_break_rule": 2,
+     "addtime": "2022-03-31 23:46:35",
+     "is_recommend": 0,
+     "upload_time": "2022-03-31 23:46:36",
+     "disc": 1,
+     "source": 39,
+     "last_publish_time": 1789543305,
+     "grayscale": 99,
+     "ori_mixsongid": 0,
+     "stolen_level": 0,
+     "bpm_type": "3",
+     "bpm_desc": "快(BPM 106)",
+     "ori_name": "",
+     "lyric_id": 409475190
+    },
+    "authors": [
+     {
+      "sisp": 1,
+      "identity": 1,
+      "base": {
+       "author_id": 1590,
+       "author_name": "黎明",
+       "is_publish": 1,
+       "language": "粤语",
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20241216/20241216202256996072.jpg",
+       "identity": 15,
+       "type": 1,
+       "country": "中国",
+       "birthday": "1966-12-11"
+      }
+     }
+    ],
+    "tagmap": {
+     "genre0": 524288
+    },
+    "base": {
+     "album_id": 977354,
+     "songname": "Love Instrumental (伴奏)",
+     "author_name": "黎明",
+     "album_name": "喜",
+     "version": 4,
+     "language": "伴奏",
+     "publish_date": "2001-12-01",
+     "wide_audio_id": 112302,
+     "is_publish": 1,
+     "provider": 0,
+     "big_pack_id": 7386538,
+     "final_id": 0,
+     "audio_id": 1050755063,
+     "similar_audio_id": 112302,
+     "is_hot": 1,
+     "_raw_publish": 1,
+     "audio_group_id": 9981531,
+     "album_audio_id": 1
+    },
+    "audio_info": {
+     "filesize": 3562482,
+     "timelength": 222615,
+     "bitrate": 128,
+     "hash_320": "8536E08BB31E82161201A6ED83190D22",
+     "filesize_320": 8907882,
+     "timelength_320": 222000,
+     "hash_flac": "28D1CC8ED0CE852DA67B299D25D04FF4",
+     "filesize_flac": 20039032,
+     "timelength_flac": 222574,
+     "bitrate_flac": 719,
+     "hash_high": "",
+     "filesize_high": 0,
+     "timelength_high": 0,
+     "bitrate_high": 0,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname_super": "",
+     "extname": "mp3",
+     "hash": "BBEF06F25D6B4EF96ECDDC47FED21C6D"
+    },
+    "album_info": {
+     "album_id": 977354,
+     "album_name": "喜",
+     "publish_date": "2001-12-11",
+     "is_publish": 1,
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20150718/20150718033804250562.jpg",
+     "category": 1
+    },
+    "class": [
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 31,
+      "level": 0
+     },
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 34,
+      "level": 0
+     },
+     {
+      "status": 0,
+      "usage": 0,
+      "type": 60,
+      "level": 1
+     }
+    ]
+   }
+  ]
+ },
+ "priv": {
+  "status": 1,
+  "error_code": 0,
+  "message": "",
+  "appid_group": 1,
+  "should_cache": 1,
+  "data": [
+   {
+    "type": "audio",
+    "id": 3261014,
+    "album_id": "0",
+    "recommend_album_id": "973001",
+    "album_audio_id": 32155307,
+    "hash": "C41E80A18D1448FA47086372999C7F43",
+    "name": "BEYOND - 海阔天空",
+    "singername": "BEYOND",
+    "albumname": "乐与怒",
+    "level": 2,
+    "quality": "128",
+    "expire": 0,
+    "publish": 1,
+    "is_publish": 1,
+    "old_hide": 1,
+    "privilege": 10,
+    "status": 0,
+    "fail_process": 12,
+    "pay_type": 3,
+    "price": 200,
+    "pkg_price": 1,
+    "topic_url": "",
+    "topic_remark": "",
+    "info": {
+     "duration": 324858,
+     "filesize": 5198360,
+     "bitrate": 128,
+     "extname": "mp3",
+     "flag": 100,
+     "image": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+     "imgsize": [
+      480,
+      400,
+      240
+     ],
+     "intro": ""
+    },
+    "discount": [],
+    "start_time": "0000-00-00",
+    "end_time": "0000-00-00",
+    "cd_url": "",
+    "cid": 4996418,
+    "old_cpy": 0,
+    "rebuy_pay_type": 0,
+    "is_search_top": 0,
+    "pay_block_text": "0",
+    "is_separate": 0,
+    "buy_count": 0,
+    "buy_count_vip": 0,
+    "buy_count_kubi": 0,
+    "buy_count_audios": 0,
+    "_msg": "",
+    "_errno": 0,
+    "relate_goods": [
+     {
+      "type": "audio",
+      "id": 3261014,
+      "album_id": "973001",
+      "recommend_album_id": "0",
+      "album_audio_id": 32155307,
+      "hash": "C41E80A18D1448FA47086372999C7F43",
+      "name": "BEYOND - 海阔天空",
+      "singername": "BEYOND",
+      "albumname": "乐与怒",
+      "level": 2,
+      "quality": "128",
+      "expire": 0,
+      "publish": 1,
+      "is_publish": 1,
+      "old_hide": 1,
+      "privilege": 10,
+      "status": 0,
+      "fail_process": 12,
+      "pay_type": 3,
+      "price": 200,
+      "pkg_price": 1,
+      "topic_url": "",
+      "topic_remark": "",
+      "info": {
+       "duration": 324858,
+       "filesize": 5198360,
+       "bitrate": 128,
+       "extname": "mp3",
+       "flag": 100,
+       "image": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "imgsize": [
+        480,
+        400,
+        240
+       ],
+       "intro": ""
+      },
+      "discount": [],
+      "start_time": "0000-00-00",
+      "end_time": "0000-00-00",
+      "cd_url": "",
+      "cid": 4996418,
+      "old_cpy": 0,
+      "rebuy_pay_type": 0,
+      "is_search_top": 0,
+      "pay_block_text": "0",
+      "is_separate": 0,
+      "buy_count": 0,
+      "buy_count_vip": 0,
+      "buy_count_kubi": 0,
+      "buy_count_audios": 0,
+      "_msg": "",
+      "_errno": 0,
+      "relate_goods": [],
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "language": "粤语"
+      }
+     },
+     {
+      "type": "audio",
+      "id": 3261014,
+      "album_id": "973001",
+      "recommend_album_id": "0",
+      "album_audio_id": 32155307,
+      "hash": "0D04734E75820BEAE8AA202E758931DB",
+      "name": "BEYOND - 海阔天空",
+      "singername": "BEYOND",
+      "albumname": "乐与怒",
+      "level": 4,
+      "quality": "320",
+      "expire": 0,
+      "publish": 1,
+      "is_publish": 1,
+      "old_hide": 1,
+      "privilege": 10,
+      "status": 0,
+      "fail_process": 12,
+      "pay_type": 3,
+      "price": 200,
+      "pkg_price": 1,
+      "topic_url": "",
+      "topic_remark": "",
+      "info": {
+       "duration": 324884,
+       "filesize": 13268074,
+       "bitrate": 320,
+       "extname": "mp3",
+       "flag": 100,
+       "image": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "imgsize": [
+        480,
+        400,
+        240
+       ],
+       "intro": ""
+      },
+      "discount": [],
+      "start_time": "0000-00-00",
+      "end_time": "0000-00-00",
+      "cd_url": "",
+      "cid": 4996418,
+      "old_cpy": 0,
+      "rebuy_pay_type": 0,
+      "is_search_top": 0,
+      "pay_block_text": "0",
+      "is_separate": 0,
+      "buy_count": 0,
+      "buy_count_vip": 0,
+      "buy_count_kubi": 0,
+      "buy_count_audios": 0,
+      "_msg": "",
+      "_errno": 0,
+      "relate_goods": [],
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "language": "粤语"
+      }
+     },
+     {
+      "type": "audio",
+      "id": 3261014,
+      "album_id": "973001",
+      "recommend_album_id": "0",
+      "album_audio_id": 32155307,
+      "hash": "EF79AF82F05AA5242AB2AAA22CA7DE78",
+      "name": "BEYOND - 海阔天空",
+      "singername": "BEYOND",
+      "albumname": "乐与怒",
+      "level": 5,
+      "quality": "flac",
+      "expire": 0,
+      "publish": 1,
+      "is_publish": 1,
+      "old_hide": 1,
+      "privilege": 10,
+      "status": 0,
+      "fail_process": 12,
+      "pay_type": 3,
+      "price": 200,
+      "pkg_price": 1,
+      "topic_url": "",
+      "topic_remark": "",
+      "info": {
+       "duration": 324825,
+       "filesize": 32879211,
+       "bitrate": 809,
+       "extname": "flac",
+       "flag": 100,
+       "image": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "imgsize": [
+        480,
+        400,
+        240
+       ],
+       "intro": ""
+      },
+      "discount": [],
+      "start_time": "0000-00-00",
+      "end_time": "0000-00-00",
+      "cd_url": "",
+      "cid": 4996418,
+      "old_cpy": 0,
+      "rebuy_pay_type": 0,
+      "is_search_top": 0,
+      "pay_block_text": "0",
+      "is_separate": 0,
+      "buy_count": 0,
+      "buy_count_vip": 0,
+      "buy_count_kubi": 0,
+      "buy_count_audios": 0,
+      "_msg": "",
+      "_errno": 0,
+      "relate_goods": [],
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "language": "粤语"
+      }
+     },
+     {
+      "type": "audio",
+      "id": 3261014,
+      "album_id": "973001",
+      "recommend_album_id": "0",
+      "album_audio_id": 32155307,
+      "hash": "183A319BE152A9F9F57E2DDA1AA6EF56",
+      "name": "BEYOND - 海阔天空",
+      "singername": "BEYOND",
+      "albumname": "乐与怒",
+      "level": 6,
+      "quality": "high",
+      "expire": 0,
+      "publish": 1,
+      "is_publish": 1,
+      "old_hide": 1,
+      "privilege": 10,
+      "status": 0,
+      "fail_process": 12,
+      "pay_type": 3,
+      "price": 200,
+      "pkg_price": 1,
+      "topic_url": "",
+      "topic_remark": "",
+      "info": {
+       "duration": 324825,
+       "filesize": 33845454,
+       "bitrate": 833,
+       "extname": "flac",
+       "flag": 100,
+       "image": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "imgsize": [
+        480,
+        400,
+        240
+       ],
+       "intro": ""
+      },
+      "discount": [],
+      "start_time": "0000-00-00",
+      "end_time": "0000-00-00",
+      "cd_url": "",
+      "cid": 4996418,
+      "old_cpy": 0,
+      "rebuy_pay_type": 0,
+      "is_search_top": 0,
+      "pay_block_text": "0",
+      "is_separate": 0,
+      "buy_count": 0,
+      "buy_count_vip": 0,
+      "buy_count_kubi": 0,
+      "buy_count_audios": 0,
+      "_msg": "",
+      "_errno": 0,
+      "relate_goods": [],
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "language": "粤语"
+      }
+     }
+    ],
+    "trans_param": {
+     "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+     "language": "粤语"
+    }
+   }
+  ]
+ },
+ "album": {
+  "status": 1,
+  "error_code": 0,
+  "errcode": 0,
+  "errmsg": "",
+  "data": [
+   {
+    "language": "国语",
+    "grade_count": "5006",
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "heat": "1789266",
+    "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20220705/20220705143006989099.jpg",
+    "cover": "20220705143006989099.jpg",
+    "album_name": "我很忙",
+    "type": "录音室专辑",
+    "quality": "2",
+    "publish_company": "杰威尔音乐有限公司",
+    "grade": "8.4",
+    "author_name": "周杰伦",
+    "publish_date": "2007-11-02",
+    "album_id": "979856",
+    "exclusive": "0",
+    "is_publish": "1",
+    "authors": [
+     {
+      "author_id": "3520",
+      "author_name": "周杰伦"
+     }
+    ],
+    "trans_param": {}
+   },
+   {}
+  ]
+ },
+ "albumsongs": {
+  "total": 10,
+  "error_code": 0,
+  "data": {
+   "total": 10,
+   "songs": [
+    {
+     "extend": {
+      "has_obbligato": 1,
+      "cd_name": "",
+      "disc": 1,
+      "sort": 1
+     },
+     "copyright": {
+      "audition": {
+       "clip_hash": "6CF0B1A09473AE4E9AC6F4D206427095",
+       "start_byte": 0,
+       "end_ms": 60000,
+       "end_byte": 960119,
+       "file_type": 0,
+       "start_ms": 0,
+       "offset_hash": "709B64AF81B203993E65D206690C452D"
+      },
+      "privilege_flac": 10,
+      "sale_mode_128_download": 4,
+      "viponly_tag": 1,
+      "privilege_128": 10,
+      "album_sale_url": "",
+      "privilege": 10,
+      "sale_mode_flac_download": 4,
+      "privilege_320": 10,
+      "sale_mode_320_download": 4,
+      "sale_mode_download": 4
+     },
+     "audio_info": {
+      "hash": "A541A42555AFB636BF17508C1DA28D22",
+      "bitrate": 128,
+      "duration_flac": 168186,
+      "filesize_320": 6730383,
+      "filesize_flac": 19397722,
+      "duration_320": 168228,
+      "filesize_high": 19832666,
+      "hash_320": "5F93A143682410F60B57600B2B2D8483",
+      "duration": 168228,
+      "duration_high": 168187,
+      "hash_high": "A46AA165CEAE06999D6E48A51215C754",
+      "hash_super": "",
+      "filesize": 2692271,
+      "hash_128": "A541A42555AFB636BF17508C1DA28D22",
+      "bitrate_high": 942,
+      "hash_flac": "9EE59B504819EE6BEABAF2AF2DDB24FA",
+      "filesize_128": 2692271,
+      "duration_super": 0,
+      "bitrate_super": 0,
+      "filesize_super": 0,
+      "extname": "mp3",
+      "duration_128": 168228,
+      "extname_super": ""
+     },
+     "base": {
+      "is_publish": 1,
+      "album_id": 979856,
+      "author_name": "周杰伦",
+      "audio_id": 253747,
+      "audio_name": "牛仔很忙",
+      "album_audio_id": 32218350
+     },
+     "album_info": {
+      "album_name": "我很忙",
+      "cover": "http://imge.kugou.com/stdmusic/{size}/20220705/20220705143006989099.jpg"
+     },
+     "extra": {
+      "remark": ""
+     },
+     "deprecated": {
+      "cpy_grade": 6,
+      "video_hash": "0088255DB136B768427E8C591C3F8D9F",
+      "old_cpy": 0,
+      "pkg_price": 1,
+      "cid": 2556434,
+      "price": 200,
+      "display_rate": 1,
+      "hash_multitrack": "550F00471CC93C7BEB977F241A955A23",
+      "pay_type": 3,
+      "pay_block_tpl": 1,
+      "display": 32,
+      "type": "audio"
+     },
+     "authors": [
+      {
+       "author_name": "周杰伦",
+       "author_id": 3520
+      }
+     ],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20220705/20220705143006989099.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "extend": {
+      "has_obbligato": 1,
+      "cd_name": "",
+      "disc": 1,
+      "sort": 2
+     },
+     "copyright": {
+      "audition": {
+       "clip_hash": "33F24864713E0C839B01C893A8B5CC62",
+       "start_byte": 0,
+       "end_ms": 60000,
+       "end_byte": 960115,
+       "file_type": 0,
+       "start_ms": 0,
+       "offset_hash": "BF34A23FCD02E49F3294ADBF47AD0CF8"
+      },
+      "privilege_flac": 10,
+      "sale_mode_128_download": 4,
+      "viponly_tag": 1,
+      "privilege_128": 10,
+      "album_sale_url": "",
+      "privilege": 10,
+      "sale_mode_flac_download": 4,
+      "privilege_320": 10,
+      "sale_mode_320_download": 4,
+      "sale_mode_download": 4
+     },
+     "audio_info": {
+      "hash": "D36963795E7D5226B308A7641C62A94E",
+      "bitrate": 128,
+      "duration_flac": 263784,
+      "filesize_320": 10553661,
+      "filesize_flac": 27461517,
+      "duration_320": 263811,
+      "filesize_high": 28113394,
+      "hash_320": "FCFAD2F1D80C94E00D3881FF3D339DBF",
+      "duration": 263810,
+      "duration_high": 263784,
+      "hash_high": "2515B2A1A1266EC653DFE53780A388D4",
+      "hash_super": "",
+      "filesize": 4221579,
+      "hash_128": "D36963795E7D5226B308A7641C62A94E",
+      "bitrate_high": 852,
+      "hash_flac": "DDEA4D41CD180B931FE94C12F6820217",
+      "filesize_128": 4221579,
+      "duration_super": 0,
+      "bitrate_super": 0,
+      "filesize_super": 0,
+      "extname": "mp3",
+      "duration_128": 263810,
+      "extname_super": ""
+     },
+     "base": {
+      "is_publish": 1,
+      "album_id": 979856,
+      "author_name": "周杰伦",
+      "audio_id": 339261,
+      "audio_name": "彩虹",
+      "album_audio_id": 32218351
+     },
+     "album_info": {
+      "album_name": "我很忙",
+      "cover": "http://imge.kugou.com/stdmusic/{size}/20220705/20220705143006989099.jpg"
+     },
+     "extra": {
+      "remark": ""
+     },
+     "deprecated": {
+      "cpy_grade": 6,
+      "video_hash": "6EF7341A77DEE2E5FF4CA5AF4329527C",
+      "old_cpy": 0,
+      "pkg_price": 1,
+      "cid": 2556435,
+      "price": 200,
+      "display_rate": 1,
+      "hash_multitrack": "35898620200EAA36A9512BDF0855FE85",
+      "pay_type": 3,
+      "pay_block_tpl": 1,
+      "display": 32,
+      "type": "audio"
+     },
+     "authors": [
+      {
+       "author_name": "周杰伦",
+       "author_id": 3520
+      }
+     ],
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20220705/20220705143006989099.jpg",
+      "language": "国语"
+     }
+    }
+   ]
+  },
+  "extra": {
+   "disc_cnt": 1
+  },
+  "status": 1,
+  "errmsg": ""
+ },
+ "authorinfo": {
+  "data": {
+   "peripherycount": 0,
+   "songcount": 1904,
+   "singername": "周杰伦",
+   "profile": "周杰伦（Jay Chou），1979年1月18日出生于台湾省新北市，华语流行男歌手、演员、词曲创作人、MV及电影导演、编",
+   "style": 1,
+   "mvcount": 2860,
+   "grade": 1,
+   "singerid": 3520,
+   "is_settled_author": 0,
+   "albumcount": 49,
+   "mix_intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+   "classical_work_total": 0,
+   "has_long_intro": 1,
+   "charge_video_count": 20,
+   "alias": "",
+   "identity": 1135,
+   "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+   "imgurl": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20260324/20260324203006202058.jpg"
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "artsongs": {
+  "total": 1904,
+  "error_code": 0,
+  "data": [
+   {
+    "video_track": 3,
+    "filesize_flac": 31633244,
+    "old_hide_flac": 1,
+    "playcount": 0,
+    "status": 0,
+    "video_file_head": 1,
+    "filesize_320": 10792943,
+    "rp_id": 20505418,
+    "bitrate_flac": 937,
+    "old_hide": 1,
+    "pay_type_128": 3,
+    "video_hash": "AE03041C1FAB725569983CFB832C27D9",
+    "is_original": 1,
+    "version": 1,
+    "topic_url_high": "",
+    "identity": 1,
+    "album_id": 966846,
+    "old_cpy_320": 0,
+    "privilege_high": 10,
+    "pay_type": 3,
+    "topic_url_flac": "",
+    "rp_publish": 1,
+    "pkg_price_super": 0,
+    "pkg_price_high": 1,
+    "pkg_price_flac": 1,
+    "video_filesize": 44163473,
+    "price_high": 200,
+    "tmp_privilege": 2,
+    "pkg_price": 1,
+    "status_320": 0,
+    "album_audio_id": 32100650,
+    "pay_type_super": 0,
+    "old_hide_320": 1,
+    "pkg_price_320": 1,
+    "topic_remark": "",
+    "pay_type_high": 3,
+    "privilege_128": 10,
+    "timelength_320": 269000,
+    "price_flac": 200,
+    "fail_process_128": 4,
+    "audio_name": "晴天",
+    "timelength_flac": 269000,
+    "price_320": 200,
+    "pay_type_flac": 3,
+    "topic_url": "",
+    "cid": 2456863,
+    "audio_file_head": 100,
+    "filesize_super": 0,
+    "topic_url_super": "",
+    "old_cpy_super": 1,
+    "topic_url_320": "",
+    "mixsong_type": 0,
+    "rp_type_320": "audio",
+    "hash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+    "author_name": "周杰伦",
+    "fail_process_high": 4,
+    "status_flac": 0,
+    "audio_id": 20505418,
+    "status_128": 0,
+    "price_128": 200,
+    "rp_type_flac": "audio",
+    "pay_type_320": 3,
+    "timelength_high": 269000,
+    "filesize_128": 4317292,
+    "rp_type_super": "",
+    "album_name": "叶惠美",
+    "rp_type_high": "audio",
+    "topic_url_128": "",
+    "rp_type_128": "audio",
+    "songid": 689,
+    "rp_type": "audio",
+    "fail_process_super": 0,
+    "extname_super": "",
+    "status_high": 0,
+    "publish_date": "2003-07-31",
+    "hash_320": "1B56126A8A03924F1DD066259C095CBC",
+    "bitrate_super": 0,
+    "hash_high": "D667BC5EE93F201126697CB3BA745009",
+    "extname": "mp3",
+    "fail_process_320": 4,
+    "fail_process": 4,
+    "old_cpy_high": 0,
+    "timelength_super": 0,
+    "old_cpy_flac": 0,
+    "level": 2,
+    "old_hide_super": 0,
+    "privilege_flac": 10,
+    "old_cpy": 0,
+    "status_super": 1,
+    "old_cpy_128": 0,
+    "old_hide_128": 1,
+    "video_timelength": 317400,
+    "bitrate": 128,
+    "cd_url": "",
+    "privilege_320": 10,
+    "pkg_price_128": 1,
+    "price": 200,
+    "filesize_high": 55397039,
+    "filesize": 4317292,
+    "timelength_128": 269000,
+    "price_super": 0,
+    "has_obbligato": 1,
+    "hash_128": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+    "album_audio_remark": "首款动态勋章上线",
+    "bitrate_high": 1642,
+    "fail_process_flac": 4,
+    "hash_flac": "0A69169202DE95AAF24A9944CCF0730D",
+    "old_hide_high": 1,
+    "hash_super": "",
+    "timelength": 269000,
+    "privilege": 10,
+    "privilege_super": 0,
+    "video_id": 117613,
+    "trans_param": {
+     "union_cover": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+     "language": "国语"
+    }
+   },
+   {
+    "video_track": 3,
+    "filesize_flac": 36226753,
+    "old_hide_flac": 1,
+    "playcount": 0,
+    "status": 0,
+    "video_file_head": 1,
+    "filesize_320": 11972641,
+    "rp_id": 339589,
+    "bitrate_flac": 968,
+    "old_hide": 1,
+    "pay_type_128": 3,
+    "video_hash": "7AE3E2309AE6DE1871FC04261EBAC0A6",
+    "is_original": 1,
+    "version": 1,
+    "topic_url_high": "",
+    "identity": 1,
+    "album_id": 958909,
+    "old_cpy_320": 0,
+    "privilege_high": 10,
+    "pay_type": 3,
+    "topic_url_flac": "",
+    "rp_publish": 1,
+    "pkg_price_super": 0,
+    "pkg_price_high": 1,
+    "pkg_price_flac": 1,
+    "video_filesize": 42228255,
+    "price_high": 200,
+    "tmp_privilege": 2,
+    "pkg_price": 1,
+    "status_320": 0,
+    "album_audio_id": 32029513,
+    "pay_type_super": 0,
+    "old_hide_320": 1,
+    "pkg_price_320": 1,
+    "topic_remark": "",
+    "pay_type_high": 3,
+    "privilege_128": 10,
+    "timelength_320": 299284,
+    "price_flac": 200,
+    "fail_process_128": 4,
+    "audio_name": "发如雪",
+    "timelength_flac": 299240,
+    "price_320": 200,
+    "pay_type_flac": 3,
+    "topic_url": "",
+    "cid": 2556386,
+    "audio_file_head": 100,
+    "filesize_super": 0,
+    "topic_url_super": "",
+    "old_cpy_super": 1,
+    "topic_url_320": "",
+    "mixsong_type": 0,
+    "rp_type_320": "audio",
+    "hash": "1F7E7659B9FFF4FB6F71562A61BBC25F",
+    "author_name": "周杰伦",
+    "fail_process_high": 4,
+    "status_flac": 0,
+    "audio_id": 339589,
+    "status_128": 0,
+    "price_128": 200,
+    "rp_type_flac": "audio",
+    "pay_type_320": 3,
+    "timelength_high": 299240,
+    "filesize_128": 4789176,
+    "rp_type_super": "",
+    "album_name": "十一月的萧邦",
+    "rp_type_high": "audio",
+    "topic_url_128": "",
+    "rp_type_128": "audio",
+    "songid": 452,
+    "rp_type": "audio",
+    "fail_process_super": 0,
+    "extname_super": "",
+    "status_high": 0,
+    "publish_date": "2005-11-01",
+    "hash_320": "CE2F056CA8CDC1027942C6067C532D87",
+    "bitrate_super": 0,
+    "hash_high": "E794A76A484C22429D1FAC16D1B3715C",
+    "extname": "mp3",
+    "fail_process_320": 4,
+    "fail_process": 4,
+    "old_cpy_high": 0,
+    "timelength_super": 0,
+    "old_cpy_flac": 0,
+    "level": 2,
+    "old_hide_super": 0,
+    "privilege_flac": 10,
+    "old_cpy": 0,
+    "status_super": 1,
+    "old_cpy_128": 0,
+    "old_hide_128": 1,
+    "video_timelength": 300699,
+    "bitrate": 128,
+    "cd_url": "",
+    "privilege_320": 10,
+    "pkg_price_128": 1,
+    "price": 200,
+    "filesize_high": 37017096,
+    "filesize": 4789176,
+    "timelength_128": 299284,
+    "price_super": 0,
+    "has_obbligato": 1,
+    "hash_128": "1F7E7659B9FFF4FB6F71562A61BBC25F",
+    "album_audio_remark": "《发如雪》国语版",
+    "bitrate_high": 989,
+    "fail_process_flac": 4,
+    "hash_flac": "ED63BDB17B06B6F31ACDD7A18A0C0503",
+    "old_hide_high": 1,
+    "hash_super": "",
+    "timelength": 299284,
+    "privilege": 10,
+    "privilege_super": 0,
+    "video_id": 2761,
+    "trans_param": {
+     "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250125/20250125121901851911.jpg",
+     "language": "国语"
+    }
+   }
+  ],
+  "extra": {
+   "page_total": 1904,
+   "group": 0
+  },
+  "errcode": 0,
+  "status": 1,
+  "errmsg": ""
+ },
+ "artalbums": {
+  "total": 49,
+  "error_code": 0,
+  "data": [
+   {
+    "publish_company": "杰威尔音乐有限公司",
+    "author_name": "周杰伦",
+    "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20260319/20260319101420611881.jpg",
+    "category": 1,
+    "grade_count": 0,
+    "special_tag": "56983552",
+    "privilege_download": {
+     "privilege": 10,
+     "fail_process": 4
+    },
+    "album_name": "太阳之子",
+    "is_publish": 1,
+    "goods_info": {
+     "could_buy_album": "album",
+     "album_pay_type": 2,
+     "album_sale_url": "https://ep.kugou.com/html/mobile_commonchargeV3/index_446152.html?is_go=1&hreffrom=37",
+     "album_price": 4000
+    },
+    "grade": 0,
+    "heat": 360122,
+    "exclusive": 0,
+    "sum_ownercount": 0,
+    "language_id": 1,
+    "quality": 3,
+    "publish_date": "2026-03-25",
+    "album_id": 179652761,
+    "cover": "20260319101420611881.jpg",
+    "authors": [
+     {
+      "author_name": "周杰伦",
+      "author_id": 3520
+     }
+    ],
+    "language": "国语",
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "type": "录音室专辑"
+   },
+   {
+    "publish_company": "F✦FOREVER",
+    "author_name": "周杰伦、言承旭、吴建豪、周渝民、五月天 阿信",
+    "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20251205/20251205173531835445.jpg",
+    "category": 1,
+    "grade_count": 0,
+    "special_tag": "54902784",
+    "privilege_download": {
+     "privilege": 10,
+     "fail_process": 4
+    },
+    "album_name": "恒星不忘 Forever Forever",
+    "is_publish": 1,
+    "goods_info": {
+     "could_buy_album": "album",
+     "album_pay_type": 2,
+     "album_sale_url": "https://ep.kugou.com/html/mobile_commonchargeV3/index_445974.html?is_go=1&hreffrom=37",
+     "album_price": 400
+    },
+    "grade": 0,
+    "heat": 4436,
+    "exclusive": 0,
+    "sum_ownercount": 0,
+    "language_id": 1,
+    "quality": 3,
+    "publish_date": "2025-12-05",
+    "album_id": 169677025,
+    "cover": "20251205173531835445.jpg",
+    "authors": [
+     {
+      "author_name": "周杰伦",
+      "author_id": 3520
+     },
+     {
+      "author_name": "言承旭",
+      "author_id": 3262
+     },
+     {
+      "author_name": "吴建豪",
+      "author_id": 2761
+     }
+    ],
+    "language": "国语",
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "type": "单曲专辑"
+   }
+  ],
+  "extra": {
+   "page_total": 49
+  },
+  "status": 1,
+  "errmsg": ""
+ },
+ "related": {
+  "status": 1,
+  "error_code": 0,
+  "errmsg": "",
+  "total": 1593,
+  "extra": {
+   "page_total": 1593,
+   "original": [
+    {
+     "base": {
+      "album_audio_id": 32155307,
+      "audio_group_id": 246,
+      "audio_id": 3261014,
+      "album_id": 973001,
+      "songname": "海阔天空",
+      "author_name": "BEYOND",
+      "album_name": "乐与怒",
+      "is_publish": 1,
+      "version": 1,
+      "publish_date": "1993-05-14"
+     },
+     "extra": {
+      "is_original": 1,
+      "mixsong_type": 0
+     },
+     "audio_info": {
+      "hash": "C41E80A18D1448FA47086372999C7F43",
+      "filesize": 5198360,
+      "timelength": 324858,
+      "bitrate": 128,
+      "hash_320": "0D04734E75820BEAE8AA202E758931DB",
+      "filesize_320": 13268074,
+      "timelength_320": 324884,
+      "hash_flac": "EF79AF82F05AA5242AB2AAA22CA7DE78",
+      "filesize_flac": 32879211,
+      "timelength_flac": 324825,
+      "bitrate_flac": 809,
+      "hash_high": "183A319BE152A9F9F57E2DDA1AA6EF56",
+      "filesize_high": 33845454,
+      "timelength_high": 324825,
+      "bitrate_high": 833,
+      "hash_super": "",
+      "filesize_super": 0,
+      "timelength_super": 0,
+      "bitrate_super": 0,
+      "extname": "mp3",
+      "extname_super": ""
+     },
+     "album_info": {
+      "cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg"
+     },
+     "authors": [
+      {
+       "base": {
+        "author_id": 7249,
+        "author_name": "BEYOND",
+        "is_publish": 1,
+        "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230510/20230510180549236.jpg"
+       }
+      }
+     ],
+     "landscape_mv": {
+      "video_hash": "60A8F37DF53025CD66EB05A044CCAE13"
+     },
+     "obbligato": {
+      "has_obbligato": 1
+     },
+     "rank_info": {
+      "rank_top500": 145
+     },
+     "works": [
+      {
+       "base": {
+        "work_id": 13362,
+        "ori_composer_work_id": 0,
+        "work_name": "海阔天空"
+       }
+      }
+     ],
+     "copyright": {
+      "rp_type_flac": "audio",
+      "topic_url_320": "",
+      "rp_type_320": "audio",
+      "status_flac": 0,
+      "fail_process": 4,
+      "status_128": 0,
+      "topic_url_high": "",
+      "privilege": 10,
+      "topic_url_128": "",
+      "rp_type": "audio",
+      "rp_type_high": "audio",
+      "privilege_flac": 10,
+      "fail_process_flac": 4,
+      "old_cpy": 0,
+      "price": 200,
+      "topic_url_flac": "",
+      "privilege_320": 10,
+      "pkg_price": 1,
+      "topic_url_super": "",
+      "status_super": 1,
+      "pay_type": 3,
+      "topic_url": "",
+      "fail_process_320": 4,
+      "privilege_128": 10,
+      "status": 0,
+      "fail_process_128": 4,
+      "status_high": 0,
+      "status_320": 0,
+      "rp_type_128": "audio",
+      "topic_remark": "",
+      "rp_type_super": "",
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+       "language": "粤语"
+      }
+     },
+     "hot_flag": 1,
+     "rank_detail": {
+      "desc": "TOP500第145名",
+      "rank_id": 8888,
+      "rank_name": "TOP500",
+      "sort": 145
+     }
+    }
+   ],
+   "resp": {
+    "base": {
+     "album_audio_id": 32155307,
+     "audio_group_id": 246,
+     "audio_id": 3261014,
+     "album_id": 973001,
+     "songname": "海阔天空",
+     "author_name": "BEYOND",
+     "album_name": "乐与怒",
+     "is_publish": 1,
+     "version": 1,
+     "publish_date": "1993-05-14"
+    },
+    "extra": {
+     "is_original": 1,
+     "mixsong_type": 0
+    },
+    "audio_info": {
+     "hash": "C41E80A18D1448FA47086372999C7F43",
+     "filesize": 5198360,
+     "timelength": 324858,
+     "bitrate": 128,
+     "hash_320": "0D04734E75820BEAE8AA202E758931DB",
+     "filesize_320": 13268074,
+     "timelength_320": 324884,
+     "hash_flac": "EF79AF82F05AA5242AB2AAA22CA7DE78",
+     "filesize_flac": 32879211,
+     "timelength_flac": 324825,
+     "bitrate_flac": 809,
+     "hash_high": "183A319BE152A9F9F57E2DDA1AA6EF56",
+     "filesize_high": 33845454,
+     "timelength_high": 324825,
+     "bitrate_high": 833,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname": "mp3",
+     "extname_super": ""
+    },
+    "album_info": {
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg"
+    },
+    "authors": [
+     {
+      "base": {
+       "author_id": 7249,
+       "author_name": "BEYOND",
+       "is_publish": 1,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230510/20230510180549236.jpg"
+      }
+     }
+    ],
+    "landscape_mv": {
+     "video_hash": "60A8F37DF53025CD66EB05A044CCAE13"
+    },
+    "obbligato": {
+     "has_obbligato": 1
+    },
+    "rank_info": {
+     "rank_top500": 145
+    },
+    "works": [
+     {
+      "base": {
+       "work_id": 13362,
+       "ori_composer_work_id": 0,
+       "work_name": "海阔天空"
+      }
+     }
+    ],
+    "copyright": {
+     "rp_type_flac": "audio",
+     "topic_url_320": "",
+     "rp_type_320": "audio",
+     "status_flac": 0,
+     "fail_process": 4,
+     "status_128": 0,
+     "topic_url_high": "",
+     "privilege": 10,
+     "topic_url_128": "",
+     "rp_type": "audio",
+     "rp_type_high": "audio",
+     "privilege_flac": 10,
+     "fail_process_flac": 4,
+     "old_cpy": 0,
+     "price": 200,
+     "topic_url_flac": "",
+     "privilege_320": 10,
+     "pkg_price": 1,
+     "topic_url_super": "",
+     "status_super": 1,
+     "pay_type": 3,
+     "topic_url": "",
+     "fail_process_320": 4,
+     "privilege_128": 10,
+     "status": 0,
+     "fail_process_128": 4,
+     "status_high": 0,
+     "status_320": 0,
+     "rp_type_128": "audio",
+     "topic_remark": "",
+     "rp_type_super": "",
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+      "language": "粤语"
+     }
+    },
+    "hot_flag": 1,
+    "rank_detail": {
+     "desc": "TOP500第145名",
+     "rank_id": 8888,
+     "rank_name": "TOP500",
+     "sort": 145
+    }
+   }
+  },
+  "data": [
+   {
+    "base": {
+     "album_audio_id": 966725552,
+     "audio_group_id": 700142275,
+     "audio_id": 656430201,
+     "album_id": 208776635,
+     "songname": "海阔天空 (DJ铁柱版)",
+     "author_name": "DJ铁柱、DJ阿金、DJ阿喵",
+     "album_name": "d j 劲爆车载2026",
+     "is_publish": 1,
+     "version": 5,
+     "publish_date": "2026-09-24"
+    },
+    "extra": {
+     "is_original": 6,
+     "mixsong_type": 0
+    },
+    "audio_info": {
+     "hash": "CE4D12A6E2409AC81710690F05943B61",
+     "filesize": 3146632,
+     "timelength": 196000,
+     "bitrate": 128,
+     "hash_320": "1011FAB9E5D02BABBEC9B487B70231A1",
+     "filesize_320": 7865917,
+     "timelength_320": 196000,
+     "hash_flac": "8164FA1289F7377091540F97599141C1",
+     "filesize_flac": 25259340,
+     "timelength_flac": 196000,
+     "bitrate_flac": 1028,
+     "hash_high": "4A9D32226D5C4AEFA7A3E94B92ED4D60",
+     "filesize_high": 74904853,
+     "timelength_high": 196000,
+     "bitrate_high": 3049,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname": "mp3",
+     "extname_super": ""
+    },
+    "album_info": {
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20260924/20260924095926432621.jpg"
+    },
+    "authors": [
+     {
+      "base": {
+       "author_id": 10426943,
+       "author_name": "DJ铁柱",
+       "is_publish": 1,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230420/20230420153441772093.jpg"
+      }
+     },
+     {
+      "base": {
+       "author_id": 643895,
+       "author_name": "DJ阿金",
+       "is_publish": 1,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20231201/20231201145709628.jpg"
+      }
+     },
+     {
+      "base": {
+       "author_id": 13544957,
+       "author_name": "DJ阿喵",
+       "is_publish": 1,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20240803/20240803145602617502.jpg"
+      }
+     }
+    ],
+    "landscape_mv": {
+     "video_hash": ""
+    },
+    "obbligato": {
+     "has_obbligato": 1
+    },
+    "works": [
+     {
+      "base": {
+       "work_id": 13362,
+       "ori_composer_work_id": 0,
+       "work_name": "海阔天空"
+      }
+     }
+    ],
+    "copyright": {
+     "rp_type_flac": "audio",
+     "topic_url_320": "",
+     "rp_type_320": "audio",
+     "status_flac": 0,
+     "fail_process": 4,
+     "status_128": 0,
+     "topic_url_high": "",
+     "privilege": 8,
+     "topic_url_128": "",
+     "rp_type": "audio",
+     "rp_type_high": "audio",
+     "privilege_flac": 10,
+     "fail_process_flac": 4,
+     "old_cpy": 0,
+     "price": 200,
+     "topic_url_flac": "",
+     "privilege_320": 10,
+     "pkg_price": 1,
+     "topic_url_super": "",
+     "status_super": 1,
+     "pay_type": 3,
+     "topic_url": "",
+     "fail_process_320": 4,
+     "privilege_128": 8,
+     "status": 0,
+     "fail_process_128": 4,
+     "status_high": 0,
+     "status_320": 0,
+     "rp_type_128": "audio",
+     "topic_remark": "",
+     "rp_type_super": "",
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20260924/20260924095926432621.jpg",
+      "language": "粤语"
+     }
+    },
+    "hot_flag": 0
+   },
+   {
+    "base": {
+     "album_audio_id": 129286547,
+     "audio_group_id": 246,
+     "audio_id": 46751957,
+     "album_id": 0,
+     "songname": "海阔天空 (3D环绕版)",
+     "author_name": "BEYOND",
+     "album_name": "",
+     "is_publish": 1,
+     "version": 1,
+     "publish_date": "1993-05-01"
+    },
+    "extra": {
+     "is_original": 4,
+     "mixsong_type": 0
+    },
+    "audio_info": {
+     "hash": "EFEC0563692CAF94C184248B1D83227F",
+     "filesize": 5059572,
+     "timelength": 316186,
+     "bitrate": 128,
+     "hash_320": "24834D916737011F4739A45F129AD34A",
+     "filesize_320": 13069485,
+     "timelength_320": 316016,
+     "hash_flac": "",
+     "filesize_flac": 0,
+     "timelength_flac": 0,
+     "bitrate_flac": 0,
+     "hash_high": "",
+     "filesize_high": 0,
+     "timelength_high": 0,
+     "bitrate_high": 0,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname": "mp3",
+     "extname_super": ""
+    },
+    "authors": [
+     {
+      "base": {
+       "author_id": 7249,
+       "author_name": "BEYOND",
+       "is_publish": 1,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230510/20230510180549236.jpg"
+      }
+     }
+    ],
+    "landscape_mv": {
+     "video_hash": "09D6B83AD50B5E3C929916F2C021ADAD"
+    },
+    "obbligato": {
+     "has_obbligato": 1
+    },
+    "works": [
+     {
+      "base": {
+       "work_id": 13362,
+       "ori_composer_work_id": 0,
+       "work_name": "海阔天空"
+      }
+     }
+    ],
+    "copyright": {
+     "rp_type_flac": "",
+     "topic_url_320": "",
+     "rp_type_320": "audio",
+     "status_flac": 1,
+     "fail_process": 0,
+     "status_128": 1,
+     "topic_url_high": "",
+     "privilege": 0,
+     "topic_url_128": "",
+     "rp_type": "audio",
+     "rp_type_high": "",
+     "privilege_flac": 0,
+     "fail_process_flac": 0,
+     "old_cpy": 1,
+     "price": 0,
+     "topic_url_flac": "",
+     "privilege_320": 0,
+     "pkg_price": 0,
+     "topic_url_super": "",
+     "status_super": 1,
+     "pay_type": 0,
+     "topic_url": "",
+     "fail_process_320": 0,
+     "privilege_128": 0,
+     "status": 1,
+     "fail_process_128": 0,
+     "status_high": 1,
+     "status_320": 1,
+     "rp_type_128": "audio",
+     "topic_remark": "",
+     "rp_type_super": "",
+     "trans_param": {
+      "union_cover": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230510/20230510180549236.jpg",
+      "language": "粤语"
+     }
+    },
+    "hot_flag": 0
+   },
+   {
+    "base": {
+     "album_audio_id": 890132762,
+     "audio_group_id": 630703518,
+     "audio_id": 582313507,
+     "album_id": 193404313,
+     "songname": "海阔天空",
+     "author_name": "胡会龙",
+     "album_name": "海阔天空",
+     "is_publish": 1,
+     "version": 1,
+     "publish_date": "2026-05-29"
+    },
+    "extra": {
+     "is_original": 2,
+     "mixsong_type": 0
+    },
+    "audio_info": {
+     "hash": "C4B2735ED758EF6A38E67BEA7B6D1B92",
+     "filesize": 5161438,
+     "timelength": 322000,
+     "bitrate": 128,
+     "hash_320": "0B4CBC3960E0D1518377DC5E3858243F",
+     "filesize_320": 12902900,
+     "timelength_320": 322000,
+     "hash_flac": "",
+     "filesize_flac": 0,
+     "timelength_flac": 0,
+     "bitrate_flac": 0,
+     "hash_high": "",
+     "filesize_high": 0,
+     "timelength_high": 0,
+     "bitrate_high": 0,
+     "hash_super": "",
+     "filesize_super": 0,
+     "timelength_super": 0,
+     "bitrate_super": 0,
+     "extname": "mp3",
+     "extname_super": ""
+    },
+    "album_info": {
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20260522/20260522232941338348.jpg"
+    },
+    "landscape_mv": {
+     "video_hash": ""
+    },
+    "obbligato": {
+     "has_obbligato": 0
+    },
+    "works": [
+     {
+      "base": {
+       "work_id": 13362,
+       "ori_composer_work_id": 0,
+       "work_name": "海阔天空"
+      }
+     }
+    ],
+    "copyright": {
+     "rp_type_flac": "",
+     "topic_url_320": "",
+     "rp_type_320": "audio",
+     "status_flac": 1,
+     "fail_process": 0,
+     "status_128": 0,
+     "topic_url_high": "",
+     "privilege": 4,
+     "topic_url_128": "",
+     "rp_type": "audio",
+     "rp_type_high": "",
+     "privilege_flac": 0,
+     "fail_process_flac": 0,
+     "old_cpy": 1,
+     "price": 0,
+     "topic_url_flac": "",
+     "privilege_320": 4,
+     "pkg_price": 0,
+     "topic_url_super": "",
+     "status_super": 1,
+     "pay_type": 0,
+     "topic_url": "",
+     "fail_process_320": 0,
+     "privilege_128": 4,
+     "status": 0,
+     "fail_process_128": 0,
+     "status_high": 1,
+     "status_320": 0,
+     "rp_type_128": "audio",
+     "topic_remark": "",
+     "rp_type_super": "",
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20260522/20260522232941338348.jpg",
+      "language": "粤语"
+     }
+    },
+    "hot_flag": 0
+   }
+  ]
+ },
+ "ranks": {
+  "data": {
+   "timestamp": 1798121924,
+   "total": 56,
+   "show_line": 2,
+   "theme": {
+    "classify_list": [],
+    "bg_image": "",
+    "font": {
+     "nt": "",
+     "st": "",
+     "line": "",
+     "bold_line": ""
+    }
+   },
+   "info": [
+    {
+     "children": [],
+     "base_img": "",
+     "rankname": "TOP500",
+     "new_cycle": 1800,
+     "banner_9": "http://imge.kugou.com/mcommon/{size}/20220112/20220112175202472916.png",
+     "album_img_9": "http://imge.kugou.com/stdmusic/{size}/20261212/20261212002815197343.jpg",
+     "table_plaque": "http://imge.kugou.com/mcommon/{size}/20240311/20240311161214589894.png",
+     "update_frequency_type": 1,
+     "play_times": 10387706,
+     "img_9": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164221229666.png",
+     "is_city_rank": 0,
+     "classify": 1,
+     "haschildren": 0,
+     "songinfo": [
+      {
+       "album_audio_id": 32113016,
+       "name": "葡萄成熟时",
+       "author": "陈奕迅",
+       "songname": "陈奕迅 - 葡萄成熟时",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261212/20261212002815197343.jpg",
+        "language": "粤语"
+       }
+      },
+      {
+       "album_audio_id": 995881286,
+       "name": "小熊 (依然依然)",
+       "author": "金志文",
+       "songname": "金志文 - 小熊 (依然依然)",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261214/20261214191009353235.jpg",
+        "language": "国语"
+       }
+      },
+      {
+       "album_audio_id": 1005141407,
+       "name": "借漫天的雪",
+       "author": "张太保",
+       "songname": "张太保 - 借漫天的雪",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261224/20261224111759308805.jpg",
+        "language": "国语"
+       }
+      }
+     ],
+     "rank_cid": 239262,
+     "share_bg": "http://imge.kugou.com/mcommon/{size}/20240505/20240505213952649412.png",
+     "id": 2,
+     "jump_url": "",
+     "album_cover_color": "#64613d",
+     "share_logo": "http://imge.kugou.com/mcommon/{size}/20240311/20240311161212168226.png",
+     "bannerurl": "http://imge.kugou.com/mcommonbanner/{size}/20181019/20181019122517263545.jpg",
+     "zone": "tx6_gz_kmr",
+     "show_play_count": 1,
+     "isvol": 1,
+     "rank_id_publish_date": "2026-12-24 08:30:00",
+     "issue": 358,
+     "img_cover": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164226731176.png",
+     "custom_type": 0,
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "rankid": 8888,
+     "update_frequency": "每天",
+     "banner7url": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164215715999.png",
+     "show_play_button": 0,
+     "video_ending": "http://imge.kugou.com/mcommon/{size}/20240313/20240313142811662716.jpg",
+     "jump_title": "",
+     "is_timing": 1,
+     "count_down": 1800,
+     "extra": {
+      "resp": {
+       "scheduled_release_conf": {
+        "scheduled_release_time": "10:00:00",
+        "latest_rank_cid": 239262,
+        "latest_rank_cid_publish_date": "2026-12-24 08:30:00"
+       },
+       "five_year_total": 223,
+       "new_total": 9,
+       "enjoy_total": 0,
+       "recent_year_total": 176,
+       "follow_total": 0,
+       "all_total": 500,
+       "vip_total": 0,
+       "rank_tag": [
+        {
+         "desc": "有9首上新",
+         "type": 3
+        }
+       ]
+      }
+     },
+     "ranktype": 2,
+     "imgurl": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164209670219.png"
+    },
+    {
+     "children": [],
+     "base_img": "",
+     "rankname": "星曜星光榜",
+     "new_cycle": 0,
+     "banner_9": "",
+     "album_img_9": "http://imge.kugou.com/stdmusic/{size}/20261217/20261217165407856777.jpg",
+     "table_plaque": "",
+     "update_frequency_type": 12,
+     "play_times": 353795,
+     "img_9": "http://imge.kugou.com/mcommon/{size}/20250423/20250423155056453089.png",
+     "is_city_rank": 0,
+     "classify": 1,
+     "haschildren": 0,
+     "songinfo": [
+      {
+       "songname": "张小宝 - 爱情人",
+       "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261217/20261217165407856777.jpg",
+       "name": "爱情人",
+       "author": "张小宝",
+       "album_audio_id": 1004836891,
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261217/20261217165407856777.jpg",
+        "language": "国语"
+       }
+      },
+      {
+       "songname": "周深 - Enough",
+       "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232116520268.jpg",
+       "name": "Enough",
+       "author": "周深",
+       "album_audio_id": 1005499088,
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232226464043.jpg",
+        "language": "英语"
+       }
+      },
+      {
+       "songname": "赫铭 - 一生的所有",
+       "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261211/20261211180521940018.jpg",
+       "name": "一生的所有",
+       "author": "赫铭",
+       "album_audio_id": 1003004577,
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261211/20261211180521940018.jpg",
+        "language": "国语"
+       }
+      }
+     ],
+     "rank_cid": 0,
+     "share_bg": "",
+     "id": 413,
+     "jump_url": "https://h5.kugou.com/stellar/v-ced42ab9/index.html?isHideTitleBar=1",
+     "share_logo": "",
+     "bannerurl": "",
+     "show_play_count": 1,
+     "isvol": 1,
+     "video_ending": "http://imge.kugou.com/mcommon/{size}/20240313/20240313142811662716.jpg",
+     "zone": "",
+     "show_play_button": 0,
+     "custom_type": 0,
+     "issue": 0,
+     "img_cover": "http://imge.kugou.com/mcommon/{size}/20250423/20250423155100399853.png",
+     "update_frequency": "每小时更新",
+     "intro": "按歌曲热度总量排序",
+     "banner7url": "http://imge.kugou.com/mcommon/{size}/20250423/20250423155052636559.png",
+     "rankid": 90379,
+     "jump_title": "星曜星光榜",
+     "is_timing": 0,
+     "count_down": 0,
+     "rank_id_publish_date": "",
+     "ranktype": 1,
+     "imgurl": "http://imge.kugou.com/mcommon/{size}/20250423/20250423155048465527.png"
+    },
+    {
+     "children": [],
+     "base_img": "",
+     "rankname": "内地榜",
+     "new_cycle": 0,
+     "banner_9": "http://imge.kugou.com/mcommon/{size}/20220112/20220112175510473796.png",
+     "album_img_9": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232116520268.jpg",
+     "table_plaque": "",
+     "update_frequency_type": 0,
+     "play_times": 665235,
+     "img_9": "http://imge.kugou.com/mcommon/{size}/20241211/20241211192156257611.png",
+     "is_city_rank": 0,
+     "classify": 1,
+     "haschildren": 0,
+     "songinfo": [
+      {
+       "album_audio_id": 1005499088,
+       "name": "Enough",
+       "author": "周深",
+       "songname": "周深 - Enough",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232226464043.jpg",
+        "language": "英语"
+       }
+      },
+      {
+       "album_audio_id": 1006039760,
+       "name": "命运 (中文Funky版)",
+       "author": "Bobo博official",
+       "songname": "Bobo博official - 命运 (中文Funky版)",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261222/20261222141835166244.jpg",
+        "language": "国语"
+       }
+      },
+      {
+       "album_audio_id": 1005691489,
+       "name": "今夜晚风丝丝缕缕 (粤语深情版)",
+       "author": "阿野",
+       "songname": "阿野 - 今夜晚风丝丝缕缕 (粤语深情版)",
+       "trans_param": {
+        "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261221/20261221160410365304.jpg",
+        "language": "粤语"
+       }
+      }
+     ],
+     "rank_cid": 239435,
+     "share_bg": "",
+     "id": 35,
+     "jump_url": "",
+     "album_cover_color": "#3d5264",
+     "share_logo": "http://imge.kugou.com/mcommon/{size}/20240201/20240201181301112318.png",
+     "bannerurl": "http://imge.kugou.com/mcommonbanner/{size}/20181019/20181019122310609161.jpg",
+     "zone": "tx6_gz_kmr",
+     "show_play_count": 1,
+     "isvol": 1,
+     "rank_id_publish_date": "2026-12-24 10:10:00",
+     "issue": 256,
+     "img_cover": "http://imge.kugou.com/mcommon/{size}/20241211/20241211192201402850.png",
+     "custom_type": 0,
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "rankid": 31308,
+     "update_frequency": "工作日",
+     "banner7url": "http://imge.kugou.com/mcommon/{size}/20241211/20241211192151619051.png",
+     "show_play_button": 0,
+     "video_ending": "http://imge.kugou.com/mcommon/{size}/20240313/20240313142811662716.jpg",
+     "jump_title": "",
+     "is_timing": 0,
+     "count_down": 0,
+     "extra": {
+      "resp": {
+       "scheduled_release_conf": {
+        "scheduled_release_time": "00:00:00",
+        "latest_rank_cid": 239435,
+        "latest_rank_cid_publish_date": "2026-12-24 10:10:00"
+       },
+       "five_year_total": 100,
+       "new_total": 10,
+       "enjoy_total": 0,
+       "recent_year_total": 100,
+       "follow_total": 0,
+       "all_total": 100,
+       "vip_total": 0,
+       "rank_tag": [
+        {
+         "desc": "有10首上新",
+         "type": 3
+        }
+       ]
+      }
+     },
+     "ranktype": 1,
+     "imgurl": "http://imge.kugou.com/mcommon/{size}/20241211/20241211192146592398.png"
+    }
+   ]
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "rankinfo": {
+  "data": {
+   "custom_logo": "http://imge.kugou.com/mcommon/{size}/20240109/20240109203134825852.png",
+   "count_down": 1800,
+   "rankname": "TOP500",
+   "use_custom_logo": 0,
+   "banner_9": "http://imge.kugou.com/mcommon/{size}/20220112/20220112175202472916.png",
+   "rankid": 8888,
+   "custom_logo_4": "https://mobileservicebssdl.kugou.com/6773ac3aabae60f85e9149d1956d94a6.png",
+   "table_plaque": "http://imge.kugou.com/mcommon/{size}/20240311/20240311161214589894.png",
+   "tip_jump_url": "",
+   "is_publish": 1,
+   "img_9": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164221229666.png",
+   "ranktype": 2,
+   "classify": 1,
+   "tab_rank": [],
+   "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+   "timestamp": 1798121926,
+   "rank_cid": 239262,
+   "share_bg": "http://imge.kugou.com/mcommon/{size}/20240505/20240505213952649412.png",
+   "custom_logo_2": "http://imge.kugou.com/mcommon/{size}/20241011/20241011161814657035.png",
+   "jump_url": "",
+   "use_custom_logo_2": 1,
+   "bannerurl": "http://imge.kugou.com/mcommonbanner/{size}/20181019/20181019122517263545.jpg",
+   "extra": {
+    "resp": {
+     "scheduled_release_conf": {
+      "scheduled_release_time": "10:00:00",
+      "latest_rank_cid": 239262,
+      "latest_rank_cid_publish_date": "2026-12-24 08:30:00"
+     },
+     "five_year_total": 223,
+     "new_total": 9,
+     "enjoy_total": 0,
+     "recent_year_total": 176,
+     "follow_total": 0,
+     "all_total": 500,
+     "vip_total": 0,
+     "rank_tag": [
+      {
+       "desc": "有9首上新",
+       "type": 3
+      }
+     ]
+    }
+   },
+   "songinfo": [
+    {
+     "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261212/20261212002815197343.jpg",
+     "songname": "陈奕迅 - 葡萄成熟时",
+     "album_audio_id": 32113016
+    },
+    {
+     "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261214/20261214191009353235.jpg",
+     "songname": "金志文 - 小熊 (依然依然)",
+     "album_audio_id": 995881286
+    },
+    {
+     "album_cover": "http://imge.kugou.com/stdmusic/{size}/20261224/20261224111759308805.jpg",
+     "songname": "张太保 - 借漫天的雪",
+     "album_audio_id": 1005141407
+    }
+   ],
+   "update_video_url": "",
+   "related_rank": [],
+   "is_latest_realtime": 0,
+   "video_ending": "http://imge.kugou.com/mcommon/{size}/20240313/20240313142811662716.jpg",
+   "custom_type": 0,
+   "update_frequency_type": 1,
+   "zone": "tx6_gz_kmr",
+   "h5_jump_url": "",
+   "banner7url": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164215715999.png",
+   "album_img_9": "http://imge.kugou.com/stdmusic/{size}/20261212/20261212002815197343.jpg",
+   "share_logo": "http://imge.kugou.com/mcommon/{size}/20240311/20240311161212168226.png",
+   "is_timing": 1,
+   "img_logo": "http://imge.kugou.com/mcommon/{size}/20240419/20240419190903865123.png",
+   "is_limit_view_vol": 0,
+   "new_cycle": 1800,
+   "imgurl": "http://imge.kugou.com/mcommon/{size}/20241219/20241219164209670219.png"
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "rankvol": {
+  "data": {
+   "timestamp": 1798121927,
+   "info": [
+    {
+     "year": 2026,
+     "vols": [
+      {
+       "volname2": "12月24日",
+       "volid": 239264,
+       "outer_text": "2026-12-24 更新",
+       "voltitle": "358期",
+       "voltime": "2026-12-24 08:30:00",
+       "volname": "358期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月23日",
+       "volid": 237422,
+       "outer_text": "2026-12-23 更新",
+       "voltitle": "357期",
+       "voltime": "2026-12-23 08:30:00",
+       "volname": "357期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月22日",
+       "volid": 235676,
+       "outer_text": "2026-12-22 更新",
+       "voltitle": "356期",
+       "voltime": "2026-12-22 09:35:01",
+       "volname": "356期",
+       "special_text": ""
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "vols": [
+      {
+       "volname2": "12月31日",
+       "volid": 103691,
+       "outer_text": "2025-12-31 更新",
+       "voltitle": "365期",
+       "voltime": "2025-12-31 08:30:02",
+       "volname": "365期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月30日",
+       "volid": 103626,
+       "outer_text": "2025-12-30 更新",
+       "voltitle": "364期",
+       "voltime": "2025-12-30 08:30:04",
+       "volname": "364期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月29日",
+       "volid": 103564,
+       "outer_text": "2025-12-29 更新",
+       "voltitle": "363期",
+       "voltime": "2025-12-29 08:30:02",
+       "volname": "363期",
+       "special_text": ""
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "vols": [
+      {
+       "volname2": "12月31日",
+       "volid": 87519,
+       "outer_text": "2024-12-31 更新",
+       "voltitle": "366期",
+       "voltime": "2024-12-31 08:30:06",
+       "volname": "366期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月30日",
+       "volid": 87485,
+       "outer_text": "2024-12-30 更新",
+       "voltitle": "365期",
+       "voltime": "2024-12-30 08:30:05",
+       "volname": "365期",
+       "special_text": ""
+      },
+      {
+       "volname2": "12月29日",
+       "volid": 87460,
+       "outer_text": "2024-12-29 更新",
+       "voltitle": "364期",
+       "voltime": "2024-12-29 08:30:03",
+       "volname": "364期",
+       "special_text": ""
+      }
+     ]
+    }
+   ],
+   "vol_format": 1,
+   "zone": "tx6_gz_kmr",
+   "rank_cid": 239264
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "ranksongs": {
+  "total": 100,
+  "error_code": 0,
+  "data": {
+   "total": 100,
+   "songlist": [
+    {
+     "authors": [
+      {
+       "sizable_avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20250929/20250929094848149408.jpg",
+       "is_publish": 1,
+       "author_id": 87023,
+       "author_name": "乔嘉"
+      }
+     ],
+     "author_name": "乔嘉",
+     "copyright": {
+      "old_hide": 1
+     },
+     "audio_id": 684721278,
+     "video_info": {
+      "video_id": 0,
+      "video_track": 0,
+      "video_timelength": 0,
+      "video_filesize": 0,
+      "video_hash": ""
+     },
+     "musical": {},
+     "is_publish": 1,
+     "user_download": {
+      "status_320": 0,
+      "status_128": 0,
+      "status_flac": 0,
+      "status_high": 0,
+      "status_super": 1
+     },
+     "songname": "人生棋子",
+     "has_obbligato": 1,
+     "privilege_download": {
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "fail_process_high": 4,
+      "privilege_flac": 10,
+      "fail_process": 4,
+      "fail_process_super": 0,
+      "fail_process_flac": 4,
+      "privilege": 10,
+      "privilege_high": 10,
+      "privilege_320": 10,
+      "privilege_super": 0,
+      "privilege_128": 10
+     },
+     "zone": "tx6_gz_kmr",
+     "album_audio_id": 996192303,
+     "audio_info": {
+      "filesize_flac": 24491659,
+      "bitrate": 128,
+      "duration_flac": 222000,
+      "duration_128": 222000,
+      "duration_320": 222000,
+      "hash_320": "7EFA5BABC6049CAD6A289ECFFFE3760A",
+      "bitrate_high": 1695,
+      "duration_high": 222000,
+      "hash_flac": "8CFF7B0A70C9E51A0D2715D63E9A52B7",
+      "filesize_128": 3561626,
+      "filesize_super": 0,
+      "hash_128": "1BFE76D95571E0F6662A2D6676594544",
+      "extname_super": "",
+      "bitrate_super": 0,
+      "bitrate_flac": 881,
+      "duration_super": 0,
+      "hash_super": "",
+      "hash_high": "9F0BF4983774DE2D0ED47A308249F6FF",
+      "extname": "mp3",
+      "filesize_320": 8903571,
+      "filesize_high": 47126869
+     },
+     "goods_info": {
+      "album_sale_url": ""
+     },
+     "album_id": 217996090,
+     "album_info": {
+      "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20261205/20261205163237919336.jpg",
+      "album_name": "人生棋子"
+     },
+     "trans_obj": {
+      "rank_show_sort": 1
+     },
+     "business": {
+      "last_sort": 0,
+      "buy_count": "0",
+      "level": 2,
+      "original_index": 1,
+      "rank_count": 0,
+      "rank_id_publish_date": "2026-12-24 08:30:00",
+      "extern": "",
+      "filename": "乔嘉 - 人生棋子",
+      "sort": 1,
+      "max_sort": 0,
+      "exclusive": 0,
+      "issue": "358",
+      "recommend_reason": "",
+      "album_audio_remark": "",
+      "is_recent_year": 1,
+      "offset": 0,
+      "addtime": "2026-12-24 08:30:00",
+      "rank_id": "239264",
+      "parent_id": "6666",
+      "last_original_index": 0
+     },
+     "deprecated": {
+      "hash": "1BFE76D95571E0F6662A2D6676594544",
+      "pkg_price_high": 1,
+      "status": 0,
+      "bitrate": 128,
+      "price_128": 200,
+      "type_320": "audio",
+      "pay_type_320": 3,
+      "pay_type_128": 3,
+      "cd_url": "",
+      "pay_type_flac": 3,
+      "price_flac": 200,
+      "type": "audio",
+      "id": 684721278,
+      "type_super": "",
+      "old_cpy": 0,
+      "type_high": "audio",
+      "pkg_price_super": 0,
+      "type_128": "audio",
+      "pkg_price_320": 1,
+      "topic_remark": "",
+      "pay_type_high": 3,
+      "price": 200,
+      "price_320": 200,
+      "price_super": 0,
+      "price_high": 200,
+      "duration": 222000,
+      "type_flac": "audio",
+      "cid": 706646025,
+      "pkg_price": 1,
+      "filesize": 3561626,
+      "extname": "mp3",
+      "pkg_price_flac": 1,
+      "pay_type": 3,
+      "pay_type_super": 0,
+      "pkg_price_128": 1
+     },
+     "rank_cid": 239264,
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261223/20261223161021301994.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "authors": [
+      {
+       "sizable_avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230705/20230705103103891.jpg",
+       "is_publish": 1,
+       "author_id": 4663,
+       "author_name": "郭静"
+      }
+     ],
+     "author_name": "郭静",
+     "copyright": {
+      "old_hide": 1
+     },
+     "audio_id": 642720268,
+     "video_info": {
+      "video_id": 18535154,
+      "video_track": 3,
+      "video_timelength": 247533,
+      "video_filesize": 34706306,
+      "video_hash": "CCC060E7BAE2F6D52303F27F0B42018D"
+     },
+     "musical": {},
+     "is_publish": 1,
+     "user_download": {
+      "status_320": 0,
+      "status_128": 0,
+      "status_flac": 0,
+      "status_high": 0,
+      "status_super": 1
+     },
+     "songname": "临界点",
+     "has_obbligato": 1,
+     "privilege_download": {
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "fail_process_high": 4,
+      "privilege_flac": 10,
+      "fail_process": 4,
+      "fail_process_super": 0,
+      "fail_process_flac": 4,
+      "privilege": 8,
+      "privilege_high": 10,
+      "privilege_320": 10,
+      "privilege_super": 0,
+      "privilege_128": 8
+     },
+     "zone": "tx6_gz_kmr",
+     "album_audio_id": 951780035,
+     "audio_info": {
+      "filesize_flac": 27533258,
+      "bitrate": 128,
+      "duration_flac": 254000,
+      "duration_128": 254000,
+      "duration_320": 254000,
+      "hash_320": "FF73609083CDADEB355CAEAB2981D364",
+      "bitrate_high": 1676,
+      "duration_high": 254000,
+      "hash_flac": "8B4A16E75699F8C6ED42C70F4F6E39F0",
+      "filesize_128": 4080729,
+      "filesize_super": 0,
+      "hash_128": "16EB2174DF2EB3ACC23D761BD0F13932",
+      "extname_super": "",
+      "bitrate_super": 0,
+      "bitrate_flac": 864,
+      "duration_super": 0,
+      "hash_super": "",
+      "hash_high": "065A8D2CC3DB28C48F4B1B95C0CF63FF",
+      "extname": "mp3",
+      "filesize_320": 10201532,
+      "filesize_high": 53386911
+     },
+     "goods_info": {
+      "album_sale_url": ""
+     },
+     "album_id": 204525447,
+     "album_info": {
+      "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20260821/20260821131252108591.jpg",
+      "album_name": "临界点·开始奏乐开始舞"
+     },
+     "trans_obj": {
+      "rank_show_sort": 1
+     },
+     "business": {
+      "last_sort": 0,
+      "buy_count": "0",
+      "level": 2,
+      "original_index": 2,
+      "rank_count": 1,
+      "rank_id_publish_date": "2026-12-24 08:30:00",
+      "extern": "",
+      "filename": "郭静 - 临界点",
+      "sort": 2,
+      "max_sort": 0,
+      "exclusive": 0,
+      "issue": "358",
+      "recommend_reason": "",
+      "album_audio_remark": "《打歌2026·X舞台》第八期原唱曲目",
+      "is_recent_year": 1,
+      "offset": 0,
+      "addtime": "2026-12-24 08:30:00",
+      "rank_id": "239264",
+      "parent_id": "6666",
+      "last_original_index": 0
+     },
+     "deprecated": {
+      "hash": "16EB2174DF2EB3ACC23D761BD0F13932",
+      "pkg_price_high": 1,
+      "status": 0,
+      "bitrate": 128,
+      "price_128": 200,
+      "type_320": "audio",
+      "pay_type_320": 3,
+      "pay_type_128": 3,
+      "cd_url": "",
+      "pay_type_flac": 3,
+      "price_flac": 200,
+      "type": "audio",
+      "id": 642720268,
+      "type_super": "",
+      "old_cpy": 0,
+      "type_high": "audio",
+      "pkg_price_super": 0,
+      "type_128": "audio",
+      "pkg_price_320": 1,
+      "topic_remark": "",
+      "pay_type_high": 3,
+      "price": 200,
+      "price_320": 200,
+      "price_super": 0,
+      "price_high": 200,
+      "duration": 254000,
+      "type_flac": "audio",
+      "cid": 655857578,
+      "pkg_price": 1,
+      "filesize": 4080729,
+      "extname": "mp3",
+      "pkg_price_flac": 1,
+      "pay_type": 3,
+      "pay_type_super": 0,
+      "pkg_price_128": 1
+     },
+     "rank_cid": 239264,
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20260821/20260821131252108591.jpg",
+      "language": "国语"
+     }
+    }
+   ]
+  },
+  "extra": {
+   "resp": {
+    "scheduled_release_conf": {
+     "scheduled_release_time": "10:00:00",
+     "latest_rank_cid": 239264,
+     "latest_rank_cid_publish_date": "2026-12-24 08:30:00"
+    },
+    "five_year_total": 86,
+    "new_total": 53,
+    "enjoy_total": 0,
+    "recent_year_total": 78,
+    "follow_total": 0,
+    "all_total": 100,
+    "vip_total": 0,
+    "rank_tag": [
+     {
+      "desc": "有53首上新",
+      "type": 3
+     }
+    ]
+   }
+  },
+  "status": 1,
+  "errmsg": ""
+ },
+ "tags": {
+  "data": [
+   {
+    "parent_id": "0",
+    "sort": "1",
+    "tag_id": "5",
+    "tag_name": "场景",
+    "son": [
+     {
+      "parent_id": "5",
+      "tag_id": "587",
+      "tag_name": "学习",
+      "sort": "1"
+     },
+     {
+      "parent_id": "5",
+      "tag_id": "660",
+      "tag_name": "工作",
+      "sort": "2"
+     },
+     {
+      "parent_id": "5",
+      "tag_id": "1104",
+      "tag_name": "通勤",
+      "sort": "3"
+     }
+    ]
+   },
+   {
+    "parent_id": "0",
+    "sort": "2",
+    "tag_id": "1",
+    "tag_name": "主题",
+    "son": [
+     {
+      "parent_id": "1",
+      "tag_id": "1084",
+      "tag_name": "精选",
+      "sort": "2"
+     },
+     {
+      "parent_id": "1",
+      "tag_id": "12",
+      "tag_name": "经典",
+      "sort": "3"
+     },
+     {
+      "parent_id": "1",
+      "tag_id": "35",
+      "tag_name": "网络",
+      "sort": "4"
+     }
+    ]
+   },
+   {
+    "parent_id": "0",
+    "sort": "3",
+    "tag_id": "2",
+    "tag_name": "语种",
+    "son": [
+     {
+      "parent_id": "2",
+      "tag_id": "84",
+      "tag_name": "国语",
+      "sort": "1"
+     },
+     {
+      "parent_id": "2",
+      "tag_id": "20",
+      "tag_name": "英语",
+      "sort": "2"
+     },
+     {
+      "parent_id": "2",
+      "tag_id": "19",
+      "tag_name": "粤语",
+      "sort": "3"
+     }
+    ]
+   }
+  ],
+  "status": 1,
+  "error_code": 0
+ },
+ "square": {
+  "data": {
+   "has_next": 1,
+   "bi_biz": "rcmd_spr",
+   "session": "1000000009_2",
+   "alg_id": 2,
+   "special_list": [
+    {
+     "sync": 0,
+     "specialid": 4146297,
+     "flexible_cover": "http://c1.kgimg.com/custom/{size}/20210823/20210823234617815862.jpg",
+     "list_info_trans_param": {
+      "special_tag": 0,
+      "iden": 0,
+      "trans_flag": 1
+     },
+     "bz_status": 0,
+     "singername": "群星",
+     "percount": 0,
+     "alg_path": "recall:hot",
+     "from": -1,
+     "tags": [
+      {
+       "tag_name": "说唱",
+       "tag_id": 31
+      },
+      {
+       "tag_name": "国语",
+       "tag_id": 84
+      }
+     ],
+     "ugc_talent_review": 1,
+     "slid": 1062,
+     "type": 3,
+     "nickname": "某人",
+     "show": "热门精选",
+     "collectType": 0,
+     "collectcount": 100333,
+     "report_info": "t=1000000009,a=recall*hot",
+     "specialname": "超甜rap | 嘘，我把情话唱给你听",
+     "imgurl": "http://c1.kgimg.com/custom/{size}/20210823/20210823234617815862.jpg",
+     "play_count": 30824037,
+     "pic": "http://imge.kugou.com/kugouicon/165/20230706/20230706084712219342.jpg",
+     "from_hash": "",
+     "from_tag": -1,
+     "publishtime": "2021-08-23 00:00:00",
+     "global_collection_id": "collection_3_1000000003_1062_0",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "suid": 1000000003,
+     "trans_param": {}
+    },
+    {
+     "sync": 1,
+     "specialid": 6499288,
+     "flexible_cover": "http://imge.kugou.com/soft/collection/{size}/20230211/20230211153805899536.jpg",
+     "list_info_trans_param": {
+      "special_tag": 0,
+      "iden": 0,
+      "trans_flag": 1
+     },
+     "bz_status": 0,
+     "singername": "群星",
+     "percount": 0,
+     "alg_path": "recall:hot",
+     "from": -1,
+     "tags": [
+      {
+       "tag_name": "轻音乐",
+       "tag_id": 34
+      },
+      {
+       "tag_name": "治愈",
+       "tag_id": 780
+      }
+     ],
+     "ugc_talent_review": 0,
+     "slid": 41,
+     "type": 3,
+     "nickname": "若湖",
+     "show": "热门精选",
+     "collectType": 0,
+     "collectcount": 4521,
+     "report_info": "t=1000000009,a=recall*hot",
+     "specialname": "治愈纯音：无论何时，都不要辜负自己",
+     "imgurl": "http://imge.kugou.com/soft/collection/{size}/20230211/20230211153805899536.jpg",
+     "play_count": 10946781,
+     "pic": "http://imge.kugou.com/kugouicon/165/20161103/20161103181324464.jpg",
+     "from_hash": "",
+     "from_tag": -1,
+     "publishtime": "2023-02-11 00:00:00",
+     "global_collection_id": "collection_3_100000005_41_0",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "suid": 100000005,
+     "trans_param": {}
+    },
+    {
+     "sync": 0,
+     "specialid": 2971983,
+     "flexible_cover": "http://c1.kgimg.com/custom/{size}/20200905/20200905235709844898.jpg",
+     "list_info_trans_param": {
+      "special_tag": 0,
+      "iden": 0,
+      "trans_flag": 1
+     },
+     "bz_status": 0,
+     "singername": "群星",
+     "percount": 0,
+     "alg_path": "recall:hot",
+     "from": -1,
+     "tags": [
+      {
+       "tag_name": "流行",
+       "tag_id": 9
+      },
+      {
+       "tag_name": "韩语",
+       "tag_id": 23
+      }
+     ],
+     "ugc_talent_review": 1,
+     "slid": 87,
+     "type": 3,
+     "nickname": "渡狸",
+     "show": "热门精选",
+     "collectType": 0,
+     "collectcount": 2912,
+     "report_info": "t=1000000009,a=recall*hot",
+     "specialname": "冷媚 | 韩国男歌手充满魅力的磁性嗓音",
+     "imgurl": "http://c1.kgimg.com/custom/{size}/20200905/20200905235709844898.jpg",
+     "play_count": 3496549,
+     "pic": "http://imge.kugou.com/kugouicon/165/20250418/20250418015940198526.jpg",
+     "from_hash": "",
+     "from_tag": -1,
+     "publishtime": "2020-08-27 00:00:00",
+     "global_collection_id": "collection_3_1000000004_87_0",
+     "intro": "总有一种声音，能够俘获你的心~❤️",
+     "suid": 1000000004,
+     "trans_param": {}
+    }
+   ],
+   "OlexpIds": "92,94,2860,2862,3088,3090,3380,3382,3386,3388,3554,3556,4270,4272,4383,4461,5661,5663,5665,5667,5669,5671,5825,5827,5829,5831,5851,5853,5855,5857,5859,5861,5863,5865,5887,5889,5891,5895,5897,6053,6055,6153,6155,6315,6317,7489,7491,7495,7497,7561,7563,7627,7629,7665,7667,8715,8717,10639,10641,11677",
+   "show_time": 3600,
+   "all_client_playlist_flag": 0,
+   "refresh_time": 3600
+  },
+  "status": 1,
+  "error_code": 0
+ },
+ "listsongs": {
+  "error_code": 0,
+  "errmsg": "",
+  "data": {
+   "begin_idx": 0,
+   "pagesize": 2,
+   "count": 194,
+   "userid": 1000000001,
+   "list_info": {
+    "tags": "流行,国语,精选,酷狗铃声",
+    "status": 1,
+    "create_user_pic": "http://imge.kugou.com/kugouicon/165/20221122/20221122195419259481.jpg",
+    "is_pri": 0,
+    "pub_new": 0,
+    "is_drop": 0,
+    "list_create_userid": 1000000001,
+    "is_publish": 1,
+    "musiclib_tags": [
+     {
+      "tag_id": 9,
+      "parent_id": 8,
+      "tag_name": "流行"
+     },
+     {
+      "tag_id": 84,
+      "parent_id": 2,
+      "tag_name": "国语"
+     },
+     {
+      "tag_id": 1084,
+      "parent_id": 1,
+      "tag_name": "精选"
+     }
+    ],
+    "pub_type": 2,
+    "is_featured": 0,
+    "publish_date": "2023-01-11",
+    "collect_total": 0,
+    "list_ver": 1008,
+    "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "type": 0,
+    "list_create_listid": 287,
+    "specialid": 6409645,
+    "radio_id": 0,
+    "source": 1,
+    "code": 1,
+    "is_def": 0,
+    "parent_global_collection_id": "collection_3_1000000001_287_0",
+    "sound_quality": "",
+    "per_count": 0,
+    "plist": [],
+    "create_time": 1673445589,
+    "is_per": 0,
+    "is_edit": 1,
+    "update_time": 1798103137,
+    "per_num": 0,
+    "count": 194,
+    "sort": 1,
+    "listid": 287,
+    "musiclib_id": 0,
+    "kq_talent": 0,
+    "create_user_gender": 1,
+    "pic": "http://imge.kugou.com/soft/collection/{size}/20261105/20261105174305581202.jpg",
+    "list_create_username": "酷乐推荐",
+    "name": "周杰伦必听热歌｜播放属于我们的青春记忆",
+    "is_custom_pic": 1,
+    "global_collection_id": "collection_3_1000000001_287_0",
+    "heat": 0,
+    "list_create_gid": "collection_3_1000000001_287_0",
+    "is_mine": 0,
+    "review_status": 2,
+    "trans_param": {}
+   },
+   "songs": [
+    {
+     "hash": "A6049AAB184A305CAA906C6BBB8E8233",
+     "brief": "",
+     "audio_id": 158966,
+     "mvtype": 1,
+     "size": 4130888,
+     "publish_date": "2000-11-07",
+     "name": "周杰伦 - 反方向的钟",
+     "mvtrack": 3,
+     "bpm_type": "2",
+     "add_mixsongid": 64531905,
+     "album_id": "978031",
+     "bpm": 94,
+     "mvhash": "ECC93A656D8687D8BB465FD98A49EC54",
+     "extname": "mp3",
+     "language": "国语",
+     "collecttime": 1798100509,
+     "csong": 0,
+     "remark": "《魔影紫光》电视剧中文版片头曲",
+     "level": 1,
+     "media_old_cpy": 0,
+     "relate_goods": [
+      {
+       "hash": "A6049AAB184A305CAA906C6BBB8E8233",
+       "size": 4130888,
+       "bitrate": 128,
+       "privilege": 10,
+       "level": 2
+      },
+      {
+       "hash": "FD0126696CB3DB528D87EBAE8CDB2573",
+       "size": 10326924,
+       "bitrate": 320,
+       "privilege": 10,
+       "level": 4
+      },
+      {
+       "hash": "D01164807F85C7F89FB2F2747923BD40",
+       "size": 28349759,
+       "bitrate": 878,
+       "privilege": 10,
+       "level": 5
+      },
+      {
+       "hash": "5AA9F0E3F97D6F0C3E002535A8D7742F",
+       "size": 28751057,
+       "bitrate": 890,
+       "privilege": 10,
+       "level": 6
+      }
+     ],
+     "download": [
+      {
+       "hash": "A6049AAB184A305CAA906C6BBB8E8233",
+       "status": 0,
+       "pay_type": 3,
+       "fail_process": 4
+      }
+     ],
+     "rcflag": 0,
+     "feetype": 0,
+     "has_obbligato": 1,
+     "timelen": 258142,
+     "sort": 0,
+     "medistype": "audio",
+     "user_id": 0,
+     "albuminfo": {
+      "name": "Jay",
+      "id": 978031,
+      "publish": 1,
+      "category": 1
+     },
+     "bitrate": 128,
+     "audio_group_id": "3881",
+     "privilege": 10,
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20250125/20250125121911543146.jpg",
+     "mixsongid": 64531905,
+     "fileid": 17286,
+     "heat": 0,
+     "singerinfo": [
+      {
+       "name": "周杰伦",
+       "publish": 1,
+       "id": 3520,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20260324/20260324203006202058.jpg",
+       "type": 1
+      }
+     ],
+     "tagmap": {
+      "genre0": 524292
+     },
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250125/20250125121911543146.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "hash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+     "brief": "",
+     "audio_id": 20505418,
+     "mvtype": 1,
+     "size": 4317292,
+     "publish_date": "2003-07-31",
+     "name": "周杰伦 - 晴天",
+     "mvtrack": 3,
+     "bpm_type": "2",
+     "add_mixsongid": 32100650,
+     "album_id": "966846",
+     "bpm": 68,
+     "mvhash": "92B86DA2E11C3C84DE3A944ED12D97F1",
+     "extname": "mp3",
+     "language": "国语",
+     "collecttime": 1798100509,
+     "csong": 0,
+     "remark": "《左手上篮》动画ED",
+     "level": 1,
+     "media_old_cpy": 0,
+     "relate_goods": [
+      {
+       "hash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+       "size": 4317292,
+       "bitrate": 128,
+       "privilege": 10,
+       "level": 2
+      },
+      {
+       "hash": "1B56126A8A03924F1DD066259C095CBC",
+       "size": 10792943,
+       "bitrate": 320,
+       "privilege": 10,
+       "level": 4
+      },
+      {
+       "hash": "0A69169202DE95AAF24A9944CCF0730D",
+       "size": 31633244,
+       "bitrate": 937,
+       "privilege": 10,
+       "level": 5
+      },
+      {
+       "hash": "D667BC5EE93F201126697CB3BA745009",
+       "size": 55397039,
+       "bitrate": 1642,
+       "privilege": 10,
+       "level": 6
+      }
+     ],
+     "download": [
+      {
+       "hash": "B3A52A7A958BF0AED0EBFBA2E9A818B7",
+       "status": 0,
+       "pay_type": 3,
+       "fail_process": 4
+      }
+     ],
+     "rcflag": 0,
+     "feetype": 0,
+     "has_obbligato": 1,
+     "timelen": 269000,
+     "sort": 1,
+     "medistype": "audio",
+     "user_id": 0,
+     "albuminfo": {
+      "name": "叶惠美",
+      "id": 966846,
+      "publish": 1,
+      "category": 1
+     },
+     "bitrate": 128,
+     "audio_group_id": "689",
+     "privilege": 10,
+     "cover": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+     "mixsongid": 32100650,
+     "fileid": 17287,
+     "heat": 0,
+     "singerinfo": [
+      {
+       "name": "周杰伦",
+       "publish": 1,
+       "id": 3520,
+       "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20260324/20260324203006202058.jpg",
+       "type": 1
+      }
+     ],
+     "tagmap": {
+      "genre0": 524289
+     },
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20230920/20230920142503632013.jpg",
+      "language": "国语"
+     }
+    }
+   ],
+   "popularization": {}
+  },
+  "status": 1
+ },
+ "newsongs": {
+  "total": 100,
+  "error_code": 0,
+  "data": [
+   {
+    "authors": [
+     {
+      "sizable_avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230531/20230531155603291987.jpg",
+      "is_publish": 1,
+      "author_id": 169967,
+      "author_name": "周深"
+     }
+    ],
+    "old_hide_flac": 1,
+    "status": 0,
+    "status_128": 0,
+    "filesize_320": 7162975,
+    "rp_id": 1109469619,
+    "extern": "",
+    "old_cpy_high": 0,
+    "cd_url": "",
+    "fail_process": 4,
+    "pay_type": 3,
+    "rp_type": "audio",
+    "topic_url_flac": "",
+    "privilege_high": 10,
+    "parent_id": "1",
+    "old_cpy_320": 0,
+    "pkg_price_320": 1,
+    "topic_remark": "",
+    "pay_type_high": 3,
+    "privilege_128": 8,
+    "price_320": 200,
+    "fail_process_128": 4,
+    "fail_process_320": 4,
+    "rank_id": "21608",
+    "zone": "",
+    "cid": 723414863,
+    "video_id": 19809419,
+    "buy_count": "0",
+    "hash": "F514F23796E9CCC90A90101E7C6BCD6A",
+    "rp_type_320": "audio",
+    "price_128": 200,
+    "rp_type_flac": "audio",
+    "timelength_high": 178000,
+    "album_name": "SHEN",
+    "topic_url_128": "",
+    "issue": "1",
+    "publish_date": "2026-12-22",
+    "ad_id": 518313,
+    "timelength_super": 0,
+    "old_hide_super": 0,
+    "status_super": 1,
+    "old_hide_128": 1,
+    "pkg_price_super": 0,
+    "price_high": 200,
+    "timelength_128": 178000,
+    "price_super": 0,
+    "max_sort": 0,
+    "exclusive": 0,
+    "album_audio_remark": "",
+    "hash_super": "",
+    "timelength": 178000,
+    "privilege_super": 0,
+    "last_sort": 0,
+    "rp_type_128": "audio",
+    "filesize_flac": 25010071,
+    "rank_count": 0,
+    "songname": "Enough",
+    "old_hide": 1,
+    "pay_type_128": 3,
+    "show_author_name": 1,
+    "video_hash": "B4A7ECBF65F1BDF39421AE784B37885F",
+    "recommend_reason": "",
+    "rank_cid": 0,
+    "video_filesize": 7730968,
+    "status_320": 0,
+    "pay_type_super": 0,
+    "old_hide_320": 1,
+    "offset": 0,
+    "filename": "周深 - Enough",
+    "__status": 1,
+    "rp_type_high": "audio",
+    "timelength_flac": 178000,
+    "topic_url": "",
+    "rp_publish": 1,
+    "old_cpy_super": 1,
+    "audio_id": 1109469619,
+    "remark": "SHEN",
+    "musical": {},
+    "pkg_price_high": 1,
+    "filesize_128": 2865310,
+    "album_id": 219709662,
+    "hash_320": "A911389E693DAB19DBD755EE3DB2D53A",
+    "pkg_price_flac": 1,
+    "has_obbligato": 1,
+    "topic_url_320": "",
+    "fail_process_high": 4,
+    "filesize_high": 66853966,
+    "filesize": 2865310,
+    "extname_super": "",
+    "status_high": 0,
+    "video_track": 3,
+    "bitrate_high": 2988,
+    "bitrate_super": 0,
+    "hash_high": "E59CBF74B15CA8744CA7145103E43480",
+    "price_flac": 200,
+    "author_name": "周深",
+    "sort": 1,
+    "timelength_320": 178000,
+    "album_sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232116520268.jpg",
+    "extname": "mp3",
+    "topic_url_high": "",
+    "status_flac": 0,
+    "privilege_flac": 10,
+    "old_cpy": 0,
+    "old_cpy_128": 0,
+    "topic_url_super": "",
+    "video_timelength": 179000,
+    "filesize_super": 0,
+    "level": 2,
+    "privilege_320": 10,
+    "pkg_price_128": 1,
+    "price": 200,
+    "pay_type_flac": 3,
+    "rp_type_super": "",
+    "pay_type_320": 3,
+    "bitrate": 128,
+    "hash_flac": "85D2448144E9DCA3C1CBB38315FF1A20",
+    "hash_128": "F514F23796E9CCC90A90101E7C6BCD6A",
+    "fail_process_super": 0,
+    "fail_process_flac": 4,
+    "old_cpy_flac": 0,
+    "old_hide_high": 1,
+    "album_audio_id": 1005499088,
+    "privilege": 8,
+    "pkg_price": 1,
+    "bitrate_flac": 1118,
+    "addtime": "2021-12-25 22:00:00",
+    "trans_param": {
+     "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261220/20261220232226464043.jpg",
+     "language": "英语"
+    }
+   },
+   {
+    "authors": [
+     {
+      "sizable_avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20261001/20261001200555581835.jpg",
+      "is_publish": 1,
+      "author_id": 796203,
+      "author_name": "宋雨琦 (YUQI)"
+     }
+    ],
+    "old_hide_flac": 1,
+    "status": 0,
+    "status_128": 0,
+    "filesize_320": 9576699,
+    "rp_id": 1109475326,
+    "extern": "",
+    "old_cpy_high": 0,
+    "cd_url": "",
+    "fail_process": 4,
+    "pay_type": 3,
+    "rp_type": "audio",
+    "topic_url_flac": "",
+    "privilege_high": 10,
+    "parent_id": "1",
+    "old_cpy_320": 0,
+    "pkg_price_320": 1,
+    "topic_remark": "",
+    "pay_type_high": 3,
+    "privilege_128": 8,
+    "price_320": 200,
+    "fail_process_128": 4,
+    "fail_process_320": 4,
+    "rank_id": "21608",
+    "zone": "",
+    "cid": 723906853,
+    "video_id": 19799807,
+    "buy_count": "0",
+    "hash": "4FA5DE148F6C2A77D5D84767701418FB",
+    "rp_type_320": "audio",
+    "price_128": 200,
+    "rp_type_flac": "audio",
+    "timelength_high": 239000,
+    "album_name": "女也 2",
+    "topic_url_128": "",
+    "issue": "1",
+    "publish_date": "2026-12-23",
+    "ad_id": 517803,
+    "timelength_super": 0,
+    "old_hide_super": 0,
+    "status_super": 1,
+    "old_hide_128": 1,
+    "pkg_price_super": 0,
+    "price_high": 200,
+    "timelength_128": 239000,
+    "price_super": 0,
+    "max_sort": 0,
+    "exclusive": 0,
+    "album_audio_remark": "",
+    "hash_super": "",
+    "timelength": 239000,
+    "privilege_super": 0,
+    "last_sort": 0,
+    "rp_type_128": "audio",
+    "filesize_flac": 27512158,
+    "rank_count": 0,
+    "songname": "燕尾蝶",
+    "old_hide": 1,
+    "pay_type_128": 3,
+    "show_author_name": 1,
+    "video_hash": "507EE5B9E80466AFD4949705C3C0CA89",
+    "recommend_reason": "",
+    "rank_cid": 0,
+    "video_filesize": 34518516,
+    "status_320": 0,
+    "pay_type_super": 0,
+    "old_hide_320": 1,
+    "offset": 0,
+    "filename": "宋雨琦 (YUQI) - 燕尾蝶",
+    "__status": 1,
+    "rp_type_high": "audio",
+    "timelength_flac": 239000,
+    "topic_url": "",
+    "rp_publish": 1,
+    "old_cpy_super": 1,
+    "audio_id": 1109475326,
+    "remark": "女也 2",
+    "musical": {},
+    "pkg_price_high": 1,
+    "filesize_128": 3830805,
+    "album_id": 219787571,
+    "hash_320": "0378946D24E6E669503201C644B9A232",
+    "pkg_price_flac": 1,
+    "has_obbligato": 1,
+    "topic_url_320": "",
+    "fail_process_high": 4,
+    "filesize_high": 51831526,
+    "filesize": 3830805,
+    "extname_super": "",
+    "status_high": 0,
+    "video_track": 3,
+    "bitrate_high": 1733,
+    "bitrate_super": 0,
+    "hash_high": "C4CD89A6D35ABE3259E1B9C3EA965911",
+    "price_flac": 200,
+    "author_name": "宋雨琦 (YUQI)",
+    "sort": 2,
+    "timelength_320": 239000,
+    "album_sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20261221/20261221184152633782.jpg",
+    "extname": "mp3",
+    "topic_url_high": "",
+    "status_flac": 0,
+    "privilege_flac": 10,
+    "old_cpy": 0,
+    "old_cpy_128": 0,
+    "topic_url_super": "",
+    "video_timelength": 246288,
+    "filesize_super": 0,
+    "level": 2,
+    "privilege_320": 10,
+    "pkg_price_128": 1,
+    "price": 200,
+    "pay_type_flac": 3,
+    "rp_type_super": "",
+    "pay_type_320": 3,
+    "bitrate": 128,
+    "hash_flac": "4092A5814B4E1647A0A9D5FEDF44C986",
+    "hash_128": "4FA5DE148F6C2A77D5D84767701418FB",
+    "fail_process_super": 0,
+    "fail_process_flac": 4,
+    "old_cpy_flac": 0,
+    "old_hide_high": 1,
+    "album_audio_id": 1005786269,
+    "privilege": 8,
+    "pkg_price": 1,
+    "bitrate_flac": 920,
+    "addtime": "2021-12-25 22:00:00",
+    "trans_param": {
+     "union_cover": "http://imge.kugou.com/stdmusic/{size}/20261221/20261221184152633782.jpg",
+     "language": "国语"
+    }
+   }
+  ],
+  "extra": {},
+  "status": 1,
+  "errmsg": ""
+ },
+ "daily": {
+  "data": {
+   "creation_date": "20261224",
+   "bi_biz": "rcmd_evd",
+   "song_list_size": 30,
+   "OlexpIds": "30,2218,2232,2270,2286,2316,2352,2866,2908,2910,2952,2954,2966,2968,2992,2994,6917,6919,7693,7695,7697,7699,7789,7791,7813,7815,7849,7851,8129,8133,8159,8161,8181,8281,8283,8297,8299,8345,8347,8383,8385,8513,8525,8527,8599,8601,8625,8627,8791,8793,8855,8857,9191,9575,9577,10621,10623",
+   "client_playlist_flag": 0,
+   "is_guarantee_rec": 0,
+   "song_list": [
+    {
+     "filesize_flac": 29112778,
+     "official_songname": "",
+     "ori_audio_name": "多想在平庸的生活拥抱你",
+     "hash_192": "",
+     "hash_flac": "532A74B298077493D1043AA21F689DDB",
+     "songname": "多想在平庸的生活拥抱你 (Live)",
+     "music_trac": 1,
+     "is_original": 4,
+     "pay_type": 3,
+     "song_type": "2",
+     "album_id": "22281048",
+     "remark": "",
+     "language": "国语",
+     "is_file_head_320": 100,
+     "alg_path": "t=1798121929;b=7;recall_v2_alg=a=0,rn=106-122_ydg&evd_ydg,crn=go_server;itid=d83e178c-6e64-9d42-95e3-de4118e9fdae",
+     "is_file_head": 100,
+     "filename": "隔壁老樊_樊凯杰 - 多想在平庸的生活拥抱你",
+     "cid": 0,
+     "scid": 55598092,
+     "suffix_audio_name": "Live",
+     "rec_copy_write": "圈友推荐",
+     "mv_hash": "E7A5AA44C264288B2FDBDF7824E891EB",
+     "hash": "D6AC97E5F9246FFC297EA3916754E762",
+     "author_name": "隔壁老樊_樊凯杰",
+     "tags": [
+      {
+       "tag_id": "84",
+       "parent_id": "7",
+       "tag_name": "国语"
+      },
+      {
+       "tag_id": "578",
+       "parent_id": "5",
+       "tag_name": "车载"
+      },
+      {
+       "tag_id": "882",
+       "parent_id": "3",
+       "tag_name": "流行"
+      }
+     ],
+     "rank_label": "“少年的清澈”",
+     "bitrate": 128,
+     "is_mv_file_head": 1,
+     "has_accompany": 1,
+     "filesize_128": 4318582,
+     "album_name": "中歌会 第6期",
+     "climax_end_time": 84000,
+     "songid": 545616442,
+     "quality_level": 3,
+     "filesize_192": 0,
+     "publish_date": "2019-06-08",
+     "file_size": 4318582,
+     "has_album": 0,
+     "extname": "mp3",
+     "type": "audio",
+     "filesize_320": 10795750,
+     "level": 2,
+     "time_length": 269,
+     "rec_copy_write_id": "3",
+     "old_cpy": 0,
+     "rec_label_prefix": "M_PHARSE_",
+     "hash_128": "D6AC97E5F9246FFC297EA3916754E762",
+     "hash_320": "18E28C68B089308A5C70FF293E804AB9",
+     "relate_goods": {},
+     "mixsongid": "160491244",
+     "hash_other": "",
+     "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20250228/20250228160421224579.jpg",
+     "mv_type": 0,
+     "publish_time": 0,
+     "filesize_ape": 0,
+     "rec_label_type": 7,
+     "singerinfo": [
+      {
+       "name": "隔壁老樊_樊凯杰",
+       "is_publish": "1",
+       "id": "803022"
+      }
+     ],
+     "hash_ape": "",
+     "timelength_320": 269,
+     "album_audio_remark": "",
+     "album_audio_id": "160491244",
+     "filesize_other": 0,
+     "ips_tags": [
+      {
+       "name": "昨日超万人播放",
+       "ip_id": "96593",
+       "pid": "96647"
+      },
+      {
+       "name": "昨日热播10w+",
+       "ip_id": "97190",
+       "pid": "96647"
+      },
+      {
+       "name": "上周播放top1W",
+       "ip_id": "97194",
+       "pid": "96647"
+      }
+     ],
+     "privilege": 10,
+     "fail_process": 4,
+     "climax_start_time": 53300,
+     "climax_timelength": 30700,
+     "is_publish": 1,
+     "rec_sub_copy_write": "少年的清澈",
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250228/20250228160421224579.jpg",
+      "language": "国语"
+     }
+    },
+    {
+     "filesize_flac": 23474121,
+     "official_songname": "",
+     "ori_audio_name": "Deadman",
+     "hash_192": "",
+     "hash_flac": "A2DD992C24BB1D29288102815EB14DCE",
+     "songname": "Deadman",
+     "music_trac": 1,
+     "is_original": 1,
+     "pay_type": 3,
+     "song_type": "1",
+     "album_id": "148486521",
+     "remark": "",
+     "language": "英语",
+     "is_file_head_320": 100,
+     "alg_path": "t=1798121929;b=7;recall_v2_alg=a=0,rn=777-256-122_ydg&evd_ydg,crn=go_server;itid=d83e178c-6e64-9d42-95e3-de4118e9fdae",
+     "is_file_head": 100,
+     "filename": "蔡徐坤 - Deadman",
+     "cid": 0,
+     "scid": 462169123,
+     "suffix_audio_name": "",
+     "rec_copy_write": "人气歌曲推荐",
+     "mv_hash": "A0F9F5EB482E1866B31196A80A62580D",
+     "hash": "313EFEED9A2AD13DB6FF06CC07B49A0C",
+     "author_name": "蔡徐坤",
+     "tags": [
+      {
+       "tag_id": "20",
+       "parent_id": "7",
+       "tag_name": "英语"
+      },
+      {
+       "tag_id": "1195",
+       "parent_id": "30",
+       "tag_name": "灵魂乐"
+      },
+      {
+       "tag_id": "1542",
+       "parent_id": "1541",
+       "tag_name": "未细分华语流行"
+      }
+     ],
+     "rank_label": "“编曲克制却张力十足”",
+     "bitrate": 128,
+     "is_mv_file_head": 1,
+     "has_accompany": 1,
+     "filesize_128": 3773963,
+     "album_name": "Deadman",
+     "climax_end_time": 98000,
+     "songid": 529398213,
+     "quality_level": 3,
+     "filesize_192": 0,
+     "publish_date": "2025-05-28",
+     "file_size": 3773963,
+     "has_album": 0,
+     "extname": "mp3",
+     "type": "audio",
+     "filesize_320": 9434593,
+     "level": 2,
+     "time_length": 235,
+     "rec_copy_write_id": "2",
+     "old_cpy": 0,
+     "rec_label_prefix": "M_PHARSE_",
+     "hash_128": "313EFEED9A2AD13DB6FF06CC07B49A0C",
+     "hash_320": "F3E570D15FB89B92A85EDB9A594CA2CB",
+     "relate_goods": {},
+     "mixsongid": "759136162",
+     "hash_other": "",
+     "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20250527/20250527171909253068.jpg",
+     "mv_type": 0,
+     "publish_time": 0,
+     "filesize_ape": 0,
+     "rec_label_type": 7,
+     "singerinfo": [
+      {
+       "name": "蔡徐坤",
+       "is_publish": "1",
+       "id": "192980"
+      }
+     ],
+     "hash_ape": "",
+     "timelength_320": 235,
+     "album_audio_remark": "",
+     "album_audio_id": "759136162",
+     "filesize_other": 0,
+     "ips_tags": [
+      {
+       "name": "昨日超万人播放",
+       "ip_id": "96593",
+       "pid": "96647"
+      },
+      {
+       "name": "上周播放top1W",
+       "ip_id": "97194",
+       "pid": "96647"
+      },
+      {
+       "name": "上周播放top10W",
+       "ip_id": "97195",
+       "pid": "96647"
+      }
+     ],
+     "privilege": 10,
+     "fail_process": 4,
+     "climax_start_time": 64000,
+     "climax_timelength": 34000,
+     "is_publish": 1,
+     "rec_sub_copy_write": "昨日万人收听",
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250527/20250527171909253068.jpg",
+      "language": "英语"
+     }
+    },
+    {
+     "filesize_flac": 33984512,
+     "official_songname": "",
+     "ori_audio_name": "烟火里的尘埃",
+     "hash_192": "",
+     "hash_flac": "7FDAA89FED09096CC99A687A31321ECD",
+     "songname": "烟火里的尘埃",
+     "music_trac": 1,
+     "is_original": 2,
+     "pay_type": 3,
+     "song_type": "1",
+     "album_id": "140256496",
+     "remark": "",
+     "language": "国语",
+     "is_file_head_320": 100,
+     "alg_path": "t=1798121929;b=7;recall_v2_alg=a=0,rn=888_ydg&evd_ydg,crn=go_server;itid=d83e178c-6e64-9d42-95e3-de4118e9fdae",
+     "is_file_head": 100,
+     "filename": "黄霄雲 - 烟火里的尘埃",
+     "cid": 0,
+     "scid": 443270704,
+     "suffix_audio_name": "",
+     "rec_copy_write": "人气歌曲推荐",
+     "mv_hash": "32298B56D74F0860264952DEEFCE4A36",
+     "hash": "956AB83E54388A41F7FC507AF1C8BCCA",
+     "author_name": "黄霄雲",
+     "tags": [
+      {
+       "tag_id": "84",
+       "parent_id": "7",
+       "tag_name": "国语"
+      },
+      {
+       "tag_id": "882",
+       "parent_id": "3",
+       "tag_name": "流行"
+      },
+      {
+       "tag_id": "983",
+       "parent_id": "1541",
+       "tag_name": "国语流行"
+      }
+     ],
+     "rank_label": "“遗憾续集再掀回忆杀”",
+     "bitrate": 128,
+     "is_mv_file_head": 1,
+     "has_accompany": 0,
+     "filesize_128": 4960983,
+     "album_name": "烟火里的尘埃 (原唱: 华晨宇)",
+     "climax_end_time": 190700,
+     "songid": 129995218,
+     "quality_level": 3,
+     "filesize_192": 0,
+     "publish_date": "2025-03-11",
+     "file_size": 4960983,
+     "has_album": 0,
+     "extname": "mp3",
+     "type": "audio",
+     "filesize_320": 12402120,
+     "level": 2,
+     "time_length": 309,
+     "rec_copy_write_id": "2",
+     "old_cpy": 0,
+     "rec_label_prefix": "M_PHARSE_",
+     "hash_128": "956AB83E54388A41F7FC507AF1C8BCCA",
+     "hash_320": "E57A4A379281AB60B98A4828A543A03C",
+     "relate_goods": {},
+     "mixsongid": "727878062",
+     "hash_other": "",
+     "sizable_cover": "http://imge.kugou.com/stdmusic/{size}/20250310/20250310150802895774.jpg",
+     "mv_type": 0,
+     "publish_time": 0,
+     "filesize_ape": 0,
+     "rec_label_type": 7,
+     "singerinfo": [
+      {
+       "name": "黄霄雲",
+       "is_publish": "1",
+       "id": "194052"
+      }
+     ],
+     "hash_ape": "",
+     "timelength_320": 309,
+     "album_audio_remark": "",
+     "album_audio_id": "727878062",
+     "filesize_other": 0,
+     "ips_tags": [
+      {
+       "name": "昨日超万人播放",
+       "ip_id": "96593",
+       "pid": "96647"
+      },
+      {
+       "name": "昨日热播10w+",
+       "ip_id": "97190",
+       "pid": "96647"
+      },
+      {
+       "name": "上周播放top1K",
+       "ip_id": "97193",
+       "pid": "96647"
+      }
+     ],
+     "privilege": 10,
+     "fail_process": 4,
+     "climax_start_time": 148900,
+     "climax_timelength": 41800,
+     "is_publish": 1,
+     "trans_param": {
+      "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250310/20250310150802895774.jpg",
+      "language": "国语"
+     }
+    }
+   ],
+   "sub_title": "",
+   "cover_img_url": "http://imge.kugou.com/commendpic/20241029/20241029174742228122.jpg"
+  },
+  "status": 1,
+  "error_code": 0
+ },
+ "fmrec": {
+  "data": [
+   {
+    "classid": "7",
+    "isnew": "0",
+    "rcmdlist": [
+     {
+      "hash": "041CEA8856D96136E69B7493646DAF5C",
+      "bitrate": 128,
+      "m4asize": 0,
+      "price_128": 200,
+      "320size": 9627746,
+      "hash_flac": "0E2ECD9A60093E05F5C300704FDE8277",
+      "type_320": "",
+      "bitrate_flac": 0,
+      "pay_type_320": 3,
+      "size": 3851305,
+      "pay_type_128": 3,
+      "name": "云南顶呱呱南瓜 - 52度的酒37度的手",
+      "fail_process": 4,
+      "pay_type_flac": 3,
+      "album_id": "",
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 200,
+      "sid": 2537887,
+      "type": "audio",
+      "publish": 1,
+      "320hash": "180D2D3C558E2D3FC98B0449635926A9",
+      "bitrate_ape": 0,
+      "album_audio_id": 448548132,
+      "hash_ape": "3F48666D53FD4D515D442DE3A0FEC63A",
+      "privilege_flac": 10,
+      "old_cpy": 0,
+      "320time": 240666,
+      "time": 240666,
+      "audio_id": 194878967,
+      "pay_type": 3,
+      "type_128": "",
+      "pkg_price_320": 1,
+      "privilege_320": 10,
+      "pkg_price_128": 1,
+      "privilege_128": 10,
+      "price_320": 200,
+      "privilege": 10,
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "topic_remark": "",
+      "type_flac": "",
+      "size_ape": 69671306,
+      "fail_process_flac": 4,
+      "filesize_flac": 25908953,
+      "pkg_price_flac": 1,
+      "topic_url": "",
+      "vip": 0,
+      "m4ahash": "",
+      "320isfilehead": 0,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20250101/20250101175018384936.jpg",
+       "language": "国语"
+      }
+     }
+    ],
+    "classname": "主题",
+    "broadcast_type": "0",
+    "description": "短视频最火的歌都在这里，你听过了吗？",
+    "position": "1",
+    "offset": 2,
+    "fmtype": 2,
+    "banner_size": "480,400,240,150",
+    "fmid": "1048",
+    "addtime": "2019-04-15 17:28:15",
+    "imgurl_size": "480,400,240,150",
+    "parentId": "0",
+    "fmname": "短视频热门歌",
+    "rcmdsongsize": 1,
+    "banner": "http://imge.kugou.com/fmbanner/{size}/20220128160236739023.jpg",
+    "heat": "0",
+    "imgurl": "http://imge.kugou.com/fmlogov2/{size}/20220128160238501092.jpg"
+   },
+   {
+    "classid": "7",
+    "isnew": "0",
+    "rcmdlist": [
+     {
+      "hash": "E2948B4513F34F7A4C7767EAD15BC4F8",
+      "bitrate": 128,
+      "m4asize": 0,
+      "price_128": 200,
+      "320size": 12272540,
+      "hash_flac": "CBF33AFF41AE7EBA6C88FAB7D27B4A86",
+      "type_320": "",
+      "bitrate_flac": 947,
+      "pay_type_320": 3,
+      "size": 4909144,
+      "pay_type_128": 3,
+      "name": "郁可唯 - 茶汤",
+      "fail_process": 4,
+      "pay_type_flac": 3,
+      "album_id": "",
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 200,
+      "type": "audio",
+      "sid": 88079533,
+      "320hash": "E4B83DBC8EC7F4104F3738D24D950D35",
+      "m4ahash": "",
+      "publish": 1,
+      "hash_ape": "",
+      "privilege_flac": 10,
+      "old_cpy": 0,
+      "320time": 306000,
+      "time": 306000,
+      "album_audio_id": 88079533,
+      "audio_id": 314877945,
+      "type_128": "",
+      "pkg_price_320": 1,
+      "privilege_320": 10,
+      "pkg_price_128": 1,
+      "privilege_128": 8,
+      "price_320": 200,
+      "pay_type": 3,
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "privilege": 8,
+      "topic_remark": "",
+      "size_ape": 0,
+      "fail_process_flac": 4,
+      "type_flac": "",
+      "pkg_price_flac": 1,
+      "filesize_flac": 36316570,
+      "topic_url": "",
+      "vip": 0,
+      "320isfilehead": 100,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20260930/20260930162931567347.jpg",
+       "language": "国语"
+      }
+     }
+    ],
+    "classname": "主题",
+    "broadcast_type": "1",
+    "description": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "position": "2",
+    "offset": 2,
+    "fmtype": 2,
+    "banner_size": "480,400,240,150",
+    "fmid": "5",
+    "addtime": "2011-09-01 18:45:41",
+    "imgurl_size": "480,400,240,150",
+    "parentId": "0",
+    "fmname": "中文经典",
+    "rcmdsongsize": 1,
+    "banner": "http://imge.kugou.com/fmbanner/{size}/20241128174239475443.jpg",
+    "heat": "26",
+    "imgurl": "http://imge.kugou.com/fmlogov2/{size}/20241128174242747598.jpg"
+   },
+   {
+    "classid": "22",
+    "isnew": "0",
+    "rcmdlist": [
+     {
+      "hash": "6ED3C5845D1764AD3F4821AF1EDD31A9",
+      "bitrate": 128,
+      "m4asize": 0,
+      "price_128": 0,
+      "320size": 5647717,
+      "hash_flac": "",
+      "type_320": "",
+      "bitrate_flac": 0,
+      "pay_type_320": 0,
+      "size": 2259246,
+      "pay_type_128": 0,
+      "name": "邓寓君(等什么君)、SLYQY - 青丝 (DJ SLYQY版)",
+      "fail_process": 4,
+      "pay_type_flac": 0,
+      "album_id": "",
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 0,
+      "type": "audio",
+      "sid": 471526249,
+      "320hash": "4E10E059149DD3A3F96524E38517B1BC",
+      "m4ahash": "",
+      "publish": 1,
+      "hash_ape": "",
+      "privilege_flac": 0,
+      "old_cpy": 0,
+      "320time": 141165,
+      "time": 141165,
+      "album_audio_id": 471526249,
+      "audio_id": 212459988,
+      "type_128": "",
+      "pkg_price_320": 0,
+      "privilege_320": 0,
+      "pkg_price_128": 0,
+      "privilege_128": 0,
+      "price_320": 0,
+      "pay_type": 3,
+      "fail_process_128": 0,
+      "fail_process_320": 0,
+      "privilege": 8,
+      "topic_remark": "",
+      "size_ape": 0,
+      "fail_process_flac": 0,
+      "type_flac": "",
+      "pkg_price_flac": 0,
+      "filesize_flac": 0,
+      "topic_url": "",
+      "vip": 0,
+      "320isfilehead": 100,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240706/20240706013203801194.jpg",
+       "language": "国语"
+      }
+     }
+    ],
+    "classname": "DJ",
+    "broadcast_type": "1",
+    "description": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+    "position": "3",
+    "offset": 2,
+    "fmtype": 2,
+    "banner_size": "480,400,240,150",
+    "fmid": "3",
+    "addtime": "2011-09-01 18:40:59",
+    "imgurl_size": "480,400,240,150",
+    "parentId": "0",
+    "fmname": "中文DJ",
+    "rcmdsongsize": 1,
+    "banner": "http://imge.kugou.com/fmbanner/{size}/20220125132318751151.jpg",
+    "heat": "76",
+    "imgurl": "http://imge.kugou.com/fmlogov2/{size}/20220125132319310134.jpg"
+   }
+  ],
+  "status": 1,
+  "error_code": 0
+ },
+ "fmsongs": {
+  "data": [
+   {
+    "size": 3,
+    "fmid": 11,
+    "songs": [
+     {
+      "type_flac": "",
+      "filesize_flac": 8701803,
+      "musictrac": 0,
+      "hmvhash": "",
+      "filesize_ape": 0,
+      "pkg_price_flac": 0,
+      "hashflac": "7281AA6CB13CD966EFB9547FCD987A04",
+      "sid": 258127040,
+      "price_128": 0,
+      "hash_super": "",
+      "_is_recommend": 0,
+      "m4ahash": "",
+      "type_320": "",
+      "trac": 0,
+      "filesize_super": 0,
+      "pay_type_320": 0,
+      "size": 3009948,
+      "pay_type_128": 0,
+      "album_audio_id": 439070028,
+      "mvtype": 0,
+      "name": "pianocd - 大鱼",
+      "fail_process": 0,
+      "pay_type_flac": 0,
+      "m4asize": 0,
+      "bitrate": 128,
+      "album_id": 59429478,
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 0,
+      "vip": 0,
+      "type": "audio",
+      "320time": 188000,
+      "320hash": "85D34E5B46E5FC571A43ABAF236225FF",
+      "isfilehead": 100,
+      "privilege_320": 0,
+      "hash_ape": "",
+      "privilege_flac": 0,
+      "old_cpy": 1,
+      "publish": 1,
+      "time": 188000,
+      "ismvfilehead": 1,
+      "mv": "",
+      "type_128": "",
+      "pkg_price_320": 0,
+      "topic_remark": "",
+      "pkg_price_128": 0,
+      "privilege_128": 0,
+      "price_320": 0,
+      "hash_high": "CC505B9E310B542DEEE2977126C95B9A",
+      "fail_process_128": 0,
+      "fail_process_320": 0,
+      "audio_id": 187999975,
+      "hash": "0EDF3E44657CB5DF01E86F793BBBFA07",
+      "topic_url": "",
+      "fail_process_flac": 0,
+      "scid": 187999975,
+      "privilege": 0,
+      "filesize_high": 24630169,
+      "pay_type": 0,
+      "320size": 7524087,
+      "320isfilehead": 0,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20220729/20220729171427924651.jpg",
+       "language": "纯音乐"
+      }
+     },
+     {
+      "type_flac": "",
+      "filesize_ape": 0,
+      "filesize_flac": 10351877,
+      "privilege_320": 10,
+      "hmvhash": "",
+      "pkg_price_flac": 1,
+      "hash_super": "",
+      "hashflac": "7134B9E2B5E8A61DC600A192F4D321E6",
+      "sid": 108641560,
+      "price_128": 200,
+      "m4ahash": "",
+      "_is_recommend": 0,
+      "filesize_super": 0,
+      "type_320": "",
+      "trac": 0,
+      "album_audio_id": 254170979,
+      "pay_type_320": 3,
+      "size": 2829209,
+      "pay_type_128": 3,
+      "mvtype": 0,
+      "m4asize": 0,
+      "name": "顾彬 - 一个人的时光 (钢琴曲)",
+      "fail_process": 4,
+      "pay_type": 3,
+      "pay_type_flac": 3,
+      "vip": 0,
+      "album_id": 164583371,
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 200,
+      "320time": 176796,
+      "type": "audio",
+      "musictrac": 0,
+      "320hash": "9DD7B1E1DE344F64BF46278416401854",
+      "isfilehead": 100,
+      "hash_high": "",
+      "hash_ape": "",
+      "privilege_flac": 10,
+      "old_cpy": 0,
+      "publish": 1,
+      "time": 176796,
+      "ismvfilehead": 1,
+      "mv": "",
+      "type_128": "",
+      "pkg_price_320": 1,
+      "topic_remark": "",
+      "pkg_price_128": 1,
+      "privilege_128": 10,
+      "price_320": 200,
+      "bitrate": 128,
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "audio_id": 70443370,
+      "topic_url": "",
+      "fail_process_flac": 4,
+      "scid": 70443370,
+      "privilege": 10,
+      "filesize_high": 0,
+      "320size": 7073093,
+      "hash": "751C95956C1AFE1909625C92E2DD6CD4",
+      "320isfilehead": 0,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20251015/20251015182221736927.jpg",
+       "language": "纯音乐"
+      }
+     },
+     {
+      "type_flac": "",
+      "filesize_ape": 0,
+      "filesize_flac": 30310552,
+      "privilege_320": 10,
+      "hmvhash": "",
+      "pkg_price_flac": 1,
+      "hash_super": "",
+      "hashflac": "98FE7B573E115EDC194CAA740098A24D",
+      "sid": 1415268,
+      "price_128": 200,
+      "m4ahash": "",
+      "_is_recommend": 0,
+      "filesize_super": 0,
+      "type_320": "",
+      "trac": 0,
+      "album_audio_id": 28418814,
+      "pay_type_320": 3,
+      "size": 4382572,
+      "pay_type_128": 3,
+      "mvtype": 0,
+      "m4asize": 0,
+      "name": "Josh Vietti - Where Is the Love (哪里是爱)",
+      "fail_process": 4,
+      "pay_type": 3,
+      "pay_type_flac": 3,
+      "vip": 0,
+      "album_id": 579822,
+      "ext": "mp3",
+      "mvhash": "",
+      "price_flac": 200,
+      "320time": 273867,
+      "type": "audio",
+      "musictrac": 0,
+      "320hash": "29B56949CA1AD80D442D902464469E36",
+      "isfilehead": 100,
+      "hash_high": "BFE6F8FE94241A791A43DBE2021BAE16",
+      "hash_ape": "",
+      "privilege_flac": 10,
+      "old_cpy": 0,
+      "publish": 1,
+      "time": 273867,
+      "ismvfilehead": 1,
+      "mv": "",
+      "type_128": "",
+      "pkg_price_320": 1,
+      "topic_remark": "",
+      "pkg_price_128": 1,
+      "privilege_128": 10,
+      "price_320": 200,
+      "bitrate": 128,
+      "fail_process_128": 4,
+      "fail_process_320": 4,
+      "audio_id": 3125849,
+      "topic_url": "",
+      "fail_process_flac": 4,
+      "scid": 3125849,
+      "privilege": 10,
+      "filesize_high": 54711844,
+      "320size": 10956025,
+      "hash": "3B52C5B46146F7C9D572B352D868C1AF",
+      "320isfilehead": 0,
+      "trans_param": {
+       "union_cover": "http://imge.kugou.com/stdmusic/{size}/20191014/20191014000203483242.jpg",
+       "language": "纯音乐"
+      }
+     }
+    ],
+    "offset": 3,
+    "fmtype": 2
+   }
+  ],
+  "status": 1,
+  "error_code": 0
+ },
+ "singerlist": {
+  "data": {
+   "timestamp": 1798122002,
+   "total": 610495,
+   "enu_list": {
+    "types": [
+     {
+      "value": "全部",
+      "key": 0,
+      "musician": "0"
+     },
+     {
+      "value": "华语",
+      "key": 1,
+      "musician": "0"
+     },
+     {
+      "value": "粤语",
+      "key": 7,
+      "musician": "0"
+     }
+    ],
+    "sextypes": [
+     {
+      "key": 0,
+      "value": "全部"
+     },
+     {
+      "key": 1,
+      "value": "男"
+     },
+     {
+      "key": 2,
+      "value": "女"
+     }
+    ]
+   },
+   "info": [
+    {
+     "albumcount": 0,
+     "descibe": "16.9万条问答",
+     "offline_url": "https://miniapp.kugou.com/node/v2?type=1&id=120&path=%2Findex.html%23%2Fsinger2%2F169967%2F7115715",
+     "banner_url": "",
+     "heatoffset": -1,
+     "singerid": 169967,
+     "songcount": 0,
+     "fanscount": 7115734,
+     "singername": "周深",
+     "is_settled": 1,
+     "mvcount": 0,
+     "intro": "",
+     "url": "https://h5.kugou.com/apps/singer-qa-v2/#/singer2/169967/7115715",
+     "sortoffset": -1,
+     "heat": 14908,
+     "imgurl": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230531/20230531155603291987.jpg"
+    },
+    {
+     "albumcount": 0,
+     "descibe": "7.9万条问答",
+     "offline_url": "https://miniapp.kugou.com/node/v2?type=1&id=120&path=%2Findex.html%23%2Fsinger2%2F800156%2F1661053",
+     "banner_url": "",
+     "heatoffset": 9,
+     "singerid": 800156,
+     "songcount": 0,
+     "fanscount": 1661057,
+     "singername": "刘宇宁",
+     "is_settled": 1,
+     "mvcount": 0,
+     "intro": "",
+     "url": "https://h5.kugou.com/apps/singer-qa-v2/#/singer2/800156/1661053",
+     "sortoffset": 18,
+     "heat": 13812,
+     "imgurl": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20261223/20261223123818779814.jpg"
+    },
+    {
+     "albumcount": 0,
+     "descibe": "2.2万条问答",
+     "offline_url": "https://miniapp.kugou.com/node/v2?type=1&id=120&path=%2Findex.html%23%2Fsinger2%2F1573%2F6010315",
+     "banner_url": "",
+     "heatoffset": -1,
+     "singerid": 1573,
+     "songcount": 0,
+     "fanscount": 6010322,
+     "singername": "刘德华",
+     "is_settled": 1,
+     "mvcount": 0,
+     "intro": "",
+     "url": "https://h5.kugou.com/apps/singer-qa-v2/#/singer2/1573/6010315",
+     "sortoffset": -9,
+     "heat": 12922,
+     "imgurl": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230420/20230420151912728367.jpg"
+    }
+   ]
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "newalb": {
+  "data": {
+   "timestamp": 1798122009,
+   "total": 1500,
+   "info": [
+    {
+     "quality": 0,
+     "singerid": 88936,
+     "ad_id": 0,
+     "singername": "洛天依",
+     "publishtime": "2026-12-24 00:00:00",
+     "isfirst": 0,
+     "albumid": 220103260,
+     "albumname": "忘川花开花落",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "imgurl": "http://imge.kugou.com/stdmusic/{size}/20261224/20261224174920534906.jpg",
+     "trans_param": {}
+    },
+    {
+     "quality": 0,
+     "singerid": 829435,
+     "ad_id": 0,
+     "singername": "半吨兄弟",
+     "publishtime": "2026-12-24 00:00:00",
+     "isfirst": 0,
+     "albumid": 220081231,
+     "albumname": "人无再少年",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "imgurl": "http://imge.kugou.com/stdmusic/{size}/20261224/20261224163533311890.jpg",
+     "trans_param": {}
+    },
+    {
+     "quality": 0,
+     "singerid": 5961280,
+     "ad_id": 0,
+     "singername": "小法哥",
+     "publishtime": "2026-12-24 00:00:00",
+     "isfirst": 0,
+     "albumid": 220056814,
+     "albumname": "落香灰",
+     "intro": "示例简介，这里原来是一段介绍文字，录下来以后换掉了。",
+     "imgurl": "http://imge.kugou.com/stdmusic/{size}/20261224/20261224135752777597.jpg",
+     "trans_param": {}
+    }
+   ]
+  },
+  "errcode": 0,
+  "status": 1,
+  "error": ""
+ },
+ "candidates": {
+  "status": 200,
+  "info": "OK",
+  "errcode": 200,
+  "errmsg": "OK",
+  "keyword": "",
+  "proposal": "346467937",
+  "has_complete_right": 0,
+  "companys": "",
+  "ugc": 0,
+  "ugccount": 0,
+  "expire": 7200,
+  "candidates": [
+   {
+    "id": "346467937",
+    "product_from": "官方推荐歌词",
+    "accesskey": "26E1C38D2620C85B154DB097AFDDCEC6",
+    "can_score": false,
+    "singer": "BEYOND",
+    "song": "海阔天空",
+    "duration": 324000,
+    "uid": "100000007",
+    "nickname": "热心用户",
+    "origiuid": "0",
+    "transuid": "0",
+    "sounduid": "0",
+    "originame": "",
+    "transname": "",
+    "soundname": "",
+    "parinfo": [],
+    "parinfoExt": [],
+    "language": "",
+    "krctype": 1,
+    "hitlayer": 1,
+    "hitcasemask": 2,
+    "adjust": 0,
+    "score": 60,
+    "contenttype": 0,
+    "content_format": 1,
+    "download_id": "346467937"
+   },
+   {
+    "id": "347456961",
+    "product_from": "官方推荐歌词",
+    "accesskey": "F0CE2968958195D79C72B6263CF36F71",
+    "can_score": false,
+    "singer": "BEYOND",
+    "song": "海阔天空",
+    "duration": 324858,
+    "uid": "100000007",
+    "nickname": "热心用户",
+    "origiuid": "0",
+    "transuid": "0",
+    "sounduid": "0",
+    "originame": "",
+    "transname": "",
+    "soundname": "",
+    "parinfo": [],
+    "parinfoExt": [],
+    "language": "粤语",
+    "krctype": 1,
+    "hitlayer": 2,
+    "hitcasemask": 4,
+    "adjust": 0,
+    "score": 50,
+    "contenttype": 0,
+    "content_format": 3,
+    "download_id": "347456961"
+   },
+   {
+    "id": "347456960",
+    "product_from": "官方推荐歌词",
+    "accesskey": "5BA9D2CFD76ED27CA76CAE2D7EC7F1E4",
+    "can_score": false,
+    "singer": "BEYOND",
+    "song": "海阔天空",
+    "duration": 324858,
+    "uid": "100000007",
+    "nickname": "热心用户",
+    "origiuid": "0",
+    "transuid": "0",
+    "sounduid": "0",
+    "originame": "",
+    "transname": "",
+    "soundname": "",
+    "parinfo": [],
+    "parinfoExt": [],
+    "language": "粤语",
+    "krctype": 2,
+    "hitlayer": 6,
+    "hitcasemask": 9,
+    "adjust": 0,
+    "score": 40,
+    "contenttype": 0,
+    "content_format": 3,
+    "download_id": "347456960"
+   }
+  ],
+  "ugccandidates": [],
+  "artists": [
+   {
+    "identity": 1,
+    "base": {
+     "author_id": 1383,
+     "author_name": "黄家驹",
+     "is_publish": 1,
+     "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230526/20230526111936865.jpg",
+     "identity": 79,
+     "type": 1,
+     "country": "中国",
+     "birthday": "1962-06-10",
+     "language": "粤语"
+    }
+   },
+   {
+    "identity": 2,
+    "base": {
+     "author_id": 1383,
+     "author_name": "黄家驹",
+     "is_publish": 1,
+     "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230526/20230526111936865.jpg",
+     "identity": 79,
+     "type": 1,
+     "country": "中国",
+     "birthday": "1962-06-10",
+     "language": "粤语"
+    }
+   },
+   {
+    "identity": 20,
+    "base": {
+     "author_id": 1383,
+     "author_name": "黄家驹",
+     "is_publish": 1,
+     "avatar": "http://singerimg.kugou.com/uploadpic/softhead/{size}/20230526/20230526111936865.jpg",
+     "identity": 79,
+     "type": 1,
+     "country": "中国",
+     "birthday": "1962-06-10",
+     "language": "粤语"
+    }
+   }
+  ],
+  "ai_candidates": []
+ },
+ "listgone": {
+  "error_code": 0,
+  "errmsg": "",
+  "data": {},
+  "status": 1
+ },
+ "decode": {
+  "status": 1,
+  "err_code": 0,
+  "errmsg": "",
+  "data": {
+   "list": [
+    {
+     "id": "gcid_3zjy761gz1maz03e",
+     "global_collection_id": "collection_3_1000000002_2005_0",
+     "info": {
+      "listid": 2005,
+      "specialid": 3339907,
+      "source": 1,
+      "list_create_gid": "collection_3_1000000002_2005_0",
+      "list_create_userid": 1000000002,
+      "list_create_listid": 2005,
+      "type": 0,
+      "is_publish": 1,
+      "is_pri": 0,
+      "is_drop": 0,
+      "deleted": 0,
+      "global_collection_id": "collection_3_1000000002_2005_0"
+     }
+    }
+   ]
+  }
+ },
+ "playfree": {
+  "hash_token_query": "time=0&st=0",
+  "extName": "mp3",
+  "classmap": {
+   "attr0": 234881032
+  },
+  "status": 1,
+  "volume": -7.3,
+  "std_hash_time": 212819,
+  "backupUrl": [
+   "http://fsandroid.tx.kugou.com/fake/path.mp3"
+  ],
+  "url": [
+   "http://fsandroid.tx.kugou.com/fake/path.mp3",
+   "http://fsandroid.tx.kugou.com/fake/path.mp3"
+  ],
+  "std_hash": "327cf9b6c2b00496aaace0ab97a59ab2",
+  "volume_peak": 1.8,
+  "input_hash_token_query": "time=0&st=0",
+  "tracker_through": {
+   "identity_block": 0,
+   "free_for_ad": 64,
+   "cpy_grade": 22,
+   "musicpack_advance": 0,
+   "all_quality_free": 0,
+   "cpy_level": 1
+  },
+  "fileSize": 3405625,
+  "fileHead": 100,
+  "auth_through": [],
+  "timeLength": 212,
+  "bitRate": 128000,
+  "priv_status": 1,
+  "hash_token": "87527a996f27ee4797fae93d7f7e16c2",
+  "volume_gain": 0,
+  "q": 0,
+  "fileName": "03DF093FC0E3CEF50A42BD78BE73612A - 140086716585728.wa",
+  "std_hash_token_query": "time=0&st=0",
+  "hash": "327CF9B6C2B00496AAACE0AB97A59AB2",
+  "trans_param": {
+   "union_cover": "http://imge.kugou.com/stdmusic/{size}/20241114/20241114162616462217.jpg",
+   "language": "国语"
+  }
+ },
+ "playvip": {
+  "priv_status": 0,
+  "auth_through": [],
+  "fail_process": [
+   "pkg",
+   "buy"
+  ],
+  "hash_offset": {
+   "start_byte": 0,
+   "end_ms": 60000,
+   "end_byte": 960125,
+   "file_type": 0,
+   "start_ms": 0,
+   "offset_hash": "76C946242DC071421F28E44A724718FE"
+  },
+  "status": 2,
+  "tracker_through": {
+   "identity_block": 0,
+   "cpy_grade": 5,
+   "musicpack_advance": 1,
+   "all_quality_free": 0,
+   "cpy_level": 1
+  },
+  "trans_param": {
+   "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+   "language": "粤语"
+  }
+ },
+ "playtry": {
+  "q": 0,
+  "classmap": {
+   "attr0": 234881032
+  },
+  "status": 1,
+  "volume": -13.1,
+  "backupUrl": [
+   "http://fsandroid.tx.kugou.com/fake/path.mp3"
+  ],
+  "url": [
+   "http://fsandroid.tx.kugou.com/fake/path.mp3",
+   "http://fsandroid.tx.kugou.com/fake/path.mp3"
+  ],
+  "timeLength": 324,
+  "input_hash_token_query": "time=0&st=0",
+  "tracker_through": {
+   "identity_block": 0,
+   "cpy_grade": 5,
+   "musicpack_advance": 1,
+   "all_quality_free": 0,
+   "cpy_level": 1
+  },
+  "extName": "mp3",
+  "fileHead": 0,
+  "auth_through": [],
+  "fileSize": 5198360,
+  "bitRate": 128000,
+  "priv_status": 0,
+  "volume_peak": 0.5,
+  "volume_gain": 0,
+  "hash_offset": {
+   "clip_hash": "E9ECAB15B00E27D04CDAE9BF5ED97003",
+   "start_byte": 0,
+   "end_ms": 60000,
+   "end_byte": 960125,
+   "file_type": 0,
+   "start_ms": 0,
+   "offset_hash": "76C946242DC071421F28E44A724718FE"
+  },
+  "fileName": "海阔天空",
+  "std_hash_token_query": "",
+  "hash": "C41E80A18D1448FA47086372999C7F43",
+  "trans_param": {
+   "union_cover": "http://imge.kugou.com/stdmusic/{size}/20240428/20240428110704635631.jpg",
+   "language": "粤语"
+  }
+ },
+ "playbad": {
+  "quality_degradable": 1,
+  "error_code": 35104,
+  "status": 0,
+  "error": "Hash not found",
+  "trans_param": {}
+ }
+}
