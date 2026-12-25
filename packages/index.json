@@ -208,12 +208,22 @@
       "name": "网易云音乐",
       "description": "测试版。搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-0.1.2.png",
+      "icon": "icons/fyms.netease-0.2.0.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.2.0",
+          "host": ">=1.2",
+          "size": 63874,
+          "urls": [
+            "fyms.netease-0.2.0.fyp"
+          ],
+          "sha256": "5f7edb8d48099f69cf583098fc8fa69df014a1688294de969da39349a3465853",
+          "changelog": "- 可以看 MV，最高 1080P：歌曲、歌手和搜索里都有。要 FYMS 带 MV 功能的版本（插件接口 1.4），并在「音乐源」里选「MV 最高清晰度」；旧版照常听歌。"
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
@@ -378,12 +388,22 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.qqmusic-0.1.5.png",
+      "icon": "icons/fyms.qqmusic-0.2.0.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.2.0",
+          "host": ">=1.2",
+          "size": 128147,
+          "urls": [
+            "fyms.qqmusic-0.2.0.fyp"
+          ],
+          "sha256": "eb7811c4e971149a09bc86bcac2c392c2418961048a7fca7793d4aabd4bb7a1f",
+          "changelog": "- 可以看 MV：歌曲、歌手和搜索里都有。要 FYMS 带 MV 功能的版本（插件接口 1.4），并在「音乐源」里选「MV 最高清晰度」；旧版照常听歌。\n- 登录后查歌曲资料也用账号，服务器在海外时会员标记更准。"
+        },
         {
           "version": "0.1.5",
           "host": ">=1.2",
