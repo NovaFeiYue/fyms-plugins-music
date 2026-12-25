@@ -409,12 +409,22 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.qqmusic-0.2.0.png",
+      "icon": "icons/fyms.qqmusic-0.3.0.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.3.0",
+          "host": ">=1.2",
+          "size": 143208,
+          "urls": [
+            "fyms.qqmusic-0.3.0.fyp"
+          ],
+          "sha256": "e83793e0f304c53b770fbf184a4df5f03c5180649451f584e56abe640925a456",
+          "changelog": "- 可以用手机上的 QQ 音乐 App 扫码登录。要 FYMS 插件接口 1.5；旧版 FYMS 上不显示这一项，其余照常。\n- 多访问一个网站 `mu.y.qq.com`，登录时和它保持一条连接等扫码结果，登录完就断开。\n- 二维码过期后自动换一张（要插件接口 1.5）。\n- 修正微信账号续期时编号可能不准的问题。"
+        },
         {
           "version": "0.2.0",
           "host": ">=1.2",
