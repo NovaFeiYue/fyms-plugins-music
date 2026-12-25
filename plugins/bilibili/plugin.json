@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "fyms.bilibili",
+  "name": "哔哩哔哩音乐",
+  "version": "0.1.0",
+  "description": "听音乐区视频的声音。搜索、热门榜、按 UP 主浏览，导入公开收藏夹、合集和分 P 视频，不用登录",
+  "author": "FYMS",
+  "homepage": "https://www.bilibili.com",
+  "runtime": "js",
+  "engines": { "host": ">=1.3" },
+  "instances": "multiple",
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "bilibili",
+        "label": "哔哩哔哩音乐",
+        "types": ["track", "artist", "playlist", "chart"],
+        "search": ["track", "artist", "playlist"],
+        "browse": [
+          { "node": "home", "label": "推荐" },
+          { "node": "charts", "label": "排行榜" }
+        ],
+        "links": ["bilibili.com", "*.bilibili.com", "b23.tv"],
+        "maxCache": { "audioDays": 0, "imageDays": 30, "catalogHours": 6 }
+      }
+    }
+  ],
+  "permissions": {
+    "http": [
+      { "hosts": ["api.bilibili.com"], "reason": "查询音乐区视频、UP 主、收藏夹、合集和播放地址" },
+      { "hosts": ["b23.tv"], "reason": "读取分享短链接的跳转目标" },
+      { "hosts": ["*.hdslb.com", "*.biliimg.com"], "reason": "读取视频封面和头像" },
+      { "hosts": ["*.bilivideo.com", "*.bilivideo.cn", "*.akamaized.net"], "reason": "播放视频的声音" }
+    ],
+    "store": { "maxMb": 4 }
+  },
+  "limits": {
+    "memoryMb": 128,
+    "buckets": { "default": { "everyMs": 600, "burst": 2 } }
+  },
+  "dataVersion": 1
+}
