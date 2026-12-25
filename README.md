@@ -8,7 +8,7 @@
 | [网易云音乐](./plugins/netease/README.md)（测试版） | 搜索、排行榜、歌单、逐字歌词和播放，也能导入歌单链接。不登录能听免费的歌；服务器在海外时要填中国大陆的代理 |
 | [酷狗音乐](./plugins/kugou/README.md)（测试版） | 搜索、排行榜、歌单、歌手、电台、逐字歌词和播放。不登录能听免费的歌，会员歌只有试听 |
 | [汽水音乐](./plugins/qishui/README.md) | 搜索、排行榜、歌单、逐字歌词和播放。不用登录，也不能登录；热门歌大多只有 30 到 60 秒试听 |
-| [YouTube Music](./plugins/ytmusic/README.md) | 搜索、排行榜、歌手、歌单、电台、歌词和播放。不用登录；能不能播放要看服务器的网络 |
+| [YouTube Music](./plugins/ytmusic/README.md) | 搜索、排行榜、歌手、歌单、电台、歌词和播放。不登录就能用，登录后能用自己的歌单和收藏；能不能播放要看服务器的网络 |
 | [哔哩哔哩音乐](./plugins/bilibili/README.md) | 匿名收听音乐区视频，支持搜索、热门榜和按 UP 主浏览。UP 主的投稿可能列不全。可导入公开收藏夹、合集和分 P 视频 |
 | [Audius](./plugins/audius/README.md) | 独立音乐人的歌：搜索、热门榜、歌单和播放。不用登录，没有地区限制 |
 | [Internet Archive](./plugins/internet-archive/README.md) | 现场录音、网络厂牌和 78 转老唱片，按专辑搜。不用登录，没有地区限制 |

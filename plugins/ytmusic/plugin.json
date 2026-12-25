@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "fyms.ytmusic",
   "name": "YouTube Music",
-  "version": "0.1.2",
-  "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
+  "version": "0.2.0",
+  "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放。不登录就能用，登录后能用自己的歌单和收藏",
   "author": "FYMS",
   "homepage": "https://music.youtube.com",
   "runtime": "js",
@@ -21,17 +21,26 @@
           { "node": "home", "label": "推荐" },
           { "node": "charts", "label": "排行榜" },
           { "node": "playlists", "label": "心情和流派" },
-          { "node": "albums", "label": "新发行" }
+          { "node": "albums", "label": "新发行" },
+          { "node": "my.liked", "label": "我喜欢", "auth": "required" },
+          { "node": "my.playlists", "label": "我的歌单", "auth": "required" },
+          { "node": "my.albums", "label": "收藏的专辑", "auth": "required" },
+          { "node": "my.artists", "label": "关注的歌手", "auth": "required" },
+          { "node": "my.daily", "label": "每日推荐", "auth": "required" },
+          { "node": "my.radio", "label": "猜你喜欢", "auth": "required" }
         ],
+        "auth": { "get": "optional", "children": "optional", "resolve": "optional" },
+        "write": ["favorite.track", "favorite.album", "favorite.artist", "favorite.playlist"],
         "lyrics": { "timing": ["none", "line"], "roles": ["original"] },
         "links": ["music.youtube.com", "www.youtube.com", "m.youtube.com", "youtube.com", "youtu.be"],
         "maxCache": { "audioDays": 30, "imageDays": 90, "lyricsDays": 90, "catalogHours": 24 }
       }
-    }
+    },
+    { "type": "account", "api": 1, "options": { "label": "YouTube Music 账号", "scopes": ["site"], "required": false } }
   ],
   "permissions": {
     "http": [
-      { "hosts": ["music.youtube.com", "www.youtube.com"], "reason": "搜索、浏览、取歌词和播放地址" },
+      { "hosts": ["music.youtube.com", "www.youtube.com"], "reason": "搜索、浏览、取歌词和播放地址，登录账号" },
       { "hosts": ["*.googlevideo.com"], "reason": "取歌曲文件" },
       { "hosts": ["*.googleusercontent.com", "*.ggpht.com", "i.ytimg.com"], "reason": "取封面和歌手头像" }
     ],
@@ -41,7 +50,10 @@
     "memoryMb": 128,
     "buckets": {
       "default": { "everyMs": 250, "burst": 8 },
-      "play": { "everyMs": 500, "burst": 6 }
+      "play": { "everyMs": 500, "burst": 6 },
+      "login": { "everyMs": 500, "burst": 6 },
+      "write": { "everyMs": 400, "burst": 5 },
+      "solver": { "everyMs": 100, "burst": 10 }
     }
   },
   "settings": [
@@ -53,7 +65,12 @@
         { "value": "TW", "label": "台湾" }, { "value": "HK", "label": "香港" }, { "value": "SG", "label": "新加坡" }, { "value": "MY", "label": "马来西亚" },
         { "value": "GB", "label": "英国" }, { "value": "DE", "label": "德国" }
       ]
-    }
+    },
+    {
+      "key": "solver", "type": "url", "label": "解算服务", "placeholder": "http://192.168.1.10:8001",
+      "help": "只有要听 Premium 会员的 256k 时才填，还要用「粘贴 Cookie」登录。装法见说明。填内网地址时要打开「允许访问内网」。它收不到 Cookie 和歌名。不填就是普通音质"
+    },
+    { "key": "solver_token", "type": "secret", "label": "解算服务的密码", "help": "没有设就不填", "advanced": true }
   ],
   "dataVersion": 1
 }
