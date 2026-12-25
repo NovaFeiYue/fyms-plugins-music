@@ -464,6 +464,12 @@ function durationOf(song) {
   return found < 10000 ? found * SECOND : found
 }
 
+// suffixOf 是搜索结果里单独写的那段说明，多半自己带着括号，去掉；歌名里已经有的不重复写。
+function suffixOf(song, title) {
+  const suffix = plain(song.Suffix), inner = (/^[(（]([^()（）]+)[)）]$/.exec(suffix) || [])[1]
+  return title.includes(inner || suffix) ? '' : inner || suffix
+}
+
 // track 换一首歌。more 里 rights 为 false 表示这个接口写的权限不准，不要。
 function track(song, extra, rights = true) {
   if (!song) return null
@@ -481,7 +487,7 @@ function track(song, extra, rights = true) {
   const cover = picture(album.cover, album.sizable_cover, song.album_sizable_cover, song.cover, song.sizable_cover, song.Image, trans.union_cover)
   const albumId = text(first(album.album_id, album.id, base.album_id, song.AlbumID)), albumTitle = plain(first(album.album_name, album.name, base.album_name, song.AlbumName))
   return compact(Object.assign({
-    ref: { type: 'track', id }, title, version: version || plain(song.Suffix), artists: credits(song, first(base.author_name, song.SingerName) || joined[1]),
+    ref: { type: 'track', id }, title, version: version || suffixOf(song, title), artists: credits(song, first(base.author_name, song.SingerName) || joined[1]),
     album: albumTitle ? compact({ id: albumId, title: albumTitle, cover }) : undefined, cover,
     durationMs: durationOf(song) || undefined, trackNo: int(more.sort) || undefined, discNo: int(more.sort) ? int(more.disc) || 1 : undefined,
     releaseDate: dateOf(first(base.publish_date, song.publish_date, album.publish_date, song.PublishDate)), language: languageCode(trans.language || base.language || song.language),
