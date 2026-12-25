@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "fyms.netease",
+  "name": "网易云音乐",
+  "version": "0.1.0",
+  "description": "测试版。搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
+  "author": "FYMS",
+  "homepage": "https://music.163.com",
+  "runtime": "js",
+  "engines": { "host": ">=1.2" },
+  "instances": "multiple",
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "netease",
+        "label": "网易云音乐",
+        "types": ["track", "album", "artist", "playlist", "chart"],
+        "search": ["track", "album", "artist", "playlist", "lyric"],
+        "browse": [
+          { "node": "home", "label": "推荐" },
+          { "node": "charts", "label": "排行榜" },
+          { "node": "playlists", "label": "歌单广场" },
+          { "node": "artists", "label": "歌手" },
+          { "node": "albums", "label": "新碟" },
+          { "node": "tracks", "label": "新歌" },
+          { "node": "my.daily", "label": "每日推荐", "auth": "required" },
+          { "node": "my.radio", "label": "私人漫游", "auth": "required" },
+          { "node": "my.liked", "label": "我喜欢", "auth": "required" },
+          { "node": "my.playlists", "label": "账号里的歌单", "auth": "required" },
+          { "node": "my.albums", "label": "收藏的专辑", "auth": "required" },
+          { "node": "my.artists", "label": "关注的歌手", "auth": "required" }
+        ],
+        "auth": { "resolve": "optional", "get": "optional", "children": "optional" },
+        "write": [
+          "favorite.track", "favorite.album", "favorite.artist", "favorite.playlist",
+          "playlist.create", "playlist.delete", "playlist.add", "playlist.remove"
+        ],
+        "lyrics": { "timing": ["line", "word"], "roles": ["original", "translation", "romanization"] },
+        "links": ["music.163.com", "*.music.163.com", "163cn.tv"],
+        "maxCache": { "audioDays": 30, "imageDays": 90, "lyricsDays": 90, "catalogHours": 24 }
+      }
+    },
+    { "type": "account", "api": 1, "options": { "label": "网易云音乐账号", "scopes": ["site"], "required": false } }
+  ],
+  "permissions": {
+    "http": [
+      { "hosts": ["interface.music.163.com", "music.163.com", "*.music.163.com"], "reason": "查询歌曲、歌单和歌词，登录账号" },
+      { "hosts": ["*.music.126.net"], "reason": "取歌曲文件、封面和头像" },
+      { "hosts": ["163cn.tv"], "reason": "打开分享出来的短链接" }
+    ],
+    "store": { "maxMb": 2 }
+  },
+  "limits": {
+    "memoryMb": 128,
+    "buckets": {
+      "default": { "everyMs": 250, "burst": 8 },
+      "play": { "everyMs": 250, "burst": 8 },
+      "login": { "everyMs": 500, "burst": 5 },
+      "write": { "everyMs": 1000, "burst": 3 }
+    }
+  },
+  "settings": [],
+  "dataVersion": 1
+}

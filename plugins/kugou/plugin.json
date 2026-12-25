@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "fyms.kugou",
+  "name": "酷狗音乐",
+  "version": "0.1.0",
+  "description": "测试版。搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
+  "author": "FYMS",
+  "homepage": "https://www.kugou.com",
+  "runtime": "js",
+  "engines": { "host": ">=1.2" },
+  "instances": "multiple",
+  "provides": [
+    {
+      "type": "music", "api": 1,
+      "options": {
+        "stableKey": "kugou",
+        "label": "酷狗音乐",
+        "types": ["track", "album", "artist", "playlist", "chart", "radio"],
+        "search": ["track", "album", "artist", "playlist", "lyric"],
+        "browse": [
+          { "node": "home", "label": "推荐" },
+          { "node": "charts", "label": "排行榜" },
+          { "node": "playlists", "label": "歌单广场" },
+          { "node": "artists", "label": "歌手" },
+          { "node": "albums", "label": "新碟" },
+          { "node": "tracks", "label": "新歌" },
+          { "node": "radios", "label": "电台" },
+          { "node": "my.liked", "label": "我喜欢", "auth": "required" },
+          { "node": "my.playlists", "label": "账号里的歌单", "auth": "required" },
+          { "node": "my.artists", "label": "关注的歌手", "auth": "required" },
+          { "node": "my.daily", "label": "每日推荐", "auth": "required" }
+        ],
+        "auth": { "resolve": "optional" },
+        "write": [
+          "favorite.track", "favorite.artist", "favorite.playlist",
+          "playlist.create", "playlist.delete", "playlist.add", "playlist.remove"
+        ],
+        "lyrics": { "timing": ["line", "word"], "roles": ["original", "translation", "romanization"] },
+        "links": ["kugou.com", "*.kugou.com"],
+        "maxCache": { "audioDays": 30, "imageDays": 90, "lyricsDays": 90, "catalogHours": 24 }
+      }
+    },
+    { "type": "account", "api": 1, "options": { "label": "酷狗音乐账号", "scopes": ["site"], "required": false } }
+  ],
+  "permissions": {
+    "http": [
+      { "hosts": ["kugou.com", "*.kugou.com"], "reason": "查询歌曲、歌单和歌词，取歌曲文件和封面，扫码登录" },
+      { "hosts": ["*.kgimg.com"], "reason": "取专辑和歌单封面、歌手头像" }
+    ],
+    "store": { "maxMb": 5 }
+  },
+  "limits": {
+    "memoryMb": 128,
+    "buckets": {
+      "default": { "everyMs": 200, "burst": 10 },
+      "search": { "everyMs": 400, "burst": 6 },
+      "play": { "everyMs": 300, "burst": 8 },
+      "login": { "everyMs": 500, "burst": 5 },
+      "write": { "everyMs": 1000, "burst": 3 }
+    }
+  },
+  "settings": [],
+  "dataVersion": 1
+}

@@ -5,15 +5,17 @@
 | 插件 | 用途 |
 | --- | --- |
 | [QQ 音乐](./plugins/qqmusic/README.md) | 搜索、排行榜、歌单、歌手、逐字歌词和播放。要登录你自己的账号 |
+| [网易云音乐](./plugins/netease/README.md)（测试版） | 搜索、排行榜、歌单、逐字歌词和播放，也能导入歌单链接。不登录能听免费的歌；服务器在海外时要填中国大陆的代理 |
+| [酷狗音乐](./plugins/kugou/README.md)（测试版） | 搜索、排行榜、歌单、歌手、电台、逐字歌词和播放。不登录能听免费的歌，会员歌只有试听 |
 | [汽水音乐](./plugins/qishui/README.md) | 搜索、排行榜、歌单、逐字歌词和播放。不用登录，也不能登录；热门歌大多只有 30 到 60 秒试听 |
 | [YouTube Music](./plugins/ytmusic/README.md) | 搜索、排行榜、歌手、歌单、电台、歌词和播放。不用登录；能不能播放要看服务器的网络 |
 | [Audius](./plugins/audius/README.md) | 独立音乐人的歌：搜索、热门榜、歌单和播放。不用登录，没有地区限制 |
 | [Internet Archive](./plugins/internet-archive/README.md) | 现场录音、网络厂牌和 78 转老唱片，按专辑搜。不用登录，没有地区限制 |
 | [LRCLIB 歌词](./plugins/lrclib/README.md) | 给没有歌词的歌补歌词，有的带逐字时间。不用登录 |
 | [国外歌单导入](./plugins/playlist-link/README.md) | 粘贴 Spotify、Apple Music、Deezer 的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录 |
-| [网易云歌单导入](./plugins/netease-link/README.md) | 粘贴网易云音乐的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录，也不从网易云播放 |
+| [网易云歌单导入](./plugins/netease-link/README.md) | 粘贴网易云音乐的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录，也不从网易云播放。装了「网易云音乐」就不用它，请只留一个 |
 
-> 这些插件都不是官方出品，与腾讯音乐、抖音集团、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
+> 这些插件都不是官方出品，与腾讯音乐（QQ 音乐、酷狗音乐）、抖音集团、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
 
 ## 需要什么
 
@@ -49,6 +51,16 @@
 
 能放什么音质，由你的账号有没有会员决定。更多说明见 [QQ 音乐插件的说明](./plugins/qqmusic/README.md)。
 
+## 网易云音乐和酷狗音乐（测试版）
+
+搜索、排行榜、歌单、歌词，和不登录时放免费的歌，都用真实接口测过。**登录、会员歌和无损还没有用真实会员账号测过**，可能要改几处才好用。
+
+- 装上就能用。要登录时，打开「系统 → 插件」里的对应插件，在「设置」里点「登录」，用手机 App 扫码。
+- **网易云音乐**：服务器在海外时，大部分歌因为地区放不了。在同一页的「代理」里填一个中国大陆的代理，再点「测试连接」看还有多少首放不了。
+- **酷狗音乐**：服务器在海外也能放免费的歌。
+
+更多说明见[网易云音乐](./plugins/netease/README.md)和[酷狗音乐](./plugins/kugou/README.md)各自的说明。
+
 ## YouTube Music 放不了歌
 
 YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是放不了。装好后先在插件的设置里点「测试连接」，被拦时给这份配置设一个代理。详细的见[它的说明](./plugins/ytmusic/README.md)。
@@ -58,7 +70,7 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 1. 先装好对应的导入插件，再在网易云音乐、Spotify、Apple Music 或 Deezer 里分享歌单，复制链接。
 2. 在 FYMS 的「音乐 → 歌单」里点「导入链接」，粘贴。
 
-要先有别的音乐来源，例如 QQ 音乐、YouTube Music 插件或本地歌曲，否则找不到歌。Spotify 的歌单只读得到前 100 首。
+装了「网易云音乐」的，网易云的歌直接从网易云播放。其他的要先有别的音乐来源，例如 QQ 音乐、YouTube Music 插件或本地歌曲，否则找不到歌。Spotify 的歌单只读得到前 100 首。
 
 ## 用不了时
 
@@ -77,4 +89,4 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 
 ## 许可证
 
-[MIT](./LICENSE)。用到的常量和参考的项目，见各插件的来源说明：[QQ 音乐](./plugins/qqmusic/NOTICE.md)、[汽水音乐](./plugins/qishui/NOTICE.md)、[YouTube Music](./plugins/ytmusic/NOTICE.md)。
+[MIT](./LICENSE)。用到的常量和参考的项目，见各插件的来源说明：[QQ 音乐](./plugins/qqmusic/NOTICE.md)、[网易云音乐](./plugins/netease/NOTICE.md)、[酷狗音乐](./plugins/kugou/NOTICE.md)、[汽水音乐](./plugins/qishui/NOTICE.md)、[YouTube Music](./plugins/ytmusic/NOTICE.md)。
