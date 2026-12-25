@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "fyms.qishui",
   "name": "汽水音乐",
-  "version": "0.1.2",
-  "description": "搜索、榜单、歌单、逐字歌词，不用登录就能放免费的歌",
+  "version": "0.2.0",
+  "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录是测试版，会员歌按账号的权限放",
   "author": "FYMS",
   "homepage": "https://www.qishui.com",
   "runtime": "js",
@@ -20,17 +20,24 @@
         "browse": [
           { "node": "home", "label": "推荐" },
           { "node": "charts", "label": "排行榜" },
-          { "node": "playlists", "label": "歌单广场" }
+          { "node": "playlists", "label": "歌单广场" },
+          { "node": "my.liked", "label": "我喜欢", "auth": "required" },
+          { "node": "my.playlists", "label": "账号里的歌单", "auth": "required" },
+          { "node": "my.albums", "label": "收藏的专辑", "auth": "required" },
+          { "node": "my.artists", "label": "关注的歌手", "auth": "required" }
         ],
+        "auth": { "resolve": "optional", "get": "optional", "children": "optional" },
+        "write": ["favorite.track", "favorite.album", "favorite.artist", "favorite.playlist"],
         "lyrics": { "timing": ["line", "word"], "roles": ["original", "translation"] },
         "links": ["qishui.com", "www.qishui.com", "music.douyin.com", "qishui.douyin.com"],
         "maxCache": { "audioDays": 30, "imageDays": 90, "lyricsDays": 90, "catalogHours": 24 }
       }
-    }
+    },
+    { "type": "account", "api": 1, "options": { "label": "汽水音乐账号", "scopes": ["site"], "required": false } }
   ],
   "permissions": {
     "http": [
-      { "hosts": ["api.qishui.com", "open.douyin.com"], "reason": "查询歌曲、歌单、歌词和搜索" },
+      { "hosts": ["api.qishui.com", "open.douyin.com"], "reason": "查询歌曲、歌单、歌词和搜索，登录账号" },
       { "hosts": ["*.douyinvod.com"], "reason": "取歌曲文件" },
       { "hosts": ["*.douyinpic.com"], "reason": "取封面和歌手头像" },
       { "hosts": ["qishui.com", "www.qishui.com", "music.douyin.com", "qishui.douyin.com"], "reason": "打开分享链接" }
@@ -41,7 +48,9 @@
     "memoryMb": 128,
     "buckets": {
       "default": { "everyMs": 250, "burst": 8 },
-      "search": { "everyMs": 700, "burst": 2 }
+      "search": { "everyMs": 700, "burst": 2 },
+      "login": { "everyMs": 500, "burst": 5 },
+      "write": { "everyMs": 1000, "burst": 3 }
     }
   },
   "settings": [],

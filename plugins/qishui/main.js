@@ -213,12 +213,19 @@ function methodsOf(table) { return Object.fromEntries(Object.entries(table).map(
 // ---- 接口 ----
 //
 // 三种身份：搜索用车机的开放接口，歌曲和播放地址用分享网页的接口，专辑、歌手、歌单用手机和电脑客户端的接口。
-// 都不用登录，也不用签名。
+// 都不用签名。登录是可选的：登录信息只在读账号内容、取播放地址和改收藏时带上，只发给 api.qishui.com。
 
 const API = 'https://api.qishui.com/luna/', SEARCH_API = 'https://open.douyin.com/api/luna/v1/platform/search/'
 const WEB_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const NAME = '汽水音乐', LIMITED = '汽水音乐暂时不回应这类请求，稍后会自动恢复'
 const GONE = 1000005, LOGIN_NEEDED = 1000016
+const EXPIRED = '汽水音乐的登录失效了，请重新登录'
+
+// signedIn 是登录信息：{ cookies: { 名字: 值 }, uid, expiresAt?, refreshAfter }，没有登录时是 null。
+// usedAccount 记下这次有没有带着它去问：带过的，结果只能给这个账号用。
+// renewed 是对方在平常的回答里换了登录信息，要交回给 FYMS 存下来。
+let signedIn = null, usedAccount = false, renewed = false
+function cookieLine(cookies) { return Object.keys(cookies).map(name => name + '=' + cookies[name]).join('; ') }
 
 const APP_HEADERS = {
   'User-Agent': 'com.luna.music/100221030 (Linux; U; Android 15; zh_CN_#Hans; AOSP on Intel Platform; Build/SQ1A.220205.002;tt-ok/3.12.13.19)',
@@ -242,35 +249,59 @@ function carQuery() {
     luna_sdk_version_code: 101033, sdk_version_name: '1.1.33', sdk_channel: 'byd', device_platform: 'android', _timestamp: Math.floor(Date.now() / SECOND), _nonce: Math.floor(Math.random() * 65535),
   }
 }
-// device 是编出来的设备编号，每份配置固定，配置之间不同。
+// device 是设备编号，每份配置固定，配置之间不同。登录过的用登记来的，没登录过的是编出来的。
 function device() {
+  const own = store.get('device')
+  if (own && own.device && own.install) return own
   const digits = (seed, length) => '1' + BigInt('0x' + crypto.md5(seed + ' ' + text(call.instanceId))).toString().slice(0, length - 1)
   return { device: digits('device', 16), install: digits('install', 15) }
 }
 
-function web(path, values) { return ask(API + path + '?' + form(values), { headers: { 'User-Agent': WEB_AGENT, Accept: 'application/json' } }) }
+function web(path, values, options) { return ask(API + path + '?' + form(values), Object.assign({ headers: { 'User-Agent': WEB_AGENT, Accept: 'application/json' } }, options)) }
 function app(path, values, body) { return ask(API + path + (values ? '?' + form(values) : ''), { headers: APP_HEADERS, body }) }
-function pc(path, body) { return ask(API + path + '?' + form(pcQuery()), { headers: PC_HEADERS, body }) }
+// pc 的 options：account 带上登录信息，query 是另外的参数，bucket 是用哪个限速桶。
+function pc(path, body, options = {}) { return ask(API + path + '?' + form(Object.assign(pcQuery(), options.query)), Object.assign({ headers: PC_HEADERS, body }, options)) }
 function car(path, body) { return ask(SEARCH_API + path + '?' + form(carQuery()), { headers: CAR_HEADERS, body, bucket: 'search' }) }
 
 // ask 发一次请求，返回解析好的内容。搜索和榜单一次有 400 KB 左右，不要在解析前对整段文字做替换：
 // 几个调用同时进行时会超过内存上限。偶尔会成功却什么都没有，再试一次。
-function ask(address, { headers, body, bucket = 'default' }) {
-  checkCooling(bucket, LIMITED)
+function ask(address, { headers, body, bucket = 'default', account = false, maxMs = 10 * SECOND }) {
+  const known = account && !!signedIn, lane = known ? 'account:' + bucket : bucket // 账号被限制时，不带账号的照常
+  checkCooling(lane, LIMITED)
+  if (known) {
+    usedAccount = true
+    headers = Object.assign({}, headers, { Cookie: cookieLine(signedIn.cookies) })
+  }
   let response
   for (let i = 0; i < 2; i++) {
-    response = http.fetch(address, Object.assign({ headers, bucket, timeoutMs: timeout(10 * SECOND, NAME) }, body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) }))
+    response = http.fetch(address, Object.assign({ headers, bucket, timeoutMs: timeout(maxMs, NAME) }, body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) }))
     if (response.status !== 200 || text(response.body)) break
   }
-  if (response.status === 429 || response.status === 403) throw coolDown(bucket, LIMITED)
+  if (response.status === 429 || response.status === 403) throw coolDown(lane, LIMITED)
+  if (known && wantsCheck(response)) throw coolDown(lane, '汽水音乐要求人工验证，这里做不了。过一会儿再试，一直这样就重新登录')
   const answer = response.status === 200 ? parseJSON(response.body) : undefined
   if (!answer || typeof answer !== 'object') throw fail('unavailable', '汽水音乐返回了看不懂的内容（状态码 ' + response.status + '）')
   const code = int(answer.status_code || answer.err_no)
   if (code === GONE) throw fail('not_found', '汽水音乐里已经没有这一项了')
-  if (code === LOGIN_NEEDED) throw fail('unsupported', '这项内容要登录才能看，这个插件还不能登录')
-  if (code) throw fail('unavailable', '汽水音乐没有正常回答（代码 ' + code + '）')
+  if (known && !code) adopt(response)
+  if (code === LOGIN_NEEDED) throw known ? fail('auth_expired', EXPIRED) : fail('auth_required', '这项内容要登录汽水音乐才能看')
+  if (code) {
+    const reason = plain((answer.status_info || {}).status_msg).slice(0, 60)
+    throw fail('unavailable', '汽水音乐没有正常回答（代码 ' + code + (reason ? '，' + reason : '') + '）', { upstream: code })
+  }
   return answer
 }
+
+// adopt 换上回答里给的新登录信息。只看要紧的两个，别的 Cookie 每次都可能变，不管。
+function adopt(response) {
+  const got = response.cookies || {}, own = signedIn.cookies
+  if (!['sessionid', 'sid_guard'].some(name => text(got[name]) && text(got[name]) !== own[name])) return
+  signedIn = Object.assign({}, signedIn, { cookies: merged(Object.assign({}, own), response) })
+  renewed = true
+}
+
+// wantsCheck：对方要人做滑块、短信这类验证。不代做，由调用的地方说明怎么办。
+function wantsCheck(response) { return Object.keys(response.headers || {}).some(name => /^(?:bdturing-verify|x-tt-verify-passport-decision)$/i.test(name) && text(response.headers[name])) }
 
 // idOf：编号有 19 位，超过 JavaScript 能精确表示的整数。我们用到的都写成文字；万一有一天没加引号，
 // 数字已经变样了，宁可不要，也不能认错歌。
@@ -440,15 +471,28 @@ function get(q) {
 }
 
 // askTrack 一次拿到歌曲资料、歌词和播放地址。
-function askTrack(ref) {
-  const answer = web('h5/track_v2', { track_id: wantID(ref), device_platform: 'web' })
+function askTrack(ref, account) {
+  const answer = web('h5/track_v2', { track_id: wantID(ref), device_platform: 'web' }, { account })
   if (!answer.track || !answer.track.id) throw fail('unavailable', '汽水音乐没有给出这首歌的内容')
   return answer
 }
-function askPlaylist(ref, cursor, count) {
-  const answer = pc('playlist/detail', { playlist_id: wantID(ref), cursor, count })
-  if (!answer.playlist) throw fail('unavailable', '汽水音乐没有给出这张歌单的内容')
-  return answer
+// askPlaylist 先不带登录信息问，公开的歌单大家共用一份结果。读不到、又登录了的，再带上问一次：可能是自己的私密歌单。
+// mine 是已经知道是自己的，直接带上。
+function askPlaylist(ref, cursor, count, mine) {
+  const body = { playlist_id: wantID(ref), cursor, count }
+  const read = account => {
+    const answer = pc('playlist/detail', body, { account })
+    if (!answer.playlist) throw fail('unavailable', '汽水音乐没有给出这张歌单的内容')
+    return answer
+  }
+  if (!signedIn || mine) return read(!!mine)
+  try {
+    const answer = read(false)
+    if (Array.isArray(answer.media_resources)) return answer
+  } catch (e) {
+    if (e.code === 'rate_limited') throw e
+  }
+  return read(true)
 }
 function askChart(ref) {
   const answer = pc('charts/' + wantID(ref))
@@ -513,8 +557,10 @@ const PLAYLIST_PAGE = 40
 function playlistTracks(ref, q) {
   const cursor = startAt(q)
   const answer = askPlaylist(ref, cursor, clamp(q.limit, 1, PLAYLIST_PAGE))
-  const songs = rowsIn(answer, 'media_resources').filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track))
-  return { items: tracks(songs), next: more(answer, cursor) }
+  return { items: songsIn(answer), next: more(answer, cursor) }
+}
+function songsIn(answer) {
+  return tracks(rowsIn(answer, 'media_resources').filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track)))
 }
 
 function chartTracks(ref) {
@@ -524,7 +570,7 @@ function chartTracks(ref) {
 
 // ---- 浏览入口 ----
 
-const NODES = { home, charts, playlists: playlistSquare }
+const NODES = { home, charts, playlists: playlistSquare, 'my.liked': myLiked, 'my.playlists': myPlaylists, 'my.albums': myAlbums, 'my.artists': myArtists }
 function browse(q) {
   const read = Object.prototype.hasOwnProperty.call(NODES, q.node) && NODES[q.node]
   if (!read) throw fail('unsupported', '没有这个入口')
@@ -570,10 +616,91 @@ function playlistSquare(q) {
   return { items, next: items.length && answer.has_more && page + 1 < SQUARE_PAGES ? String(page + 1) : undefined }
 }
 
+// ---- 账号自己的内容 ----
+
+const MINE = { account: true }
+const LIKED = 1 // 歌单的 type：1 是「我喜欢的音乐」，2 是自己建的。只按它认，不看名字
+
+function needLogin() { if (!signedIn) throw fail('auth_required', '要先登录汽水音乐') }
+
+// rowsOf 读账号里的一页列表。上游在一项都没有时常常连这个字段也不给，写明还有内容的才算没读到。
+function rowsOf(answer, field) {
+  if (answer[field] === undefined && !answer.has_more && !int(answer.total_num)) return []
+  return rowsIn(answer, field)
+}
+
+const LIST_PAGE = 50
+function ownLists(cursor) {
+  const answer = pc('pc/me/playlist', undefined, Object.assign({ query: { cursor, count: LIST_PAGE } }, MINE))
+  return { rows: rowsOf(answer, 'playlists'), next: more(answer, cursor) }
+}
+
+// likedList 找到「我喜欢的音乐」这张歌单。
+function likedList() {
+  for (let cursor = '0', i = 0; cursor && i < 6; i++) {
+    const page = ownLists(cursor), row = page.rows.find(one => int(one.type) === LIKED && idOf(one.id))
+    if (row) return { id: row.id, total: int(row.count_tracks) || undefined }
+    cursor = page.next
+  }
+  throw fail('unavailable', '账号的歌单里没有找到「我喜欢的音乐」')
+}
+
+// myLiked 的游标是「歌单编号:位置」，翻页时不用再找一遍。
+function myLiked(q) {
+  needLogin()
+  const [, known, at] = /^(\d+):(\d+)$/.exec(text(q.cursor)) || []
+  const liked = known ? { id: known } : likedList(), cursor = at || '0'
+  const answer = askPlaylist(liked, cursor, clamp(q.limit, 1, PLAYLIST_PAGE), true), next = more(answer, cursor)
+  return { items: songsIn(answer), next: next && liked.id + ':' + next, total: liked.total }
+}
+
+// savedPage 读收藏的歌单或专辑。kind 是 playlist 或 album，上游把它们混在一个列表里。
+function savedPage(kind, cursor) {
+  const answer = pc('pc/me/collection/mixed', undefined, Object.assign({ query: { cursor, count: LIST_PAGE, item_types: kind } }, MINE))
+  const rows = rowsOf(answer, 'mixed_collections')
+  const inside = row => row && (row[kind] || row.entity && row.entity[kind] || row.item && row.item[kind])
+  if (rows.length && !rows.some(row => row && (row.item_type || row.type || inside(row)))) throw fail('unavailable', '读到了收藏，但是看不懂（里面有：' + names(rows[0]) + '）')
+  return { rows: rows.map(inside).filter(Boolean), next: more(answer, cursor) }
+}
+
+// names 列出一项里有哪些字段，用在错误说明里。只有名字，没有内容。
+function names(value) { return Object.keys(value || {}).slice(0, 12).join('、') || '什么都没有' }
+
+// myPlaylists 先列自己建的，再列收藏的。游标是「own:位置」或「saved:位置」。「我喜欢」另有入口，不放在这里。
+function myPlaylists(q) {
+  needLogin()
+  const [, part, at] = /^(own|saved):(\d+)$/.exec(text(q.cursor)) || [0, 'own', '0']
+  if (part === 'own') {
+    const page = ownLists(at)
+    return { items: page.rows.filter(row => int(row.type) !== LIKED).map(playlist).filter(Boolean), next: page.next ? 'own:' + page.next : 'saved:0' }
+  }
+  const page = savedPage('playlist', at)
+  return { items: page.rows.filter(row => !ownedByMe(row)).map(playlist).filter(Boolean), next: page.next && 'saved:' + page.next }
+}
+function ownedByMe(row) { return !!signedIn.uid && text(row.owner && row.owner.id) === signedIn.uid }
+
+function myAlbums(q) {
+  needLogin()
+  const page = savedPage('album', startAt(q))
+  return { items: page.rows.map(album).filter(Boolean), next: page.next }
+}
+
+function artistPage(cursor) {
+  const answer = pc('me/collection/artist', undefined, Object.assign({ query: { cursor, count: LIST_PAGE } }, MINE))
+  return { rows: rowsOf(answer, 'artists'), next: more(answer, cursor) }
+}
+function myArtists(q) {
+  needLogin()
+  const page = artistPage(startAt(q))
+  return { items: page.rows.map(artist).filter(Boolean), next: page.next }
+}
+
 // ---- 播放地址和歌词 ----
 
-// 分享网页的接口最高给到 256k 的 AAC。无损在别的接口里，是加密的，不取。
+// 不登录时，分享网页的接口最高给到 256k 的 AAC。会员能不能多拿到无损，看它给不给普通格式的：加密的一律不取。
+const FLAC = /flac/i, AAC = /aac/i
 const QUALITIES = [
+  { key: 'flac_hires', tier: 'hires', label: 'Hi-Res FLAC', name: 'hi_res', codec: FLAC }, { key: 'flac', tier: 'lossless', label: '无损 FLAC', name: 'lossless', codec: FLAC },
   { key: 'aac_256', tier: 'high', label: 'AAC 256k', name: 'highest' }, { key: 'aac_128', tier: 'standard', label: 'AAC 128k', name: 'higher' },
   { key: 'aac_64', tier: 'low', label: 'AAC 64k', name: 'medium' },
 ]
@@ -583,16 +710,15 @@ const SHORTER = 3 * SECOND // 文件比歌短这么多就是试听
 function resolve(q) {
   const ref = q.ref || {}
   if (ref.type !== 'track') throw fail('unsupported', '只能播放歌曲')
-  const answer = askTrack(ref), song = answer.track, player = answer.track_player || {}
-  const model = typeof player.video_model === 'string' ? parseJSON(player.video_model) || {} : player.video_model || {}
-  const length = Math.round(Number(model.video_duration) * SECOND) || 0, whole = int(song.duration)
-  const files = filesOf(model), expiresAt = int(player.expire_at || answer.expire_at) * SECOND || Date.now() + HOUR
+  const { answer, song, player, length, whole, files, sealed, clipped, refused } = askPlayer(ref)
+  const expiresAt = int(player.expire_at || answer.expire_at) * SECOND || Date.now() + HOUR
   const excluded = list(q.exclude).map(text), limit = Math.max(TIER_ORDER.indexOf(text(q.tier)), 0)
-  if (!files.length) return { variants: [], available: [], denied: deniedReason(song) }
-  if (length && whole && length < whole - SHORTER) {
+  if (!files.length) return { variants: [], available: [], denied: deniedReason(song, sealed, refused) }
+  if (clipped) {
+    const denied = deniedReason(song, sealed, refused) // 先看登录还有没有效：失效时要抛出去，续上以后再来
     const best = files[0], begin = int(song.preview && song.preview.start)
     const variants = excluded.includes(PREVIEW_KEY) ? [] : [Object.assign(variant(best, length, expiresAt), { key: PREVIEW_KEY, label: '试听片段', preview: { startMs: begin, durationMs: length }, cache: undefined })]
-    return { variants, available: [], denied: deniedReason(song) }
+    return { variants, available: [], denied }
   }
   const usable = files.filter(file => !excluded.includes(file.quality.key))
   let wanted = usable.filter(file => TIER_ORDER.indexOf(file.quality.tier) <= limit)
@@ -602,28 +728,87 @@ function resolve(q) {
   return result
 }
 
-// filesOf 从好到差排好，只留普通格式的。
-function filesOf(model) {
-  const rows = list(model.video_list)
-  return QUALITIES.map(quality => {
-    const row = rows.find(one => one.video_meta && one.video_meta.quality === quality.name)
-    if (!row || row.encrypt || row.encrypt_info && row.encrypt_info.encrypt) return null
-    const { vtype, codec_type: codec, size, bitrate, real_bitrate: real } = row.video_meta
-    const address = [row.main_url, row.backup_url].map(text).find(value => /^https?:\/\//.test(value))
-    if (!address || !/^(?:m4a|mp4)$/.test(text(vtype)) || !/aac/i.test(text(codec))) return null
-    return { quality, address: https(address), size: int(size), bitrate: int(real || bitrate) }
-  }).filter(Boolean)
+// askPlayer 取一首歌的播放信息。带着账号被限制时，这一次不带账号取，免费的歌照常放，refused 是当时的说明。
+function askPlayer(ref) {
+  let got, refused = ''
+  try { got = playerOf(askTrack(ref, true)) } catch (e) {
+    if (!signedIn || e.code !== 'rate_limited') throw e
+    refused = e.message
+    got = playerOf(askTrack(ref, false))
+  }
+  if (got.clipped) return Object.assign(got, { refused })
+  const kept = [], sealed = got.sealed.slice(), unread = []
+  for (const file of got.files) {
+    const plain = file.quality.codec ? isPlainFlac(ref.id, file) : true
+    if (plain) kept.push(file)
+    else (plain === false ? sealed : unread).push(file.quality.label)
+  }
+  return Object.assign(got, { refused, files: kept, sealed, unread })
 }
 
-function variant({ quality, address, size, bitrate }, durationMs, expiresAt) {
-  return {
-    key: quality.key, tier: quality.tier, label: quality.label, url: address, expiresAt, delivery: { direct: false },
-    media: compact({ container: 'mp4', codec: 'aac', bitrate: bitrate || undefined, channels: 2, size: size || undefined, durationMs: durationMs || undefined }), cache: AUDIO_CACHE,
+// isPlainFlac 读文件开头，确认真的是普通 FLAC：上游可能没写明加密，内容却是加密的。看过的记一个月。
+// 没读到时返回 undefined：这一次先给低一档的，也不记，下次再看。
+function isPlainFlac(id, file) {
+  const key = 'flac:' + id + ':' + file.quality.key, seen = store.get(key)
+  if (seen !== null && seen !== undefined) return !!seen.plain
+  try {
+    const { body } = http.fetch(file.address, { headers: { Range: 'bytes=0-16383' }, encoding: 'bytes', timeoutMs: timeout(3.5 * SECOND, NAME) })
+    const head = Array.from(body.subarray(0, 16384), one => String.fromCharCode(one)).join('')
+    if (head.length < 100) return undefined
+    const plain = head.includes('fLaC') && !/enca|sinf|pssh/.test(head)
+    store.set(key, { plain }, 30 * DAY / SECOND)
+    return plain
+  } catch (e) {
+    log('没有读到无损文件的开头，先放低一档的：' + e.message)
+    return undefined
   }
 }
 
-function deniedReason(song) {
-  if (song.label_info && song.label_info.only_vip_playable) return { reason: 'vip', message: '这首歌要汽水音乐会员才能听完整的，这个插件还不能登录' }
+// playerOf 整理一首歌的播放信息。files 是能放的，sealed 是上游给了、但是加密的几档的名字，clipped 是只给了试听。
+function playerOf(answer) {
+  const song = answer.track, player = answer.track_player || {}
+  const model = typeof player.video_model === 'string' ? parseJSON(player.video_model) || {} : player.video_model || {}
+  const length = Math.round(Number(model.video_duration) * SECOND) || 0, whole = int(song.duration)
+  const rows = list(model.video_list).filter(row => row && row.video_meta)
+  const sealed = QUALITIES.filter(quality => rows.some(row => row.video_meta.quality === quality.name && isSealed(row))).map(quality => quality.label)
+  return { answer, song, player, length, whole, files: filesOf(rows), sealed, clipped: !!length && !!whole && length < whole - SHORTER }
+}
+
+// isSealed：加密的文件，各处的写法不一样，有一处写了就算。
+function isSealed(row) {
+  const info = row.encrypt_info || {}, meta = row.video_meta || {}
+  return !!(row.encrypt || info.encrypt || info.spade_a || info.kid || row.spade_a || row.play_auth || meta.encrypt || meta.encryption_method || /[#&?](?:auth|spade_a)=/.test(text(row.main_url)))
+}
+
+// filesOf 从好到差排好，只留普通格式的。
+function filesOf(rows) {
+  return QUALITIES.map(quality => {
+    const row = rows.find(one => one.video_meta.quality === quality.name && !isSealed(one))
+    if (!row) return null
+    const { vtype, codec_type: codec, size, bitrate, real_bitrate: real, audio_sample_rate: rate } = row.video_meta
+    const address = [row.main_url, row.backup_url].map(text).find(value => /^https?:\/\//.test(value)), format = text(vtype).toLowerCase()
+    if (!address || !(quality.codec || AAC).test(text(codec)) || !(format === 'm4a' || format === 'mp4' || quality.codec && format === 'flac')) return null
+    return { quality, address: https(address), size: int(size), bitrate: int(real || bitrate), container: format === 'flac' ? 'flac' : 'mp4', sampleRate: int(rate) }
+  }).filter(Boolean)
+}
+
+function variant({ quality, address, size, bitrate, container, sampleRate }, durationMs, expiresAt) {
+  return {
+    key: quality.key, tier: quality.tier, label: quality.label, url: address, expiresAt, delivery: { direct: false },
+    media: compact({ container, codec: quality.codec ? 'flac' : 'aac', bitrate: bitrate || undefined, sampleRate: sampleRate || undefined, channels: 2, size: size || undefined, durationMs: durationMs || undefined }), cache: AUDIO_CACHE,
+  }
+}
+
+// deniedReason 说明为什么没有完整版。登录失效时上游不报错，照样给试听，所以登录过的要先核对一次，失效就抛出去。
+function deniedReason(song, sealed, refused) {
+  if (refused) return { reason: 'other', message: refused + '。这一次按没有登录取的' }
+  const seen = signedIn ? checkSession() : null
+  if (sealed.length) return { reason: 'other', message: '汽水音乐给这首歌的是加密文件（' + sealed.join('、') + '），这个插件不取加密的' }
+  if (song.label_info && song.label_info.only_vip_playable) {
+    if (!seen) return { reason: 'vip', message: '这首歌要汽水音乐会员才能听完整的。有会员的话，在插件页登录' }
+    const plan = seen.plan || '不清楚有没有会员'
+    return { reason: 'vip', message: '这首歌要会员才能听完整的。登录的账号：' + plan + '，汽水音乐只给了试听' + (seen.member && !seen.svip ? '，可能要更高一档的 SVIP' : '') }
+  }
   return { reason: 'other', message: '汽水音乐没有给出这首歌的播放地址，可能是版权或地区限制' }
 }
 
@@ -640,6 +825,69 @@ function lyrics(q) {
   const other = found.translations && typeof found.translations === 'object' ? text(found.translations.cn || Object.values(found.translations).find(value => typeof value === 'string' && value)) : ''
   if (documents.length && cleanLRC(other)) documents.push({ role: 'translation', lang: 'zh', timing: 'line', lrc: cleanLRC(other) })
   return { documents }
+}
+
+// ---- 收藏 ----
+//
+// 只由用户点击触发。不重试：超时不代表没做成，由 FYMS 读一次再决定。
+
+const WRITE = { account: true, bucket: 'write' }
+
+function targets(q) {
+  const items = list(q.items).filter(item => item.ref && idOf(item.ref.id)).slice(0, 50), type = items.length ? items[0].ref.type : ''
+  if (items.some(item => item.ref.type !== type)) throw fail('unsupported', '一次只能改同一种内容')
+  return { type, ids: items.map(item => item.ref.id) }
+}
+
+// 每一种的路径和请求内容。取消收藏是同一个路径后面加 /delete。
+const songs = ids => ids.map(id => ({ id, type: 'track' }))
+const FAVORITES = {
+  track: { path: 'media', body: (ids, on) => on ? { scene: 'track', collect_action: 1, media: songs(ids) } : { media: songs(ids) } },
+  album: { path: 'album', body: ids => ({ album_ids: ids }) }, artist: { path: 'artist', body: ids => ({ artist_ids: ids }) }, playlist: { path: 'playlist', body: ids => ({ playlist_ids: ids }) },
+}
+
+function favorite(q) {
+  needLogin()
+  const { type, ids } = targets(q), kind = FAVORITES[type]
+  if (!ids.length) return { done: [] }
+  if (!kind) throw fail('unsupported', '不支持收藏这种内容')
+  try { pc('pc/me/collection/' + kind.path + (q.on ? '' : '/delete'), kind.body(ids, !!q.on), WRITE) } catch (e) {
+    if (e.code === 'rate_limited' && e.notAsked) return { done: [], failed: ids.map(id => ({ id, message: e.message, later: true })), retryAfterMs: e.retryAfterMs }
+    if (!e.upstream) throw e
+    return { done: [], failed: ids.map(id => ({ id, message: '汽水音乐没有接受这次收藏：' + e.message })) }
+  }
+  return { done: ids }
+}
+
+// savedIn 翻账号里收藏的内容，直到要找的都找着了，或者翻完。没翻完又没找着的，不能说成没有收藏。
+function savedIn(ids, read) {
+  const found = new Set()
+  for (let cursor = '0'; ;) {
+    const page = read(cursor)
+    for (const id of page.ids) found.add(id)
+    if (!page.next || ids.every(id => found.has(id))) return found
+    if (remaining() < 1.5 * SECOND) throw fail('unavailable', '汽水音乐账号里收藏的太多，没有读完')
+    cursor = page.next
+  }
+}
+
+const LIKED_PAGE = 100
+function isFavorite(q) {
+  needLogin()
+  const { type, ids } = targets(q)
+  if (!ids.length) return { ids }
+  let read
+  if (type === 'track') {
+    const liked = likedList()
+    read = cursor => {
+      const answer = askPlaylist(liked, cursor, LIKED_PAGE, true)
+      return { ids: songsIn(answer).map(item => item.ref.id), next: more(answer, cursor) }
+    }
+  } else if (type === 'artist') read = cursor => { const page = artistPage(cursor); return { ids: page.rows.map(row => row.id), next: page.next } }
+  else if (type === 'album' || type === 'playlist') read = cursor => { const page = savedPage(type, cursor); return { ids: page.rows.map(row => row.id), next: page.next } }
+  else throw fail('unsupported', '不支持收藏这种内容')
+  const saved = savedIn(ids, read)
+  return { ids: ids.filter(id => saved.has(id)) }
 }
 
 // ---- 粘贴链接 ----
@@ -662,18 +910,339 @@ function parseLink(q) {
   return null
 }
 
+// ---- 登录 ----
+//
+// 两种方式：扫码，粘贴 Cookie。对方要求滑块、短信这类验证时不代做，请管理员改用粘贴 Cookie。
+// 出错时的说明里写上代码、字段名和 Cookie 的名字，方便对照，不写值。
+
+const PASSPORT = 'https://api.qishui.com/passport/'
+const PC_VERSION = '3.7.0'
+const HOW_TO_PASTE = [
+  '汽水音乐没有能登录的网页版，Cookie 要从官方电脑客户端里取：',
+  '1. 在 Windows 电脑上装官方的「汽水音乐」，登录有会员的账号。要做滑块、短信验证时，就在那里做。然后完全退出客户端，不要点「退出登录」。',
+  '2. 按 Win+R，粘贴 %AppData%\\SodaMusic\\Network，回车，会打开一个文件夹，里面有一个叫 Cookies 的文件。',
+  '3. 用免费的 DB Browser for SQLite（sqlitebrowser.org）打开它，点「浏览数据」，表选 cookies。',
+  '4. 找到 host_key 是 .qishui.com、name 是 sessionid 的那一行，复制 value 那一格，粘贴到下面。同样位置的 sid_guard 也有时，写成 sessionid=…; sid_guard=… 更好，能看出登录管到哪天。',
+].join('\n')
+const USE_PASTE = '请换成「粘贴 Cookie」，那里写了怎么取'
+
+function methods() {
+  return { items: [
+    { id: 'qr', label: '扫码', kind: 'qrcode', help: '用手机上的汽水音乐或抖音扫，要用有会员的那个账号' },
+    { id: 'paste', label: '粘贴 Cookie', kind: 'cookie', help: HOW_TO_PASTE },
+  ] }
+}
+
+// register 像官方客户端第一次启动那样登记一次设备，以后一直用它。登记不上就用编出来的编号，照样能试。
+function register() {
+  if (store.get('device')) return
+  const cdid = uuid()
+  const header = {
+    device_id: '', install_id: '', os: 'Windows', device_platform: 'PC', sdk_version: '1.0', sdk_version_code: 1, aid: 386088, mc: '00:00:00:00:00:00', channel: 'official', package: 'com.soda.music',
+    language: 'zh-CN', app_version: PC_VERSION, os_version: 'Windows 10: 10.0', device_model: 'no detected', time_zone: 'Asia/Shanghai', tz_name: 'Asia/Shanghai', tz_offset: 0, resolution: 'no detected',
+    app_region: 'cn', app_language: 'zh-CN', display_name: NAME, pc_uuid: cdid, pc_serial: '',
+  }
+  const query = { aid: 386088, channel: 'official', os: 'Windows', os_version: header.os_version, device_platform: 'PC', app_version: PC_VERSION }
+  try {
+    const response = http.fetch('https://api.qishui.com/service/2/desktop/device_register/?' + form(query), {
+      method: 'POST', headers: { 'User-Agent': PC_HEADERS['User-Agent'], 'Content-Type': 'application/json' }, body: JSON.stringify({ header, gen_time: Date.now(), magic_tag: 'ss_app_log' }),
+      bucket: 'login', timeoutMs: timeout(4 * SECOND, NAME),
+    })
+    const got = parseJSON(response.body) || {}, own = { device: text(got.device_id_str), install: text(got.install_id_str), cdid }
+    if (/^[1-9]\d{9,19}$/.test(own.device) && /^[1-9]\d{9,19}$/.test(own.install)) store.set('device', own)
+  } catch (e) { /* 用编出来的 */ }
+}
+function uuid() {
+  const hex = crypto.md5(text(call.instanceId) + ' ' + Date.now() + ' ' + Math.random())
+  return [hex.slice(0, 8), hex.slice(8, 12), '4' + hex.slice(13, 16), 'a' + hex.slice(17, 20), hex.slice(20)].join('-')
+}
+
+// passport 问一次登录用的接口。values 有就用表单 POST。
+function passport(path, { cookies, values, query: extra } = {}) {
+  checkCooling('login', LIMITED)
+  const own = device()
+  const common = {
+    aid: 386088, device_id: own.device, iid: own.install, cdid: text(own.cdid), device_platform: 'PC', version_code: PC_VERSION, version_name: PC_VERSION, channel: 'official', os: 'Windows', language: 'zh',
+    passport_jssdk_version: '4.2.3', passport_jssdk_type: 'lite', is_from_ttaccountsdk: 1, account_sdk_source: 'web',
+  }
+  const headers = compact({ 'User-Agent': PC_HEADERS['User-Agent'], Accept: 'application/json', Cookie: cookies && cookieLine(cookies), 'Content-Type': values && 'application/x-www-form-urlencoded' })
+  const response = http.fetch(PASSPORT + path + '?' + form(Object.assign(common, extra)), Object.assign({ headers, bucket: 'login', redirect: 'manual', timeoutMs: timeout(8 * SECOND, NAME) }, values ? { method: 'POST', body: form(values) } : {}))
+  if (response.status === 429 || response.status === 403) throw coolDown('login', LIMITED)
+  const answer = parseJSON(response.body)
+  if (!answer || typeof answer !== 'object') throw fail('unavailable', '汽水音乐的登录接口返回了看不懂的内容（状态码 ' + response.status + '）')
+  return { answer, data: answer.data || {}, response }
+}
+
+const NEXT = { next: 'https://api.qishui.com', need_logo: false, need_short_url: false, is_new_login: 1 }
+const QR_TEXT = '用汽水音乐或抖音 App 扫码'
+
+function start(q) {
+  if (q.method === 'paste') return { step: 'form', state: JSON.stringify({ way: 'paste' }), form: [{ key: 'cookie', label: 'Cookie 或 sessionid', type: 'secret', placeholder: 'sessionid=…; sid_guard=…' }] }
+  if (q.method !== 'qr') throw fail('unsupported', '不支持这种登录方式')
+  register()
+  const { answer, data, response } = passport('web/get_qrcode/', { query: NEXT })
+  if (needsPerson(data, response)) return failed(PERSON)
+  const token = text(data.token), image = text(data.qrcode)
+  if (!token || !image) throw fail('unavailable', '取不到二维码（' + troubleOf(answer) + '），稍后再试，或者换成「粘贴 Cookie」')
+  return {
+    step: 'qrcode', state: JSON.stringify({ way: 'qr', token, cookies: merged({}, response) }), message: QR_TEXT, qr: { image: image.startsWith('data:') ? image : 'data:image/png;base64,' + image }, pollAfterMs: 2000,
+    expiresAt: Math.min(int(data.expire_time) * SECOND || Infinity, Date.now() + 5 * MINUTE),
+  }
+}
+
+const PERSON = '汽水音乐要求先做安全验证（滑块或短信），这里不能代做。' + USE_PASTE + '（代码 2046）'
+function needsPerson(data, response) { return int(data.error_code) === 2046 || wantsCheck(response) }
+function failed(message) { return { step: 'failed', message } }
+
+// troubleOf 写出对方的代码和说明，没有就写回答里有哪些字段。
+function troubleOf(answer) {
+  const data = answer.data || {}, code = int(data.error_code || answer.status_code), said = plain(data.description).slice(0, 60)
+  return code || said ? [code && '代码 ' + code, said].filter(Boolean).join('，') : '回答里有：' + names(data)
+}
+
+function poll(q) {
+  const state = parseJSON(q.state) || {}
+  if (state.way === 'paste') return pollPaste(q.input || {})
+  if (state.way === 'check') return finish(state.cookies, state.from, int(state.tries))
+  if (state.way !== 'qr') return failed('登录已经中断，请重新开始')
+  const { answer, data, response } = passport('web/check_qrconnect/', { cookies: state.cookies, values: Object.assign({ is_frontier: true, token: state.token }, NEXT) })
+  if (needsPerson(data, response)) return failed(PERSON)
+  if (int(data.error_code)) return failed('没有登录成功（' + troubleOf(answer) + '）。重新获取二维码再试一次，还不行，' + USE_PASTE)
+  const cookies = merged(state.cookies, response), at = text(data.status).toLowerCase()
+  const waiting = message => ({ step: 'waiting', state: JSON.stringify(Object.assign({}, state, { cookies })), message, pollAfterMs: 2000 })
+  if (/^(?:confirm(?:ed)?|3)$/.test(at) || data.session_cookie || data.auth || sessionOf(cookies)) return collect(data, cookies)
+  if (/^(?:scan(?:ned)?|2)$/.test(at)) return waiting('已扫码，请在手机上确认')
+  if (/^(?:expired|4)$/.test(at)) return failed('二维码已过期，请重新获取')
+  if (/^(?:refused|rejected|cancel(?:l?ed)?|5)$/.test(at)) return failed('手机上取消了登录')
+  if (/^(?:new|waiting|1)$/.test(at)) return waiting(QR_TEXT)
+  return waiting('还在等手机确认（状态：' + (at.slice(0, 20) || names(data)) + '）')
+}
+
+// collect 在确认以后把登录信息收齐。几个地方都可能给：Set-Cookie、session_cookie、auth.sessionid，或者要再打开一个地址。
+function collect(data, cookies) {
+  if (data.session_cookie) Object.assign(cookies, pairsOf(text(data.session_cookie)))
+  if (data.auth && data.auth.sessionid) cookies.sessionid = text(data.auth.sessionid)
+  let next = text(data.redirect_url)
+  for (let hop = 0; hop < 3 && !sessionOf(cookies) && hostOf(next) === 'api.qishui.com'; hop++) {
+    const response = http.fetch(https(next), { headers: { 'User-Agent': PC_HEADERS['User-Agent'], Cookie: cookieLine(cookies) }, redirect: 'manual', bucket: 'login', timeoutMs: timeout(5 * SECOND, NAME) })
+    merged(cookies, response)
+    const target = text((response.headers || {}).Location)
+    next = target ? url.resolve(next, target) : ''
+  }
+  const from = '回答里有：' + names(data) + '；Cookie 有：' + names(cookies)
+  if (!sessionOf(cookies)) return failed('手机上确认了，但是汽水音乐没有给登录信息（' + from + '）。' + USE_PASTE)
+  return finish(cookies, from, 0)
+}
+
+// merged 把回答里的 Set-Cookie 并进去。空的是要求删掉。
+function merged(cookies, response) {
+  const got = response.cookies || {}
+  for (const name of Object.keys(got)) if (text(got[name])) cookies[name] = text(got[name]); else delete cookies[name]
+  return cookies
+}
+
+// 登录凭据就是 sessionid，别的几个名字里是同一个值。
+function sessionOf(cookies) { return text(cookies.sessionid || cookies.sessionid_ss || cookies.sid_tt) || decodeSafe(text(cookies.sid_guard)).split('|')[0] }
+function decodeSafe(value) {
+  try { return decodeURIComponent(value) } catch (e) { return value }
+}
+
+// pairsOf 认几种写法：「a=1; b=2」、一行一个、浏览器插件导出的 JSON、cookies.txt，前面带着 Cookie: 也行。
+function pairsOf(pasted) {
+  const found = {}, set = (name, value) => { if (/^[\w.-]{1,64}$/.test(name) && value && !/[\s;,"]/.test(value)) found[name] = value }
+  const json = /^\s*[[{]/.test(pasted) ? parseJSON(pasted) : undefined
+  if (Array.isArray(json)) json.forEach(row => row && set(text(row.name), text(row.value)))
+  else if (json) Object.keys(json).forEach(name => typeof json[name] === 'string' && set(name, text(json[name])))
+  else {
+    for (const part of pasted.replace(/^\s*cookie\s*:/i, '').split(/[;\r\n]+/)) {
+      const cells = part.split('\t')
+      if (cells.length >= 7) { set(text(cells[5]), text(cells[6])); continue }
+      const at = part.indexOf('=')
+      if (at > 0) set(text(part.slice(0, at)), text(part.slice(at + 1)).replace(/^"|"$/g, ''))
+    }
+  }
+  return found
+}
+
+function pollPaste(input) {
+  const pasted = text(input.cookie), cookies = /^[0-9a-f]{20,64}$/i.test(pasted) ? { sessionid: pasted } : pairsOf(pasted), session = sessionOf(cookies)
+  if (!session) return failed(Object.keys(cookies).length ? '里面没有 sessionid（只有：' + names(cookies) + '）' : '没有认出来。请只粘贴 sessionid 那一行的 value，是一串字母和数字')
+  if (!cookies.sessionid) cookies.sessionid = session
+  register()
+  return finish(cookies, '粘贴的有：' + names(cookies), 0)
+}
+
+// 凭据最多 16 KB。太长时只留和登录有关的。
+const LOGIN_COOKIE = /^(?:sessionid|s?sid_|uid_tt|passport_|odin_tt|ttwid|n_mh|d_ticket|session_tlb_tag|multi_sids)/
+function trimmed(cookies) {
+  if (cookieLine(cookies).length < 10000) return cookies
+  return Object.fromEntries(Object.entries(cookies).filter(([name, value]) => LOGIN_COOKIE.test(name) && value.length < 2000))
+}
+
+// finish 问一次账号资料，确认能用才算登录成功。刚确认完就断网时不能让人重扫：把登录信息留在 state 里，下一次接着问。
+const CHECK_TRIES = 5
+function finish(found, from, tries) {
+  let cookies = trimmed(found)
+  signedIn = { cookies }
+  for (const lane of tries ? [] : ['default', 'login', 'write']) store.delete('cool:account:' + lane) // 上一个账号被限制，和这一个无关
+  let user
+  try { user = whoami() } catch (e) {
+    if (e.code === 'auth_expired') return failed('汽水音乐不认这份登录信息（代码 ' + LOGIN_NEEDED + '；' + from + '）。可能已经失效，请重新取一次')
+    if (tries + 1 >= CHECK_TRIES) throw e
+    return { step: 'waiting', state: JSON.stringify({ way: 'check', cookies, from, tries: tries + 1 }), message: '已经拿到登录信息，正在核对账号', pollAfterMs: 3000 }
+  }
+  cookies = trimmed(signedIn.cookies) // 刚才那一问可能又换了新的
+  signedIn = compact({ cookies, uid: user.id, expiresAt: expiryOf(cookies), refreshAfter: Date.now() + RENEW_EVERY })
+  return { step: 'done', credential: signedIn, profile: profileOf(user) }
+}
+
+// expiryOf 看登录管到什么时候。sid_guard 是「编号|签发时间|有效秒数|到期日期」。没有它就不写，不猜。
+function expiryOf(cookies) {
+  const [, from, seconds] = decodeSafe(text(cookies.sid_guard)).split('|').map(int), until = (from + seconds) * SECOND
+  return from > 1e9 && seconds > 0 && until > Date.now() ? until : undefined
+}
+
+// ---- 账号和会员 ----
+
+function whoami(maxMs) {
+  const answer = pc('pc/me', undefined, { account: true, bucket: 'login', maxMs })
+  const info = answer.my_info || answer.data && answer.data.my_info || {}, id = text(info.id || info.user_id)
+  if (!id) throw fail('unavailable', '汽水音乐没有给出账号资料（回答里有：' + names(answer) + '）')
+  const face = info.medium_avatar_url || info.larger_avatar_url
+  return { id, name: plain(info.nickname) || '汽水音乐用户', avatar: typeof face === 'string' ? https(face) : (picture(face) || {}).url, vip: info.is_vip === true, stage: text(info.vip_stage).toLowerCase() }
+}
+
+// moment 读时间：秒、毫秒，或「2027-03-01 12:00:00」这样的北京时间。只有日期的算那天中午，免得换时区显示成前一天。
+function moment(value) {
+  const raw = text(value)
+  if (/^\d{10}$/.test(raw)) return int(raw) * SECOND
+  if (/^\d{13}$/.test(raw)) return int(raw)
+  if (/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:?\d\d)$/.test(raw)) return Date.parse(raw) || 0
+  const [, y, m, d, hh, mm = 0, ss = 0] = /^(\d{4})[-./年](\d{1,2})[-./月](\d{1,2})日?(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(raw) || []
+  return y ? Date.UTC(+y, m - 1, +d, hh === undefined ? 12 : +hh, +mm, +ss) - 8 * HOUR : 0
+}
+
+// membershipOf 读会员。名称照接口给的写：认不出的档位把原文带上，不猜。
+function membershipOf(user) {
+  let info = {}
+  try { info = pc('pc/commerce/me/subscription', undefined, { account: true, bucket: 'login' }).subs_info || {} } catch (e) { if (e.code === 'auth_expired') throw e }
+  const now = Date.now(), details = info.membership_detail_map || {}, stage = text(info.vip_stage || user.stage).toLowerCase()
+  const alive = Object.keys(details).map(name => ({ name: name.toLowerCase(), until: moment(details[name] && details[name].expire_time) })).filter(one => one.until > now).sort((a, b) => b.until - a.until)
+  const top = alive.find(one => one.name.includes('svip')), svip = !!top || stage.includes('svip')
+  const member = svip || !!alive.length || info.is_vip === true || user.vip
+  if (!member) return { plan: '没有会员', member, svip }
+  const known = !stage || stage === 'vip' || stage === 'free'
+  return { plan: svip ? 'SVIP' : known ? 'VIP' : 'VIP（' + stage.slice(0, 20) + '）', member, svip, until: (top || {}).until || moment(info.expire_date) || (alive[0] || {}).until || undefined, free: moment((info.play_entitlements || {}).expire_at) > now }
+}
+
+// profileOf：普通 VIP 能听哪些，歌曲上标得不准，不写 access，以播放时为准。
+function profileOf(user) {
+  const { plan, until, member, svip, free } = membershipOf(user)
+  remember(user, { plan, member, svip })
+  return compact({ name: user.name, avatar: user.avatar, plan, planExpiresAt: until, access: svip ? ['free', 'vip', 'svip'] : member || free ? undefined : ['free'] })
+}
+
+// ---- 登录还有没有效 ----
+//
+// 登录失效时，取播放地址的接口不报错，照样给试听。所以登录着却只拿到试听时，问一次账号资料。
+// 没有会员的本来就只有试听，十分钟问一次；有会员还这样就不对劲，一分钟后再问。
+
+const SESSION_CHECK = 10 * MINUTE, MEMBER_CHECK = MINUTE
+function seenKey(uid) { return 'seen:' + crypto.md5('qishui ' + uid).slice(0, 16) }
+function remember(user, plan) { store.set(seenKey(user.id), Object.assign({ at: Date.now() }, plan), 7 * DAY / SECOND) }
+
+function checkSession() {
+  const seen = store.get(seenKey(signedIn.uid)) || {}
+  if (seen.at && Date.now() - seen.at < (seen.member ? MEMBER_CHECK : SESSION_CHECK) || remaining() < 1.5 * SECOND) return seen
+  try {
+    const user = whoami(3 * SECOND), svip = user.stage.includes('svip')
+    const now = seen.member === user.vip ? seen : { plan: svip ? 'SVIP' : user.vip ? 'VIP' : '没有会员', member: user.vip || svip, svip }
+    remember(user, { plan: now.plan, member: now.member, svip: now.svip })
+    return now
+  } catch (e) {
+    if (e.code === 'auth_expired') throw e
+    return seen // 没问到，下次再说
+  }
+}
+
+// ---- 续期 ----
+
+const RENEW_EVERY = DAY // 每天续一次，也顺便看登录还有没有效
+
+// refresh 像官方客户端那样报一次到，对方给了新的登录信息就换上，再用账号资料核对。
+// 只有账号资料说没有登录才算失效：报到的接口不认，不代表登录没用了。
+function refresh() {
+  let cookies = Object.assign({}, signedIn.cookies)
+  try {
+    const { response } = passport('token/beat/web/', { cookies })
+    const got = response.cookies || {}
+    if (['sessionid', 'sid_tt', 'sid_guard'].some(name => text(got[name]))) merged(cookies, response)
+  } catch (e) { if (e.code === 'rate_limited') throw e }
+  const old = signedIn, fresh = cookieLine(cookies) !== cookieLine(old.cookies)
+  if (!cookies.sessionid) cookies.sessionid = sessionOf(cookies)
+  signedIn = { cookies, uid: old.uid }
+  try { whoami() } catch (e) {
+    if (e.code === 'auth_expired') throw fail('auth_required', '汽水音乐的登录失效了。免费的歌照常能放，会员歌暂时只有试听。')
+    if (!fresh) throw e // 新的已经发下来了，就要留住，下次再核对
+  }
+  cookies = signedIn.cookies
+  return { step: 'done', credential: compact({ cookies: trimmed(cookies), uid: old.uid, expiresAt: expiryOf(cookies), refreshAfter: Date.now() + RENEW_EVERY }) }
+}
+
+function status() {
+  try { return { state: 'ok', profile: profileOf(whoami()) } } catch (e) {
+    if (e.code === 'auth_expired') return { state: 'expired' }
+    throw e
+  }
+}
+
 // 各种内容能存多久，单位毫秒。
 const CACHE = { search: 10 * MINUTE, searchAll: 10 * MINUTE, suggest: 10 * MINUTE, lyrics: 30 * DAY }
 const FRESH_GET = { chart: HOUR, playlist: HOUR, artist: 6 * HOUR }
 const LASTING = {
   'album.tracks': DAY, 'artist.tracks': 6 * HOUR, 'artist.albums': 6 * HOUR, 'playlist.tracks': HOUR, 'chart.tracks': HOUR, home: HOUR, charts: HOUR, playlists: HOUR,
+  'my.liked': 5 * MINUTE, 'my.playlists': 5 * MINUTE, 'my.albums': 5 * MINUTE, 'my.artists': 5 * MINUTE,
+}
+
+// signed 在每次调用前读好登录信息，并把带着它问来的结果标成只给这个账号用。
+function signed(table) {
+  return Object.fromEntries(Object.entries(table).map(([name, run]) => [name, (q, ctx) => {
+    signedIn = typeof credential === 'undefined' ? null : credential
+    usedAccount = renewed = false
+    warning = ''
+    const result = run(q, ctx)
+    if (result.cache && result.cache.scope) result.cache.scope = usedAccount ? 'account' : 'instance'
+    if (renewed && result.ok && name !== 'poll' && name !== 'refresh') result.credential = Object.assign({}, signedIn, { cookies: trimmed(signedIn.cookies) })
+    return result
+  }]))
+}
+
+// test 登录过的还拿一首会员歌真的取一次，看会员有没有用上、给不给普通格式的无损。
+const MEMBER_SONG = { type: 'track', id: '6705003948140398594' } // Beyond《海阔天空》
+function test() {
+  if (!suggest({ query: '周' }).items.length) throw fail('unavailable', '连上了，但什么都没有返回，可能被限制了')
+  if (!playlistSquare({}).items.length) throw fail('unavailable', '能搜索，但读不到歌单')
+  if (!signedIn) return { message: '连接正常，没有登录，或者登录已经失效' }
+  let user
+  try { user = whoami() } catch (e) { throw e.code === 'auth_expired' ? fail('auth_required', EXPIRED) : e }
+  const profile = profileOf(user), until = profile.planExpiresAt ? '，' + day(profile.planExpiresAt / SECOND) + ' 到期' : ''
+  return { message: '连接正常，已登录：' + user.name + '（' + profile.plan + until + '）。' + tryMember() }
+}
+
+function tryMember() {
+  let got
+  try { got = askPlayer(MEMBER_SONG) } catch (e) { return '会员歌没有试成：' + e.message }
+  const { files, sealed, unread = [], clipped, refused } = got, best = files[0]
+  if (refused) return '会员歌没有试成：' + refused
+  const lossless = files.some(file => file.quality.codec)
+  const note = lossless ? '' : unread.length ? '。有无损，但是没有读到文件，过一会儿再测一次' : sealed.length ? '。无损是加密文件（' + sealed.join('、') + '），不取' : '。没有给无损'
+  if (!best) return '试了一首会员歌，没有能放的地址' + note
+  if (clipped) return '试了一首会员歌，只给了试听'
+  return '试了一首会员歌，能放完整的，最高 ' + best.quality.label + note
 }
 
 definePlugin({
-  music: methodsOf({ search, searchAll, suggest, get, children, browse, resolve, lyrics, parseLink }),
-  test: method('test', () => {
-    if (!suggest({ query: '周' }).items.length) throw fail('unavailable', '连上了，但什么都没有返回，可能被限制了')
-    if (!playlistSquare({}).items.length) throw fail('unavailable', '能搜索，但读不到歌单')
-    return { message: '连接正常' }
-  }),
+  music: signed(methodsOf({ search, searchAll, suggest, get, children, browse, resolve, lyrics, parseLink, favorite, isFavorite })),
+  account: signed(methodsOf({ methods, start, poll, refresh, status })),
+  test: signed({ test: method('test', test) }).test,
 })

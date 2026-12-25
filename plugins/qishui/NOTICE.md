@@ -2,7 +2,16 @@
 
 代码是按接口的行为自己写的，没有复制别的项目的代码。接口地址、参数名，以及车机、手机、电脑三种客户端的编号和版本号（`carQuery`、`APP_HEADERS`、`pcQuery`），是汽水音乐客户端内置的事实数据，对照自 MIT 许可的 [cloudy-qishui](https://github.com/hjphh11/cloudy-qishui) 的 `index.js`，并逐个匿名请求核对过。
 
-不用任何密钥，也不需要签名。只取网页接口给出的普通 M4A 文件，不处理加密的音频。
+登录、会员、账号内容和收藏用到的接口地址、参数名和字段名，对照自下面几个项目，代码同样是自己写的：
+
+- [cloudy-qishui](https://github.com/hjphh11/cloudy-qishui)（MIT）：扫码登录、设备登记、账号里的歌单。
+- [Yinxe/qishui-api](https://github.com/Yinxe/qishui-api)（`package.json` 里写的是 MIT）：接口清单，会员、收藏的专辑和歌手、收藏同步。
+- [guowenye/qishui-api](https://github.com/guowenye/qishui-api)（MIT）：收藏列表的字段。
+- [music-pilot](https://github.com/Austin-tong/music-pilot)（MIT）：核对哪些 Cookie 是登录信息。
+
+官方电脑客户端把 Cookie 存在哪里，来自 [musicdl](https://github.com/CharlesPikachu/musicdl) 和 PopDownloader 的说明，没有用它们的代码。
+
+不用任何密钥，也不需要签名。只取普通格式的文件，不处理加密的音频。对方要求滑块、短信这类验证时不代做，也不绕过。
 
 cloudy-qishui 的说明里提到，它参考过 AGPL 许可的 folia-qishui 的签名和解密思路。这个插件没有用到那部分，也没有看过 folia-qishui 和别的 GPL、AGPL 项目的代码。
 
