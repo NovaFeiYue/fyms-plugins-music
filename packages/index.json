@@ -7,11 +7,21 @@
       "name": "Audius",
       "description": "听独立音乐人的歌：搜索、热门榜、歌单和整首播放，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.audius-0.1.1.png",
+      "icon": "icons/fyms.audius-0.1.2.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 23836,
+          "urls": [
+            "fyms.audius-0.1.2.fyp"
+          ],
+          "sha256": "86e6e4a43d0b45775205082bf7ac843b2d08cf5975c046dbc010849adcee932e",
+          "changelog": "- 回答缺了一部分时，算暂时取不到，不再当成没有了或空的歌单。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
@@ -39,11 +49,21 @@
       "name": "Internet Archive",
       "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.internet-archive-0.1.1.png",
+      "icon": "icons/fyms.internet-archive-0.1.2.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 25497,
+          "urls": [
+            "fyms.internet-archive-0.1.2.fyp"
+          ],
+          "sha256": "3d8975793736afa75aa78b726a4837dbeb2d192ba226e50e86c384062a388cb7",
+          "changelog": "- 回答里缺了文件列表时，算暂时取不到，也不存。以前里面的歌会有一天都显示已下架。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
@@ -71,12 +91,22 @@
       "name": "酷狗音乐",
       "description": "测试版。搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.kugou-0.1.3.png",
+      "icon": "icons/fyms.kugou-0.1.4.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.1.4",
+          "host": ">=1.2",
+          "size": 111117,
+          "urls": [
+            "fyms.kugou-0.1.4.fyp"
+          ],
+          "sha256": "ec5453c325b0f84e84b6bb3efb0f049b6aecebda5b0af5c239f2163a038e6dbd",
+          "changelog": "- 收藏和取消收藏时，只认酷狗自己标出来的「我喜欢」。账号里另有同名的歌单时，不会改到它；分不清就不改。\n- 对方的回答缺了一部分时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。\n- 对方的回答缺了一部分时，歌曲不再被标成已下架。\n- 查不清有没有收藏时照实说，不再当成已经取消。\n- 一次收藏很多时，按时间一批批写。对方说太频繁就停下，不再接着发。\n- 新建的歌单不会认成以前同名的那张。\n- 带登录信息的请求不再跟随跳转。"
+        },
         {
           "version": "0.1.3",
           "host": ">=1.2",
@@ -156,12 +186,22 @@
       "name": "网易云音乐",
       "description": "测试版。搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-0.1.1.png",
+      "icon": "icons/fyms.netease-0.1.2.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 59839,
+          "urls": [
+            "fyms.netease-0.1.2.fyp"
+          ],
+          "sha256": "e14654faab072f45871822a868dc341cf0d0f9e79d898e6681994cfe6065ab1c",
+          "changelog": "- 对方的回答缺了一部分时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。\n- 对方的回答缺了一部分时，歌曲不再被标成已下架。\n- 取消收藏没成功时照实说。收藏超过 1000 个时也查得全。\n- 一次收藏很多时，按时间一批批写。对方说太频繁就停下，不再接着发。几分钟后再试。\n- 续期时没有拿到新的登录信息，就保留原来的到期时间，早一点再续；以前会忘掉到期时间。\n- 带登录信息的请求不再跟随跳转。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
@@ -189,12 +229,22 @@
       "name": "网易云歌单导入",
       "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-link-0.1.2.png",
+      "icon": "icons/fyms.netease-link-0.1.3.png",
       "provides": [
         "music"
       ],
       "replacedBy": "fyms.netease",
       "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.2",
+          "size": 13211,
+          "urls": [
+            "fyms.netease-link-0.1.3.fyp"
+          ],
+          "sha256": "d81116b48c16a2dc8b5db938fa9d22dc37de967e0411fd92a3fa8d442eb188c3",
+          "changelog": "- 对方的回答缺了一部分时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。"
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
@@ -222,11 +272,21 @@
       "name": "国外歌单导入",
       "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
-      "icon": "icons/fyms.playlist-link-0.1.1.png",
+      "icon": "icons/fyms.playlist-link-0.1.2.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.3",
+          "size": 28011,
+          "urls": [
+            "fyms.playlist-link-0.1.2.fyp"
+          ],
+          "sha256": "6e23c564d00b11221d9701d8e1ec9c60116524bb026ba8dd0212db4c311b20f7",
+          "changelog": "- Deezer 的回答缺了歌曲或总数时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.3",
@@ -254,11 +314,21 @@
       "name": "汽水音乐",
       "description": "搜索、榜单、歌单、逐字歌词，不用登录就能放免费的歌",
       "author": "FYMS",
-      "icon": "icons/fyms.qishui-0.1.1.png",
+      "icon": "icons/fyms.qishui-0.1.2.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 46150,
+          "urls": [
+            "fyms.qishui-0.1.2.fyp"
+          ],
+          "sha256": "6aab95991a7fec83742b0493489ec39f860bf6ee30433ed3f6b07f158e43fa2f",
+          "changelog": "- 对方的回答缺了一部分时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
@@ -286,12 +356,22 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.qqmusic-0.1.4.png",
+      "icon": "icons/fyms.qqmusic-0.1.5.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.1.5",
+          "host": ">=1.2",
+          "size": 122132,
+          "urls": [
+            "fyms.qqmusic-0.1.5.fyp"
+          ],
+          "sha256": "c5c1b717b8248a85624d35c0058993f222e8e44c2a48079d9c4a6816dfef0087",
+          "changelog": "- 对方的回答缺了一部分时，算暂时取不到。以前会当成歌单到底了，跟着原歌单更新时可能少掉一些歌。\n- 对方的回答缺了一部分时，歌曲不再被标成已下架。\n- 查不清有没有收藏时照实说，不再当成已经取消。\n- 一次收藏很多时，按时间一批批写。对方说太频繁就停下，不再接着发。\n- 新建的歌单不会认成以前同名的那张。\n- 带登录信息的请求不再跟随跳转。"
+        },
         {
           "version": "0.1.4",
           "host": ">=1.2",
@@ -319,11 +399,21 @@
       "name": "YouTube Music",
       "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.ytmusic-0.1.1.png",
+      "icon": "icons/fyms.ytmusic-0.1.2.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.2",
+          "size": 54600,
+          "urls": [
+            "fyms.ytmusic-0.1.2.fyp"
+          ],
+          "sha256": "c1b81823bd2c79028977270114d6a406a42e93c2f98b2f9ee77a1d98bc213ecf",
+          "changelog": "- 长歌单后面几页没有给出来时，算暂时取不到。以前会当成到底了，跟着原歌单更新时可能少掉一些歌。"
+        },
         {
           "version": "0.1.1",
           "host": ">=1.2",
