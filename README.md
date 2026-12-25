@@ -9,18 +9,19 @@
 | [酷狗音乐](./plugins/kugou/README.md)（测试版） | 搜索、排行榜、歌单、歌手、电台、逐字歌词和播放。不登录能听免费的歌，会员歌只有试听 |
 | [汽水音乐](./plugins/qishui/README.md) | 搜索、排行榜、歌单、逐字歌词和播放。不用登录，也不能登录；热门歌大多只有 30 到 60 秒试听 |
 | [YouTube Music](./plugins/ytmusic/README.md) | 搜索、排行榜、歌手、歌单、电台、歌词和播放。不用登录；能不能播放要看服务器的网络 |
+| [哔哩哔哩音乐](./plugins/bilibili/README.md) | 听音乐区视频的声音，支持搜索、热门榜和按 UP 主浏览。可以导入收藏夹、合集和分 P 视频，不用登录 |
 | [Audius](./plugins/audius/README.md) | 独立音乐人的歌：搜索、热门榜、歌单和播放。不用登录，没有地区限制 |
 | [Internet Archive](./plugins/internet-archive/README.md) | 现场录音、网络厂牌和 78 转老唱片，按专辑搜。不用登录，没有地区限制 |
 | [LRCLIB 歌词](./plugins/lrclib/README.md) | 给没有歌词的歌补歌词，有的带逐字时间。不用登录 |
 | [国外歌单导入](./plugins/playlist-link/README.md) | 粘贴 Spotify、Apple Music、Deezer 的歌单链接，在你已有的音乐来源里找到同样的歌，建成 FYMS 歌单。不用登录 |
 
-> 这些插件都不是官方出品，与腾讯音乐（QQ 音乐、酷狗音乐）、抖音集团、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
+> 这些插件都不是官方出品，与腾讯音乐（QQ 音乐、酷狗音乐）、抖音集团、哔哩哔哩、YouTube、Audius、Internet Archive、LRCLIB、Spotify、Apple、Deezer、网易云音乐没有关系。除了 Audius、Internet Archive、LRCLIB 和 Deezer，用的都不是公开的接口，对方改了就可能用不了。请遵守这些网站的使用条款，只用你自己的账号。
 
 ## 需要什么
 
 **带「音乐」的 FYMS**：镜像 `renzhengfei/fyms:nightly`，要 2026-12-24 17:30（UTC）以后的。正式版 1.9.0 和更早的还没有音乐。
 
-后台「媒体库」下面有「音乐」这一项，就是能用的版本。LRCLIB 歌词和国外歌单导入要插件接口 1.3，版本不够时「发现」里会提示先更新 FYMS。
+后台「媒体库」下面有「音乐」这一项，就是能用的版本。哔哩哔哩音乐、LRCLIB 歌词和国外歌单导入要插件接口 1.3，版本不够时「发现」里会提示先更新 FYMS。
 
 ## 安装
 
@@ -69,7 +70,7 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 1. 先装好对应的导入插件，再在网易云音乐、Spotify、Apple Music 或 Deezer 里分享歌单，复制链接。
 2. 在 FYMS 的「音乐 → 歌单」里点「导入链接」，粘贴。
 
-装了「网易云音乐」的，网易云的歌直接从网易云播放。其他的要先有别的音乐来源，例如 QQ 音乐、YouTube Music 插件或本地歌曲，否则找不到歌。Spotify 的歌单只读得到前 100 首。
+公开收藏夹、合集和分 P 视频装好「哔哩哔哩音乐」就能直接导入。装了「网易云音乐」的，网易云的歌直接从网易云播放。其他的要先有别的音乐来源，例如 QQ 音乐、YouTube Music 插件或本地歌曲，否则找不到歌。Spotify 的歌单只读得到前 100 首。
 
 「[网易云歌单导入](./plugins/netease-link/README.md)」已经并入「网易云音乐」。还装着它的照常能用，装好「网易云音乐」以后可以卸载，导入过的歌单照常更新。
 
@@ -91,4 +92,4 @@ YouTube 会拦住一部分服务器的网络：能搜索、能看榜单，就是
 
 ## 许可证
 
-[MIT](./LICENSE)。用到的常量和参考的项目，见各插件的来源说明：[QQ 音乐](./plugins/qqmusic/NOTICE.md)、[网易云音乐](./plugins/netease/NOTICE.md)、[酷狗音乐](./plugins/kugou/NOTICE.md)、[汽水音乐](./plugins/qishui/NOTICE.md)、[YouTube Music](./plugins/ytmusic/NOTICE.md)。
+[MIT](./LICENSE)。用到的常量和参考的项目，见各插件的来源说明：[QQ 音乐](./plugins/qqmusic/NOTICE.md)、[网易云音乐](./plugins/netease/NOTICE.md)、[哔哩哔哩音乐](./plugins/bilibili/NOTICE.md)、[酷狗音乐](./plugins/kugou/NOTICE.md)、[汽水音乐](./plugins/qishui/NOTICE.md)、[YouTube Music](./plugins/ytmusic/NOTICE.md)。
