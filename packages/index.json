@@ -354,14 +354,24 @@
     {
       "id": "fyms.qishui",
       "name": "汽水音乐",
-      "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录是测试版，会员歌按账号的权限放",
+      "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录后会员歌按账号的权限放",
       "author": "FYMS",
-      "icon": "icons/fyms.qishui-0.3.0.png",
+      "icon": "icons/fyms.qishui-0.3.1.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.3.1",
+          "host": ">=1.2",
+          "size": 104204,
+          "urls": [
+            "fyms.qishui-0.3.1.fyp"
+          ],
+          "sha256": "b557722e1c391f4e865e313e680b4b6cbbffbb7387a8e34ad844ab2ec2aa3b0a",
+          "changelog": "- 发短信有「发送验证码」「重新发送」按钮了，重新发送有 60 秒倒计时，不用再填 0。要插件接口 1.7 以上的 FYMS，旧版照旧填 0。\n- 扫码登录、扫码后的短信验证、会员歌都用真实账号试过了，不再标测试版。升级不用重新登录。"
+        },
         {
           "version": "0.3.0",
           "host": ">=1.2",
