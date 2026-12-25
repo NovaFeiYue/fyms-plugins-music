@@ -45,6 +45,16 @@
       "author": "FYMS",
       "versions": [
         {
+          "version": "0.1.1",
+          "host": ">=1.2",
+          "size": 98616,
+          "urls": [
+            "fyms.kugou-0.1.1.fyp"
+          ],
+          "sha256": "20b7faa4433f4acc0acf7379b14efcc004f4aecbfe63f5028ef501016cfa64e4",
+          "changelog": "- 歌名后面的说明不再出现两层括号，例如「小熊（(依然依然)）」。同一首歌也更容易和别的来源对上。"
+        },
+        {
           "version": "0.1.0",
           "host": ">=1.2",
           "size": 98143,
