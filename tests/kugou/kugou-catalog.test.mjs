@@ -236,6 +236,7 @@ test('回答残缺是暂时取不到，明确没有的才是没有了', () => {
   ]
   for (const [method, ref, routes] of gone) assert.equal(code(method, ref, routes), 'not_found', ref.type)
   const broken = [
+    ['children', list, { '/pubsongs/v2/get_other_list_file_nofilt': ok({ list_info: { name: 'x' }, count: 80, songs: [] }) }, inside],
     ['get', song, { '/kmr/v2/audio': { status: 1 } }], ['get', song, { '/kmr/v2/audio': ok([]) }], ['get', album, { '/kmr/v2/albums': { status: 1 } }], ['get', album, { '/kmr/v2/albums': ok([]) }],
     ['get', list, { '/pubsongs/v2/get_other_list_file_nofilt': { status: 1 } }], ['get', list, { '/pubsongs/v2/get_other_list_file_nofilt': ok({ songs: [] }) }], ['get', chart, { '/ocean/v6/rank/info': { status: 1 } }],
     ['children', list, { '/pubsongs/v2/get_other_list_file_nofilt': ok({ list_info: { name: 'x' }, songs: [] }) }, inside], ['children', list, { '/pubsongs/v2/get_other_list_file_nofilt': ok({ list_info: { name: 'x' }, count: 80 }) }, inside],

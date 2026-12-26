@@ -225,6 +225,8 @@ test('续期：App 扫来的按 App 续，不行再按电脑版，两边都不�
   assert.equal(calls.length, 2)
   assert.equal(failure(() => refresh([{ code: 500 }])).code, 'unavailable', '一时出错不算失效，也不换另一边')
   assert.equal(calls.length, 1)
-  refresh([good], { way: undefined, loginType: '1', musicid: '1152921504612345679' })
+  const wechat = { way: undefined, loginType: '1', musicid: '1152921504612345679' }
+  assert.equal(failure(() => refresh([good], wechat)).code, 'unavailable', '续期不能换到另一个账号')
+  refresh([{ code: 0, data: { ...good.data, str_musicid: wechat.musicid, loginType: 1 } }], wechat)
   assert.deepEqual([calls[0].comm.ct, calls[0].comm.tmeLoginType, calls[0].param.str_musicid], ['19', '1', '1152921504612345679'])
 })

@@ -254,7 +254,7 @@ function ask(path, options) {
   const lane = bucket + (login ? ':login' : '')
   checkCooling(lane, LIMITED)
   let answer = send(path, options)
-  if (NEED_VERIFY.includes(codeOf(answer)) && registerFirst()) answer = send(path, options)
+  if (bucket !== 'write' && NEED_VERIFY.includes(codeOf(answer)) && registerFirst()) answer = send(path, options)
   const code = codeOf(answer)
   if (NEED_VERIFY.includes(code)) throw coolDown(lane, LIMITED)
   if (!code && answer.status !== 0 || codes.includes(code)) return answer
@@ -651,6 +651,7 @@ function search(q) {
 function pageOf(q, max) { return /^\d+:\d+$/.test(q.cursor) ? q.cursor.split(':').map(Number) : [1, clamp(q.limit, 1, max)] }
 // turned 装成一页。got 是上游实际给了几条，和换出来的可能不同。
 function turned(items, page, size, total, got) {
+  if (!got && (page - 1) * size < total) throw incomplete()
   return { items, next: got > 0 && page * size < total ? page + 1 + ':' + size : undefined, total }
 }
 
@@ -849,7 +850,9 @@ function playlistTracks(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = readPlaylist(ref.id, begin, size)
   const total = countIn(data.count)
-  return paged(tracks(rowsIn(data.songs, total)), begin, size, total)
+  const rows = rowsIn(data.songs, total)
+  if (!rows.length && begin < total) throw incomplete()
+  return paged(tracks(rows), begin, size, total)
 }
 
 // paged 按偏移翻页。有下架的歌时给的会比要的少，按要了多少算，不然会重复。
@@ -956,6 +959,7 @@ function playlistSquare(q) {
     special_recommend: { withtag: 1, withsong: 0, sort: 1, ugc: 1, is_selected: 0, withrecommend: 1, area_code: 1, categoryid: int(category) }, req_multi: 1, retrun_min: 5, return_special_falg: 1,
   } }).data || {}
   const rows = list(data.special_list)
+  if (!rows.length && int(data.has_next)) throw incomplete()
   return { items: rows.map(row => playlist(row)).filter(Boolean), next: rows.length && int(data.has_next) ? String(page + 1) : undefined, filters: q.cursor ? undefined : categoryFilter(category) }
 }
 function categoryFilter(value) {
@@ -1033,9 +1037,12 @@ function myLists() {
   if (listsNow) return listsNow
   const rows = []
   for (let page = 1; page <= LISTS_MAX; page++) {
-    const got = rowsOf(ask('/v7/get_all_list', Object.assign({ router: CLOUD, query: { plat: 1 }, body: { userid: int(account().id), token: account().token, total_ver: 979, type: 2, page, pagesize: LISTS_PAGE } }, MINE)).data)
+    const data = ask('/v7/get_all_list', Object.assign({ router: CLOUD, query: { plat: 1 }, body: { userid: int(account().id), token: account().token, total_ver: 979, type: 2, page, pagesize: LISTS_PAGE } }, MINE)).data
+    const got = rowsOf(data)
     rows.push(...got)
-    listsCut = got.length >= LISTS_PAGE
+    const total = int(first(data.count, data.total))
+    if (got.length < LISTS_PAGE && (rows.length < total || data.has_more || int(data.has_next))) throw incomplete()
+    listsCut = total ? rows.length < total : got.length >= LISTS_PAGE
     if (!listsCut) break
   }
   listsNow = rows
@@ -1084,6 +1091,7 @@ function cloudPage(listid, q) {
 function myPlaylists() {
   const make = (row, editable) => playlist(Object.assign({}, row, { global_collection_id: gidOf(row) }), { editable, hint: JSON.stringify({ l: int(row.listid) }) })
   const rows = myLists().filter(row => !isLiked(row))
+  if (listsCut) throw incomplete()
   return {
     sections: [
       { title: '我建的', layout: 'cards', items: rows.filter(isMine).map(row => make(row, true)).filter(Boolean) },
@@ -1095,9 +1103,12 @@ const ALBUM_SOURCE = 2 // 收藏的专辑也在同一份列表里，不是歌单
 
 function follows() {
   const now = Math.floor(Date.now() / SECOND)
-  return rowsOf(ask('/v4/follow_list', Object.assign({ router: 'relationuser.kugou.com', query: { plat: 1 }, body: {
+  const data = ask('/v4/follow_list', Object.assign({ router: 'relationuser.kugou.com', query: { plat: 1 }, body: {
     merge: 2, need_iden_type: 1, ext_params: 'k_pic,jumptype,singerid,score', userid: int(account().id), type: 0, id_type: 0, p: rsaPlain(JSON.stringify({ clienttime: now, token: account().token })).toUpperCase(),
-  } }, MINE)).data)
+  } }, MINE)).data
+  const rows = rowsOf(data)
+  if (data.has_more || int(data.has_next) || rows.length < int(first(data.count, data.total))) throw incomplete()
+  return rows
 }
 function myArtists() {
   const items = follows().filter(row => int(row.singerid)).map(row => artist({ singerid: row.singerid, singername: first(row.singername, row.nickname, row.name), imgurl: first(row.pic, row.k_pic, row.imgurl) })).filter(Boolean)
@@ -1696,6 +1707,7 @@ function fromLogin(data, old) {
 }
 
 function pollPaste(value) {
+  selectClient() // 粘贴只支持正式版，不沿用上次扫码的版本
   const made = fromLogin(readPasted(value))
   if (!made) return failed('粘贴的内容里没有酷狗音乐的登录信息，要有 token 和 userid')
   // 粘贴的不一定还能用，要先确认。连不上时照实报错，让用户再点一次。
@@ -1760,7 +1772,7 @@ function refresh() {
     } catch (e) { throw fail('unavailable', '酷狗音乐给的新凭据解不开，稍后再试') }
   }
   const made = text(opened.token || data.token) && fromLogin(Object.assign({}, data, opened), old)
-  if (!made) throw fail('unavailable', '酷狗音乐没有给出新的凭据，稍后再试')
+  if (!made || made.userid !== old.userid || answer.status !== 1) throw fail('unavailable', '酷狗音乐没有给出新的凭据，稍后再试')
   return { step: 'done', credential: made }
 }
 

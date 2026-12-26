@@ -23,6 +23,13 @@ test('我喜欢、自己的歌单、收藏的歌单', () => {
   assert.equal(plugin.raw('music', 'browse', { node: 'my.liked' }).cache.scope, 'account')
 })
 
+test('账号里的内容缺页，浏览和回查都不能说已读完', () => {
+  const partial = { status: 1, data: { count: 2, info: [mine(2, '测试')] } }
+  const plugin = signed({ '/v7/get_all_list': partial, '/v4/follow_list': partial })
+  assert.equal(failure(() => plugin.music('browse', { node: 'my.playlists' })).code, 'unavailable')
+  assert.equal(failure(() => plugin.music('isFavorite', { items: [{ ref: { type: 'artist', id: '1' } }] })).code, 'unavailable')
+})
+
 test('每日推荐、关注的歌手', () => {
   const follow = { status: 1, error_code: 0, data: { lists: [{ singerid: 3520, nickname: '周杰伦', pic: 'http://singerimg.kugou.com/uploadpic/softhead/{size}/a.jpg' }] } }
   const plugin = signed({ '/everyday_song_recommend': samples.daily, '/v4/follow_list': (request, body) => { assert.equal(openRSA(body.p, true).token, ACCOUNT.token); return follow } })
@@ -130,6 +137,11 @@ test('扫码登录全过程', () => {
 })
 
 test('粘贴凭据：三种写法；过期的不收', () => {
+  const lite = signed(PROFILE, { credential: { ...ACCOUNT, platform: 'lite' } })
+  const pasted = lite.account('poll', { state: '{"way":"paste"}', input: { credential: JSON.stringify(ACCOUNT) } })
+  assert.equal(pasted.step, 'done')
+  assert.equal(pasted.credential.platform, undefined)
+  assert.ok(pasted.credential.expiresAt)
   const paste = (value, routes = PROFILE) => load({ routes }).account('poll', { state: '{"way":"paste"}', input: { credential: value } })
   for (const value of [JSON.stringify({ token: ACCOUNT.token, userid: ME }), `userid=${ME}; token=${ACCOUNT.token}; dfid=x`, `kg_mid=1; KuGoo=${encodeURIComponent(`KugooID=${ME}&KugooPwd=x&t=${ACCOUNT.token}&a_id=1014`)}`]) assert.equal(paste(value).credential.token, ACCOUNT.token, value)
   for (const value of ['', 'abc', 'token=1; userid=2', '{"token":"' + ACCOUNT.token + '"}']) assert.equal(paste(value).step, 'failed', value)
@@ -149,6 +161,9 @@ test('续期：解开新的令牌；失效要重新登录，断网不算', () =>
   assert.equal(renew(key => ({ status: 1, error_code: 0, data: { userid: ME, secu_params: seal(key, fresh) } })).credential.token, fresh)
   assert.equal(failure(() => renew({ status: 0, error_code: 20018 })).code, 'auth_required')
   assert.equal(failure(() => renew({ status: 1, error_code: 0, data: {} })).code, 'unavailable')
+  for (const answer of [{ data: { token: fresh } }, { status: 1, data: { token: fresh, userid: ME + 1 } }]) {
+    assert.equal(failure(() => renew(answer)).code, 'unavailable')
+  }
   assert.equal(failure(() => load().account('refresh')).code, 'auth_required')
 })
 

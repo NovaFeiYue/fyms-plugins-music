@@ -152,7 +152,7 @@ test('收藏夹跳过失效项，翻到下一页仍按上游页码', () => {
     const first = url.searchParams.get('pn') === '1'
     return {
       info: { title: '收藏', media_count: 21 },
-      medias: [{ ...row, type: 2, attr: 1 }, { ...row, type: 2, bvid: first ? bv : 'BV1234567891' }],
+      medias: [...Array(first ? 19 : 0).fill({ ...row, type: 2, attr: 1 }), { ...row, type: 2, bvid: first ? bv : 'BV1234567891' }],
       has_more: first,
     }
   })
@@ -163,6 +163,16 @@ test('收藏夹跳过失效项，翻到下一页仍按上游页码', () => {
   const second = music.children({ ...q, cursor: first.next }).data
   assert.equal(second.items[0].ref.id, 'BV1234567891')
   assert.equal(second.next, undefined)
+})
+
+test('收藏夹和合集缺页、短页不能当成已经读完', () => {
+  const page = (id, data, cursor = '2.0') => setup(() => data).music.children({ ref: { type: 'playlist', id }, relation: 'tracks', cursor })
+  for (const rows of [undefined, null, [], [row]]) {
+    assert.throws(() => page('fav.999', { info: { title: '收藏', media_count: 25 }, medias: rows, has_more: false }), { code: 'unavailable' })
+    assert.throws(() => page('season.999', { meta: { name: '合集', mid: 1, total: 25 }, archives: rows }), { code: 'unavailable' })
+  }
+  assert.throws(() => page('fav.999', { info: { title: '收藏', media_count: 0 }, medias: [], has_more: true }, ''), { code: 'unavailable' })
+  assert.equal(page('fav.999', { info: { title: '收藏', media_count: 0 }, medias: [] }, '').data.items.length, 0)
 })
 
 test('热歌榜不依赖年份顺序，优先 MV，缺少 MV 时使用关联视频', () => {

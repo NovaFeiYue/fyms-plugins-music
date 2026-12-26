@@ -113,6 +113,7 @@ test('刷新：沿用没变的字段，失效时要求重新登录', () => {
   wechat.account('refresh')
   assert.equal(wechat.asked()[0].comm.tmeLoginType, '1')
   const code = answer => failure(() => load({ credential: ACCOUNT, gateway: { Login: answer } }).account('refresh')).code
+  assert.equal(code({ code: 0, data: { ...FRESH, str_musicid: '100000002' } }), 'unavailable')
   assert.equal(code({ code: 1000 }), 'auth_required')
   assert.equal(code({ code: 20450 }), 'auth_required')
   for (const temporary of [500, 20261, 104604]) assert.equal(code({ code: temporary }), 'unavailable', String(temporary))

@@ -30,6 +30,7 @@ function open(answers, options = {}) {
   const plugin = load('ytmusic', { hosts: ['10.0.0.2'], ...options, reply(request) {
     const at = new URL(request.url), name = at.pathname.replace('/youtubei/v1/', '')
     const who = request.headers.Cookie ? 'my ' : /^Bearer/.test(request.headers.Authorization || '') ? 'tv ' : ''
+    if (who || request.headers.Authorization || name.startsWith('/o/oauth2/')) assert.equal(request.redirect, 'manual', name)
     if (at.host === 'music.youtube.com' || at.host === 'www.youtube.com') {
       if (who === 'my ') assert.match(request.headers.Authorization, /^SAPISIDHASH \d+_[0-9a-f]{40}( |$)/)
       if (who === 'tv ') assert.equal(request.json.context.client.clientName, 'TVHTML5', '手机登录的令牌只能用电视 App 的身份')
@@ -95,15 +96,54 @@ test('粘贴 Cookie：几种写法都认，只留登录用的，没登录的要�
   assert.match(paste(line, menu('0')).message, /没有登录/)
 })
 
-test('两种登录可以都有，后做的不冲掉先做的', () => {
-  const plugin = open({ 'my account/account_menu': menu('1', true) }, { credential: tvLogin({ lost: ['cookies'] }) })
-  const { credential } = plugin.data('account.poll', { state: '{"way":"cookie"}', input: { cookie: 'SAPISID=s1234; LOGIN_INFO=l1234' } })
-  assert.deepEqual([credential.tv.lasting, credential.cookies.SAPISID, credential.lost], ['lasting-value', 's1234', undefined])
+test('重新登录只合并同一账号、同一频道，无法核对时只保留新登录', () => {
+  const scan = (identity, credential) => open({
+    ...tvSite, '/o/oauth2/token': { access_token: 'a', refresh_token: 'r' },
+    'tv account/accounts_list': { accountItem: { ...identity, isSelected: true } },
+  }, { credential }).data('account.poll', { state: '{"way":"tv"}' }).credential
+  const paste = (identity, credential) => {
+    const answer = menu('1')
+    Object.assign(answer.actions[0].activeAccountHeaderRenderer, identity)
+    return open({ 'my account/account_menu': answer }, { credential }).data('account.poll', { state: '{"way":"cookie"}', input: { cookie: 'SAPISID=s1234' } }).credential
+  }
+  const one = { accountId: 'one', channelId: 'first' }
+  for (const other of [one, {}, { ...one, channelId: 'second' }, { ...one, accountId: 'two' }, { accountId: 'one' }]) {
+    assert.equal(!!paste(other, scan(one)).tv, one === other)
+    assert.equal(!!scan(other, paste(one)).cookies, one === other)
+  }
+  const old = open({ 'my like/like': { status: 401 }, 'tv like/like': { responseContext: {} } }, { credential: { ...tvLogin(), ...cookieLogin() } })
+  assert.equal(failure(() => old.data('music.favorite', { items: [{ ref: { type: 'track', id: ID(1) } }], on: true }, ctx)).code, 'auth_expired')
+  assert.equal(old.requests.length, 1)
+})
+
+test('先核对 Cookie，再换令牌，登录请求不跟随跳转', () => {
+  for (const status of [302, 502, 200]) {
+    const plugin = open({ ...tvSite, 'my account/account_menu': { status, body: {} } }, { credential: { ...tvLogin(), ...cookieLogin(), identity: 'checked' } })
+    assert.equal(failure(() => plugin.data('account.refresh', {}, ctx)).code, 'unavailable')
+    assert.equal(plugin.requests.length, 1)
+    assert.ok(plugin.requests[0].headers.Cookie)
+  }
+  const revoked = open({ '/o/oauth2/token': { status: 307, body: { access_token: 'new' } }, ...tvSite }, { credential: tvLogin() })
+  assert.equal(failure(() => revoked.data('account.refresh', {}, ctx)).code, 'unavailable')
+})
+
+test('退出只在正文里发送要撤销的令牌，撤销失败要提示', () => {
+  for (const status of [200, 308, 503]) {
+    const plugin = open({ '/revoke': { status } }, { credential: tvLogin() })
+    const logout = () => plugin.data('account.logout', {}, ctx)
+    if (status === 200) logout()
+    else assert.equal(failure(logout).code, 'unavailable')
+    const [request] = plugin.requests
+    assert.equal(request.url, 'https://oauth2.googleapis.com/revoke')
+    assert.equal(request.redirect, 'manual')
+    assert.equal(request.headers['Content-Type'], 'application/x-www-form-urlencoded')
+    assert.equal(new URLSearchParams(request.body).get('token'), tvLogin().tv.lasting)
+  }
 })
 
 test('续期：换令牌、看 Cookie 还在不在，一种失效时另一种照常', () => {
   const token = { access_token: 'a2', expires_in: 3600 }, gone = { status: 400, body: { error: 'invalid_grant' } }
-  const both = { ...tvLogin(), ...cookieLogin() }
+  const both = { ...tvLogin(), ...cookieLogin(), identity: 'checked' }
   const refresh = (credential, answers) => open({ ...tvSite, ...answers }, { credential }).data('account.refresh', {}, ctx).credential
   const fine = refresh(both, { '/o/oauth2/token': token, 'my account/account_menu': { status: 200, body: menu('1'), cookies: { SIDCC: 'cc-new' } } })
   assert.deepEqual([fine.tv.access, fine.tv.lasting, fine.cookies.SIDCC, fine.lost], ['a2', 'lasting-value', 'cc-new', undefined])
@@ -170,7 +210,7 @@ test('登录失效时：账号里的内容报出来，让 FYMS 去检查；有�
   assert.equal(failure(() => songs(open(dead, { credential: cookieLogin() }), 'my.liked')).code, 'auth_expired')
   assert.equal(failure(() => songs(open({ 'my browse': state('0') }, { credential: cookieLogin() }), 'my.playlists')).code, 'auth_expired')
   assert.equal(failure(() => songs(open({ 'tv browse:VLLM': { status: 401 } }, { credential: tvLogin() }), 'my.liked')).code, 'auth_expired')
-  assert.equal(songs(open({ ...dead, 'tv browse:VLLM': tvPage('LM', [5]) }, { credential: { ...tvLogin(), ...cookieLogin() } }), 'my.liked').items[0].ref.id, ID(5))
+  assert.equal(songs(open({ ...dead, 'tv browse:VLLM': tvPage('LM', [5]) }, { credential: { ...tvLogin(), ...cookieLogin(), identity: 'checked' } }), 'my.liked').items[0].ref.id, ID(5))
   assert.equal(failure(() => songs(open({}), 'my.playlists')).code, 'auth_required')
 })
 
@@ -187,6 +227,18 @@ test('收藏：歌、歌单、歌手、专辑各用各的写法，来不及的�
   assert.deepEqual([late.done, late.failed[0].later], [[ID(1)], true])
   const busy = open({ 'tv like/like': [ok, { status: 429 }] }, { credential: tvLogin() }).data('music.favorite', { items: [1, 2, 3].map(n => ({ ref: { type: 'track', id: ID(n) } })), on: true }, ctx)
   assert.deepEqual([busy.done, busy.failed.map(item => item.later), busy.retryAfterMs > 0], [[ID(1)], [true, true], true])
+})
+
+test('收藏结果不明或歌单缺续页时不能当成成功', () => {
+  const plugin = open({ 'tv like/like': {} }, { credential: tvLogin() })
+  assert.equal(failure(() => plugin.data('music.favorite', { items: [{ ref: { type: 'track', id: ID(1) } }], on: true }, ctx)).code, 'unavailable')
+  assert.equal(plugin.requests.length, 1)
+  const page = listPage([1], 'more')
+  delete page.contents.musicPlaylistShelfRenderer.contents[1].continuationItemRenderer.continuationEndpoint
+  assert.equal(failure(() => songs(open({ 'my browse:VLLM': page }, { credential: cookieLogin() }), 'my.liked')).code, 'unavailable')
+  const tv = tvPage('LM', [1])
+  const box = open({ 'tv browse:VLLM': tv, 'tv browse': { continuationContents: { playlistVideoListContinuation: {} } } }, { credential: tvLogin() })
+  assert.equal(failure(() => songs(box, 'my.liked', { cursor: 'tv|more' })).code, 'unavailable')
 })
 
 test('查有没有收藏：说得清才答', () => {

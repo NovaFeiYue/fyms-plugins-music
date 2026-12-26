@@ -281,7 +281,7 @@ function requestQimei(own) {
   const params = crypto.aesEncrypt(JSON.stringify(qimeiPayload(own)), secret, secret, 'cbc')
   const extra = JSON.stringify({ appKey: QIMEI_APP_KEY })
   const response = http.fetch(QIMEI_URL, {
-    method: 'POST', timeoutMs: Math.min(5 * SECOND, Math.max(remaining(), 500)),
+    method: 'POST', redirect: 'manual', timeoutMs: Math.min(5 * SECOND, Math.max(remaining(), 500)),
     headers: {
       'Content-Type': 'application/json', 'User-Agent': 'QQMusic', method: 'GetQimei',
       service: 'trpc.tme_datasvr.qimeiproxy.QimeiProxy', appid: 'qimei_qq_android',
@@ -365,7 +365,7 @@ function ask(requests, options) {
   checkCooling(lane)
   if (login && !signedIn) throw fail('auth_required', '还没有登录 QQ 音乐')
   let answer = send(requests, as, login, bucket, comm)
-  if (as === 'app' && codesOf(answer, requests).includes(NO_QIMEI_CODE)) {
+  if (bucket !== 'write' && as === 'app' && codesOf(answer, requests).includes(NO_QIMEI_CODE)) {
     qimei(true)
     answer = send(requests, as, login, bucket, comm)
   }
@@ -765,7 +765,8 @@ function search(q) {
   const [page, size] = /^\d+:\d+$/.test(q.cursor) ? q.cursor.split(':').map(Number) : [1, clamp(q.limit, 1, SEARCH_MAX)]
   const data = need(askSearch({ req: searchRequest(keyword, type, page, size) }).req)
   const meta = data.meta || {}
-  const more = int(meta.nextpage) > page && list(data.body && data.body[SEARCH_FIELDS[type]]).length > 0
+  const more = int(meta.nextpage) > page
+  if (more && !list(data.body && data.body[SEARCH_FIELDS[type]]).length) throw incomplete()
   return { items: searchItems(data, type, keyword), next: more ? page + 1 + ':' + size : undefined, total: int(meta.sum) }
 }
 
@@ -983,6 +984,7 @@ function children(q) {
 
 // paged 按偏移翻页。step 是这次实际读了多少条上游数据，与换出来的条数可能不同。
 function paged(items, begin, step, total) {
+  if (!step && begin < total) throw incomplete()
   const at = begin + step
   return { items, next: step > 0 && at < total ? String(at) : undefined, total }
 }
@@ -1018,6 +1020,7 @@ function artistWorks(ref, role, q) {
     { SingerMid: ref.id, IsQueryTabDetail: 1, TabID: role, PageNum: page, PageSize: size, Order: 0 }, { as: 'app' })
   const tab = Object.values(data).find(value => value && Array.isArray(value.List)) || {}
   const rows = list(tab.List)
+  if (!rows.length && (data.HasMore || tab.HasMore)) throw incomplete()
   return { items: tracks(rows), next: rows.length && (data.HasMore || tab.HasMore) ? String(page + 1) : undefined }
 }
 
@@ -1040,9 +1043,15 @@ function similarArtists(ref, q) {
 function playlistTracks(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = readPlaylist(askOne(...playlistRequest(ref.id, begin, size)))
+  return playlistPage(data, begin, size)
+}
+
+function playlistPage(data, begin, size) {
   // 有下架的歌时返回的会比要的少，翻页要按要了多少算，不然会重复。
   const total = countOf(data, 'total_song_num')
-  return paged(tracks(rowsOf(data, 'songlist', total)), begin, Math.min(size, Math.max(total - begin, 0)), total)
+  const rows = rowsOf(data, 'songlist', total)
+  if (!rows.length && begin < total) throw incomplete()
+  return paged(tracks(rows), begin, Math.min(size, Math.max(total - begin, 0)), total)
 }
 
 function chartTracks(ref, q) {
@@ -1111,6 +1120,7 @@ function trackPlaylists(ref, q) {
   const data = askOne('music.recommend.TrackRelationServer', 'GetRelatedPlaylist', { songid: i, vecPlaylist: seen })
   const rows = list(data.vecPlaylist)
   const next = seen.concat(rows.map(row => int(row.tid))).slice(-60).join(',')
+  if (int(data.hasMore) && (!next || next === q.cursor)) throw incomplete()
   return {
     items: rows.map(row => playlist({ id: row.tid, title: row.title, covers: [row.cover], owner: row.creator, count: row.songNum })).filter(Boolean),
     next: rows.length && int(data.hasMore) ? next : undefined,
@@ -1175,10 +1185,12 @@ function playlistSquare(q) {
   const data = need(answers.page)
   const result = { filters: q.cursor ? undefined : categoryFilter(answers.tags, category) }
   if (category === '0') {
-    return Object.assign(result, { items: feedItems(data), next: data.HasMore && list(data.List).length ? String(int(data.FromLimit) > at ? at + list(data.List).length : 0) : undefined })
+    if (data.HasMore && !list(data.List).length) throw incomplete()
+    return Object.assign(result, { items: feedItems(data), next: data.HasMore ? String(at + data.List.length) : undefined })
   }
   const content = data.content || {}
   const rows = list(content.v_item)
+  if (!rows.length && at * size < int(content.total_cnt)) throw incomplete()
   return Object.assign(result, {
     items: rows.map(row => row.basic && squarePlaylist(row.basic)).filter(Boolean), total: int(content.total_cnt) || undefined,
     next: rows.length && (at + 1) * size < int(content.total_cnt) ? String(at + 1) : undefined,
@@ -1201,6 +1213,7 @@ function artistList(q) {
   const data = askOne('music.musichallSinger.SingerList', 'GetSingerListIndex', param)
   const rows = list(data.singerlist)
   const total = int(data.total)
+  if (!rows.length && (page - 1) * ARTIST_PAGE < total) throw incomplete()
   return {
     items: rows.map(row => artist({ mid: row.singer_mid, name: row.singer_name, aliases: [row.other_name], region: row.country })).filter(Boolean),
     next: rows.length && page * ARTIST_PAGE < total ? String(page + 1) : undefined, total,
@@ -1250,8 +1263,7 @@ function myLiked(q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const request = playlistRequest(0, begin, size, { dirid: LIKED, enc_host_uin: euin(), userinfo: 0 })
   const data = readPlaylist(askOne(...request, MINE))
-  const total = countOf(data, 'total_song_num')
-  return paged(tracks(rowsOf(data, 'songlist', total)), begin, Math.min(size, Math.max(total - begin, 0)), total)
+  return playlistPage(data, begin, size)
 }
 
 // euin 是加密后的用户标识。凭据里没有时查一次：粘贴 Cookie 登录的可能没有。
@@ -1279,7 +1291,15 @@ function myPlaylists() {
     id: row.tid, title: row.dirName, covers: [row.bigpicUrl, row.picUrl, row.albumPicUrl], owner: row.nick, description: row.desc,
     count: row.songNum, plays: row.play_cnt, updated: row.updateTime, editable: true, hint: JSON.stringify({ dir: int(row.dirId) }),
   })).filter(Boolean)
-  const favorite = list(need(answers.favorite, true).v_list).map(row => playlist({
+  const saved = need(answers.favorite, true), total = countOf(saved, 'total'), rows = rowsOf(saved, 'v_list', total)
+  while (rows.length < total) {
+    if (!rows.length || remaining() < SECOND) throw incomplete()
+    const data = askOne(...FAVORITE_PLAYLISTS, { uin: euin(), offset: rows.length, size: 200 }, MINE)
+    const page = rowsOf(data, 'v_list', total)
+    if (!page.length || countOf(data, 'total') !== total) throw incomplete()
+    rows.push(...page)
+  }
+  const favorite = rows.map(row => playlist({
     id: row.tid, title: row.name, covers: [row.logo, row.albumPicUrl], owner: row.nickname, count: row.songnum, updated: row.updateTime,
   })).filter(Boolean)
   return { sections: [{ title: '我建的', layout: 'cards', items: own }, { title: '我收藏的', layout: 'cards', items: favorite }].filter(section => section.items.length) }
@@ -1689,6 +1709,7 @@ function idsOf(items) { return items.map(item => text(item.ref.id)) }
 // change 发一个写请求。返回码是 0 就算做成，已经是那个状态的也是 0。
 function change(module, method, param) {
   const answer = ask({ req: [module, method, param] }, { login: true, bucket: 'write' }).req
+  if (!Number.isInteger(answer.code) || answer.code === -1) throw incomplete()
   const code = int(answer.code)
   if (code && !LOGIN_CODES.includes(code)) {
     const reason = plain(answer.data && (answer.data.msg || answer.data.errMsg || answer.data.Msg))
@@ -2351,7 +2372,7 @@ function refresh() {
   const code = int(answer.code)
   if (LOGIN_DEAD.includes(code)) throw fail('auth_required', code !== 1000 && LOGIN_FAILURES[code] || 'QQ 音乐的登录已经失效，请重新登录')
   const made = fromLogin(need(answer, true), old)
-  if (!text(answer.data && answer.data.musickey) || !made) throw fail('unavailable', 'QQ 音乐没有给出新的凭据，稍后再试')
+  if (answer.code !== 0 || !text(answer.data && answer.data.musickey) || !made || made.musicid !== text(old.musicid)) throw fail('unavailable', 'QQ 音乐没有给出新的凭据，稍后再试')
   return { step: 'done', credential: made }
 }
 

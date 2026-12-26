@@ -242,6 +242,58 @@ test('回答残缺是暂时取不到：不标下架，不跳过歌单里的歌',
   assert.equal(code(() => kids(only('/v1/album/21', broken), 'album', 21)), 'unavailable')
 })
 
+test('搜索、匹配和提示分清没有结果和回答残缺', () => {
+  const find = result => only('/cloudsearch/pc', { code: 200, result })
+  const search = result => find(result).music('search', { query: '歌', type: 'track' })
+  const match = result => find(result).music('match', { items: [{ title: '歌' }] })
+  for (const result of [undefined, {}, { songCount: 1 }, { songs: {} }, { songs: null }]) {
+    assert.equal(code(() => search(result)), 'unavailable')
+    assert.equal(code(() => match(result)), 'unavailable')
+  }
+  assert.deepEqual(search({ songs: [] }).items, [])
+  assert.deepEqual(match({ songCount: 0 }).results, [{ items: [] }])
+  const suggest = result => only('/search/suggest/web', { code: 200, result }).music('suggest', { query: '歌' })
+  assert.equal(code(() => suggest(undefined)), 'unavailable')
+  assert.equal(code(() => suggest({ order: ['songs'] })), 'unavailable')
+  assert.deepEqual(suggest({ artists: [{ name: '甲' }] }).items, ['甲'])
+  assert.equal(code(() => only('/search/hot', { code: 200, result: {} }).music('hot', {})), 'unavailable')
+})
+
+test('浏览、相似内容和播放缺少列表时不能当成空', () => {
+  const broken = () => ({ body: { code: 200 } })
+  const plugin = open({ login: true, override: broken })
+  for (const node of ['charts', 'playlists', 'artists', 'albums', 'tracks', 'my.daily', 'my.radio']) {
+    assert.equal(code(() => plugin.music('browse', { node })), 'unavailable', node)
+  }
+  for (const [type, relation] of [['track', 'similar'], ['artist', 'similar'], ['track', 'playlists']]) {
+    assert.equal(code(() => plugin.music('children', { ref: ref(type, 1), relation })), 'unavailable', relation)
+  }
+  assert.equal(code(() => plugin.music('resolve', { ref: ref('track', 1), tier: 'standard' })), 'unavailable')
+  const square = open({ override: () => ({ body: { code: 200, playlists: [] } }) })
+  assert.equal(code(() => square.music('browse', { node: 'playlists' })), 'unavailable', '缺分类')
+  assert.deepEqual(square.music('browse', { node: 'playlists', cursor: '10' }).items, [])
+  const home = open({ override: path => path === '/album/new' ? { body: { code: 200, albums: [{ id: 1, name: '新碟' }] } } : broken() })
+  assert.equal(home.music('browse', { node: 'home' }).sections.length, 1, '保留能取到的栏目')
+  assert.match(failure(() => plugin.music('browse', { node: 'home' })).message, /回答缺了一部分/)
+})
+
+test('歌单缺部分编号、总数或下一页说明没读完时不能报成功', () => {
+  const write = only('/song/like', {}, { login: true })
+  assert.equal(code(() => write.music('favorite', { items: [{ ref: ref('track', 2) }], on: true })), 'unavailable')
+  assert.equal(write.calls.length, 1)
+  const playlist = { id: 3, name: '歌单', trackCount: 2, trackIds: [{ id: 1 }] }
+  assert.equal(code(() => only('/v6/playlist/detail', { code: 200, playlist }).music('children', { ref: ref('playlist', 3), relation: 'tracks' })), 'unavailable')
+  for (const answer of [{ artists: [], more: true }, { artists: null }]) {
+    assert.equal(code(() => only('/v1/artist/list', { code: 200, ...answer }).music('browse', { node: 'artists' })), 'unavailable')
+  }
+})
+
+test('MV 详情 404 不能标下架，解析播放仍提示地区受限', () => {
+  const plugin = only('/v1/mv/detail', { code: 404 }), q = { ref: ref('mv', 2) }
+  assert.equal(code(() => plugin.music('get', q)), 'region_blocked')
+  assert.equal(plugin.music('resolveMv', q).denied.reason, 'region')
+})
+
 test('查收藏：没翻完、没查到的不能说成没有收藏', () => {
   const ask = (override, type, id) => open({ login: true, override }).music('isFavorite', { items: [{ ref: ref(type, id) }] })
   const pages = (at, field, last) => (path, p) => path === at && { body: { code: 200, [field === 'data' ? 'hasMore' : 'more']: !p.offset, [field]: p.offset ? last : Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, creator: { userId: 5 } })) } }

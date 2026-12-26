@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.bilibili",
   "name": "哔哩哔哩音乐",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "听音乐区视频的声音。搜索、热门榜、按 UP 主浏览，导入公开收藏夹、合集和分 P 视频，不用登录",
   "author": "FYMS",
   "homepage": "https://www.bilibili.com",

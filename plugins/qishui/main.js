@@ -272,10 +272,13 @@ function ask(address, { headers, body, bucket = 'default', account = false, maxM
     usedAccount = true
     headers = Object.assign({}, headers, { Cookie: cookieLine(signedIn.cookies) })
   }
+  const options = { headers, bucket }
+  if (known) options.redirect = 'manual'
+  if (body !== undefined) Object.assign(options, { method: 'POST', body: JSON.stringify(body) })
   let response
   for (let i = 0; i < 2; i++) {
-    response = http.fetch(address, Object.assign({ headers, bucket, timeoutMs: timeout(maxMs, NAME) }, body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) }))
-    if (response.status !== 200 || text(response.body)) break
+    response = http.fetch(address, { ...options, timeoutMs: timeout(maxMs, NAME) })
+    if (bucket === 'write' || response.status !== 200 || text(response.body)) break
   }
   if (response.status === 429 || response.status === 403) throw coolDown(lane, LIMITED)
   if (known && wantsCheck(response)) throw coolDown(lane, '汽水音乐要求人工验证，这里做不了。过一会儿再试，一直这样就重新登录')
@@ -283,7 +286,7 @@ function ask(address, { headers, body, bucket = 'default', account = false, maxM
   if (!answer || typeof answer !== 'object') throw fail('unavailable', '汽水音乐返回了看不懂的内容（状态码 ' + response.status + '）')
   const code = int(answer.status_code || answer.err_no)
   if (code === GONE) throw fail('not_found', '汽水音乐里已经没有这一项了')
-  if (known && !code) adopt(response)
+  if (known && !code && (answer.status_code === 0 || answer.err_no === 0 || answer.my_info || answer.track)) adopt(response)
   if (code === LOGIN_NEEDED) throw known ? fail('auth_expired', EXPIRED) : fail('auth_required', '这项内容要登录汽水音乐才能看')
   if (code) {
     const reason = plain((answer.status_info || {}).status_msg).slice(0, 60)
@@ -421,7 +424,7 @@ function askSearch(type, keyword, cursor) {
   const group = list(answer.data && answer.data.result_groups)[0] || {}
   const rows = list(group.data).map(row => row.entity || {})
   const items = rows.map(row => type === 'track' ? track(row.track) : type === 'artist' ? artist(row.artist && row.artist.base_info) : playlist(row.playlist)).filter(Boolean)
-  return { items, next: rows.length && group.has_more && /^\d+$/.test(text(group.next_cursor)) ? text(group.next_cursor) : undefined }
+  return { items, next: more(group, cursor) }
 }
 
 function search(q) {
@@ -521,10 +524,12 @@ function albumTracks(ref) {
   return { items, total: items.length }
 }
 
-// more 是下一页的游标，没有下一页或没有前进时没有。
+// 游标可能超过安全整数。明确说还有下一页时，不能把坏游标当成已经读完。
 function more(answer, cursor) {
+  if (!answer.has_more) return undefined
   const next = text(answer.next_cursor)
-  return answer.has_more && /^\d+$/.test(next) && next !== cursor ? next : undefined
+  if (!/^\d{1,20}$/.test(next) || BigInt(next) <= BigInt(cursor || 0)) throw fail('unavailable', '汽水音乐没有给出下一页的位置，稍后再试')
+  return next
 }
 function startAt(q) { return /^\d+$/.test(q.cursor) ? q.cursor : '0' }
 
@@ -539,7 +544,7 @@ function artistTracks(ref, q) {
       if (!items.length) throw e
       break // 前面读到的照给，下次从这里接着读
     }
-    items.push(...tracks(answer.tracks))
+    items.push(...tracks(rowsIn(answer, 'tracks')))
     cursor = next
     next = more(answer, cursor)
   }
@@ -549,7 +554,7 @@ function artistTracks(ref, q) {
 function artistAlbums(ref, q) {
   const cursor = startAt(q)
   const answer = app('artists/' + wantID(ref) + '/albums', { cursor, count: clamp(q.limit, 1, 30) })
-  return { items: list(answer.albums).map(album).filter(Boolean).map(item => { delete item.description; return item }), next: more(answer, cursor) }
+  return { items: rowsIn(answer, 'albums').map(album).filter(Boolean).map(item => { delete item.description; return item }), next: more(answer, cursor) }
 }
 
 // playlistTracks：下架的歌不给，所以常常比要的少，按游标翻。
@@ -560,7 +565,9 @@ function playlistTracks(ref, q) {
   return { items: songsIn(answer), next: more(answer, cursor) }
 }
 function songsIn(answer) {
-  return tracks(rowsIn(answer, 'media_resources').filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track)))
+  const rows = rowsIn(answer, 'media_resources')
+  if (!rows.length && (answer.has_more || int(answer.playlist.count_tracks))) throw fail('unavailable', '汽水音乐没有给出歌单里的歌，稍后再试')
+  return tracks(rows.filter(row => row.type === 'track').map(row => row.entity && (row.entity.track || row.entity.track_wrapper && row.entity.track_wrapper.track)))
 }
 
 function chartTracks(ref) {
@@ -613,6 +620,7 @@ function playlistSquare(q) {
   const page = Math.max(int(q.cursor), 0)
   const answer = app('feed/playlist-square', undefined, Object.assign({ category_id: 0 }, page ? { cursor: String(page * 10), count: 10 } : {}))
   const items = list(answer.items).map(row => row.entity && row.entity.playlist && playlist(row.entity.playlist)).filter(Boolean)
+  if (answer.has_more && !items.length) throw fail('unavailable', '汽水音乐没有给出这一页的歌单，稍后再试')
   return { items, next: items.length && answer.has_more && page + 1 < SQUARE_PAGES ? String(page + 1) : undefined }
 }
 
@@ -626,7 +634,9 @@ function needLogin() { if (!signedIn) throw fail('auth_required', '要先登录�
 // rowsOf 读账号里的一页列表。上游在一项都没有时常常连这个字段也不给，写明还有内容的才算没读到。
 function rowsOf(answer, field) {
   if (answer[field] === undefined && !answer.has_more && !int(answer.total_num)) return []
-  return rowsIn(answer, field)
+  const rows = rowsIn(answer, field)
+  if (!rows.length && (answer.has_more || int(answer.total_num))) throw fail('unavailable', '汽水音乐没有给出这一页的内容，稍后再试')
+  return rows
 }
 
 const LIST_PAGE = 50
@@ -736,7 +746,6 @@ function askPlayer(ref) {
     refused = e.message
     got = playerOf(askTrack(ref, false))
   }
-  if (got.clipped) return Object.assign(got, { refused })
   const kept = [], sealed = got.sealed.slice(), unread = []
   for (const file of got.files) {
     const plain = file.quality.codec ? isPlainFlac(ref.id, file) : true
@@ -749,7 +758,7 @@ function askPlayer(ref) {
 // isPlainFlac 读文件开头，确认真的是普通 FLAC：上游可能没写明加密，内容却是加密的。看过的记一个月。
 // 没读到时返回 undefined：这一次先给低一档的，也不记，下次再看。
 function isPlainFlac(id, file) {
-  const key = 'flac:' + id + ':' + file.quality.key, seen = store.get(key)
+  const key = 'flac:' + id + ':' + file.quality.key + ':' + crypto.md5(file.address), seen = store.get(key)
   if (seen !== null && seen !== undefined) return !!seen.plain
   try {
     const { body } = http.fetch(file.address, { headers: { Range: 'bytes=0-16383' }, encoding: 'bytes', timeoutMs: timeout(3.5 * SECOND, NAME) })
@@ -769,7 +778,8 @@ function playerOf(answer) {
   const song = answer.track, player = answer.track_player || {}
   const model = typeof player.video_model === 'string' ? parseJSON(player.video_model) || {} : player.video_model || {}
   const length = Math.round(Number(model.video_duration) * SECOND) || 0, whole = int(song.duration)
-  const rows = list(model.video_list).filter(row => row && row.video_meta)
+  const rows = list(model.video_list).filter(row => row && row.video_meta).flatMap(row =>
+    [row.main_url, row.backup_url].map(text).filter(address => /^https?:\/\//.test(address)).map(address => ({ ...row, address })))
   const sealed = QUALITIES.filter(quality => rows.some(row => row.video_meta.quality === quality.name && isSealed(row))).map(quality => quality.label)
   return { answer, song, player, length, whole, files: filesOf(rows), sealed, clipped: !!length && !!whole && length < whole - SHORTER }
 }
@@ -777,7 +787,7 @@ function playerOf(answer) {
 // isSealed：加密的文件，各处的写法不一样，有一处写了就算。
 function isSealed(row) {
   const info = row.encrypt_info || {}, meta = row.video_meta || {}
-  return !!(row.encrypt || info.encrypt || info.spade_a || info.kid || row.spade_a || row.play_auth || meta.encrypt || meta.encryption_method || /[#&?](?:auth|spade_a)=/.test(text(row.main_url)))
+  return !!(row.encrypt || info.encrypt || info.spade_a || info.kid || row.spade_a || row.play_auth || meta.encrypt || meta.encryption_method || /[#&?](?:auth|spade_a)=/i.test(row.address))
 }
 
 // filesOf 从好到差排好，只留普通格式的。
@@ -786,7 +796,7 @@ function filesOf(rows) {
     const row = rows.find(one => one.video_meta.quality === quality.name && !isSealed(one))
     if (!row) return null
     const { vtype, codec_type: codec, size, bitrate, real_bitrate: real, audio_sample_rate: rate } = row.video_meta
-    const address = [row.main_url, row.backup_url].map(text).find(value => /^https?:\/\//.test(value)), format = text(vtype).toLowerCase()
+    const address = row.address, format = text(vtype).toLowerCase()
     if (!address || !(quality.codec || AAC).test(text(codec)) || !(format === 'm4a' || format === 'mp4' || quality.codec && format === 'flac')) return null
     return { quality, address: https(address), size: int(size), bitrate: int(real || bitrate), container: format === 'flac' ? 'flac' : 'mp4', sampleRate: int(rate) }
   }).filter(Boolean)
@@ -948,7 +958,7 @@ function register() {
   try {
     const response = http.fetch('https://api.qishui.com/service/2/desktop/device_register/?' + form(query), {
       method: 'POST', headers: { 'User-Agent': PC_HEADERS['User-Agent'], 'Content-Type': 'application/json' }, body: JSON.stringify({ header, gen_time: Date.now(), magic_tag: 'ss_app_log' }),
-      bucket: 'login', timeoutMs: timeout(4 * SECOND, NAME),
+      bucket: 'login', redirect: 'manual', timeoutMs: timeout(4 * SECOND, NAME),
     })
     const got = parseJSON(response.body) || {}, own = { device: text(got.device_id_str), install: text(got.install_id_str), cdid }
     if (/^[1-9]\d{9,19}$/.test(own.device) && /^[1-9]\d{9,19}$/.test(own.install)) store.set('device', own)
@@ -1053,14 +1063,27 @@ function decodeSafe(value) {
 
 // pairsOf 认几种写法：「a=1; b=2」、一行一个、浏览器插件导出的 JSON、cookies.txt，前面带着 Cookie: 也行。
 function pairsOf(pasted) {
-  const found = {}, set = (name, value) => { if (/^[\w.-]{1,64}$/.test(name) && value && !/[\s;,"]/.test(value)) found[name] = value }
+  const found = {}, set = (name, value) => { if (LOGIN_COOKIE.test(name) && value && !/[\s;,"]/.test(value)) found[name] = value }
+  const accepts = (domain, hostOnly, path) => {
+    const host = text(domain).toLowerCase().replace(/^\./, '')
+    return (!path || path === '/') && (host === 'api.qishui.com' || host === 'qishui.com' && !hostOnly)
+  }
   const json = /^\s*[[{]/.test(pasted) ? parseJSON(pasted) : undefined
-  if (Array.isArray(json)) json.forEach(row => row && set(text(row.name), text(row.value)))
-  else if (json) Object.keys(json).forEach(name => typeof json[name] === 'string' && set(name, text(json[name])))
-  else {
+  if (Array.isArray(json)) {
+    for (const row of json) {
+      if (!row || !accepts(row.domain, row.hostOnly, row.path) || row.secure !== undefined && typeof row.secure !== 'boolean') continue
+      set(text(row.name), text(row.value))
+    }
+  } else if (json) {
+    if (json.domain === undefined) Object.keys(json).forEach(name => typeof json[name] === 'string' && set(name, text(json[name])))
+  } else {
+    if (/^\s*[[{]/.test(pasted)) return found
     for (const part of pasted.replace(/^\s*cookie\s*:/i, '').split(/[;\r\n]+/)) {
-      const cells = part.split('\t')
-      if (cells.length >= 7) { set(text(cells[5]), text(cells[6])); continue }
+      const cells = part.replace(/^#HttpOnly_/, '').split('\t')
+      if (cells.length >= 7) {
+        if (accepts(cells[0], cells[1] !== 'TRUE', cells[2]) && /^(TRUE|FALSE)$/.test(cells[3])) set(text(cells[5]), text(cells[6]))
+        continue
+      }
       const at = part.indexOf('=')
       if (at > 0) set(text(part.slice(0, at)), text(part.slice(at + 1)).replace(/^"|"$/g, ''))
     }
@@ -1076,10 +1099,9 @@ function pollPaste(input) {
   return finish(cookies, '粘贴的有：' + names(cookies), 0)
 }
 
-// 凭据最多 16 KB。太长时只留和登录有关的。
-const LOGIN_COOKIE = /^(?:sessionid|s?sid_|uid_tt|passport_|odin_tt|ttwid|n_mh|d_ticket|session_tlb_tag|multi_sids)/
+// 只留登录用的字段，旧版导入的也在发出前过滤。目标始终是 HTTPS。
+const LOGIN_COOKIE = /^(?:sessionid|sessionid_ss|sid_tt|sid_guard|sid_ucp_v1|ssid_ucp_v1|uid_tt|uid_tt_ss|passport_csrf_token|passport_csrf_token_default|passport_mfa_token|odin_tt|ttwid|n_mh|d_ticket|session_tlb_tag|multi_sids)$/
 function trimmed(cookies) {
-  if (cookieLine(cookies).length < 10000) return cookies
   return Object.fromEntries(Object.entries(cookies).filter(([name, value]) => LOGIN_COOKIE.test(name) && value.length < 2000))
 }
 
@@ -1178,16 +1200,29 @@ const RENEW_EVERY = DAY // 每天续一次，也顺便看登录还有没有效
 function refresh() {
   let cookies = Object.assign({}, signedIn.cookies)
   try {
-    const { response } = passport('token/beat/web/', { cookies })
+    const { response, answer, data } = passport('token/beat/web/', { cookies })
     const got = response.cookies || {}
-    if (['sessionid', 'sid_tt', 'sid_guard'].some(name => text(got[name]))) merged(cookies, response)
+    if (response.status === 200 && answer.message === 'success' && !int(answer.error_code || data.error_code || answer.status_code) &&
+        ['sessionid', 'sid_tt', 'sid_guard'].some(name => text(got[name]))) merged(cookies, response)
   } catch (e) { if (e.code === 'rate_limited') throw e }
-  const old = signedIn, fresh = cookieLine(cookies) !== cookieLine(old.cookies)
+  const old = signedIn
   if (!cookies.sessionid) cookies.sessionid = sessionOf(cookies)
-  signedIn = { cookies, uid: old.uid }
-  try { whoami() } catch (e) {
+  // 新的被拒绝或账号不对，先用原来的再核对。核对超时让宿主保留旧凭据。
+  const verify = () => {
+    if (whoami().id !== old.uid) throw fail('unavailable', '汽水音乐返回的账号不一致，请稍后再试')
+  }
+  try {
+    if (cookieLine(cookies) !== cookieLine(old.cookies)) {
+      signedIn = { cookies, uid: old.uid }
+      try { verify() } catch (e) {
+        if (e.code === 'rate_limited') throw e
+        signedIn = old
+        verify()
+      }
+    } else verify()
+  } catch (e) {
     if (e.code === 'auth_expired') throw fail('auth_required', '汽水音乐的登录失效了。免费的歌照常能放，会员歌暂时只有试听。')
-    if (!fresh) throw e // 新的已经发下来了，就要留住，下次再核对
+    throw e
   }
   cookies = signedIn.cookies
   return { step: 'done', credential: compact({ cookies: trimmed(cookies), uid: old.uid, expiresAt: expiryOf(cookies), refreshAfter: Date.now() + RENEW_EVERY }) }
@@ -1419,6 +1454,7 @@ const LASTING = {
 function signed(table) {
   return Object.fromEntries(Object.entries(table).map(([name, run]) => [name, (q, ctx) => {
     signedIn = typeof credential === 'undefined' ? null : credential
+    if (signedIn) signedIn = { ...signedIn, cookies: trimmed(signedIn.cookies) }
     usedAccount = renewed = false
     warning = ''
     const result = run(q, ctx)

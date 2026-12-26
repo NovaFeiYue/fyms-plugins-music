@@ -172,6 +172,7 @@ function hits(query, page) {
   const last = store.get('hits')
   if (last && last.key === key) return last
   const data = ask('search', 'web-interface/wbi/search/type', { keyword: query, page, search_type: 'video', tids: 3 }, true)
+  if (page < data.numPages && !list(data.result).length) throw unavailable()
   const rows = list(data.result).filter(r => BV.test(r.bvid) && r.author && r.title).map(r => ({
     bvid: r.bvid, title: plain(r.title), author: plain(r.author), mid: r.mid, pic: r.pic, face: r.upic,
     duration: r.duration, videos: Number((/(\d+)\s*[Pp集]/.exec(r.episode_count_text) || [])[1] || r.videos),
@@ -253,10 +254,18 @@ function partsInfo(row) {
   return { ref: { type: 'playlist', id: row.bvid }, title: plain(row.title), owner: uploader(row).name, cover: image(row.pic), trackCount: row.videos || undefined }
 }
 
+// 先按上游原始条数核对，再过滤失效视频，避免残页被跟随更新当成删歌。
+function collectionRows(rows, total, page, more) {
+  const remaining = total - (page - 1) * 20
+  if (!Number.isSafeInteger(total) || total < 0 || !Array.isArray(rows) ||
+      rows.length < Math.min(20, remaining) || more && !rows.length || !more && remaining > rows.length) throw unavailable()
+  return rows
+}
+
 function collection(id, page) {
   const [, type, number] = /^(fav|season)\.([1-9]\d{0,18})$/.exec(id) || []
   if (!number) throw unsupported()
-  const saved = store.get('collection')
+  const saved = store.get('collection-v2')
   if (saved && saved.info.ref.id === id && saved.page === page) return saved
   const ref = { type: 'playlist', id }
   let info, rows, more
@@ -265,20 +274,21 @@ function collection(id, page) {
     const meta = data.info
     if (!meta || !meta.title) throw unavailable()
     info = { ref, title: plain(meta.title), owner: uploader(meta).name, cover: image(meta.cover), trackCount: meta.media_count }
-    rows = list(data.medias).filter(row => row.type === 2 && !(row.attr & 1))
     more = !!data.has_more
+    rows = collectionRows(data.medias, meta.media_count, page, more).filter(row => row.type === 2 && !(row.attr & 1))
   } else {
     // 合集号已能唯一定位。用实际返回的创建者，不信分享链接里的用户号。
     const data = ask('season', 'polymer/web-space/seasons_archives_list', { season_id: number, mid: 0, page_num: page, page_size: 20 })
     const meta = data.meta
     if (!meta || !meta.name || !meta.mid) throw unavailable()
+    more = page * 20 < meta.total
+    const archives = collectionRows(data.archives, meta.total, page, more)
     const owner = { mid: meta.mid, name: artist(text(meta.mid)).title }
     info = { ref, title: plain(meta.name), owner: owner.name, cover: image(meta.cover), trackCount: meta.total }
-    rows = list(data.archives).map(row => ({ ...row, owner: row.owner || owner }))
-    more = page * 20 < meta.total
+    rows = archives.map(row => ({ ...row, owner: row.owner || owner }))
   }
   const value = { info, rows: rows.map(row => track(row)).filter(Boolean), more, page }
-  store.set('collection', value, 180)
+  store.set('collection-v2', value, 180)
   return value
 }
 

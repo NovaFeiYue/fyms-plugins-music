@@ -220,7 +220,7 @@ test('回答残缺是暂时取不到：不标下架，不当成歌单到底了',
   for (const [type, gateway] of [['track', { get_song_detail_yqq: ok({}) }], ['playlist', { CgiGetDiss: ok({}) }], ['artist', { GetSingerDetail: ok({}), GetSingerSongList: ok({}), GetAlbumList: ok({}) }],
     ['album', { GetAlbumDetail: ok({}), GetAlbumSongList: ok({}) }], ['chart', { GetDetail: ok({}) }]]) assert.equal(code('get', at(type), gateway), 'unavailable', type)
   const songs = Array.from({ length: 60 }, (_, i) => ({ id: i + 1, mid: 'm' + i, name: '歌' + i }))
-  for (const data of [{ songlist: songs }, { total_song_num: 100 }, { total_song_num: 100, songlist: null }, { total_song_num: null, songlist: songs }]) assert.equal(code('children', at('playlist', 'tracks'), { CgiGetDiss: ok(data) }), 'unavailable', Object.keys(data).join())
+  for (const data of [{ songlist: songs }, { total_song_num: 100 }, { total_song_num: 100, songlist: [] }, { total_song_num: 100, songlist: null }, { total_song_num: null, songlist: songs }]) assert.equal(code('children', at('playlist', 'tracks'), { CgiGetDiss: ok(data) }), 'unavailable', Object.keys(data).join())
   assert.deepEqual(load({ gateway: { CgiGetDiss: ok({ total_song_num: 0, songlist: null }) } }).music('children', at('playlist', 'tracks')).items, [], '写明是 0 的才是空的')
   assert.equal(load({ gateway: { CgiGetDiss: ok({ total_song_num: 100, songlist: songs }) } }).music('children', at('playlist', 'tracks')).next, '60')
   assert.equal(code('children', at('album', 'tracks'), { GetAlbumSongList: ok({}) }), 'unavailable')

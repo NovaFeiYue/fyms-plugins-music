@@ -81,7 +81,7 @@ function send(path, param, options) {
     },
   })
   const answer = parseJSON(response.body)
-  if (!answer) throw fail('unavailable', '网易云音乐没有正常回答（状态码 ' + response.status + '）')
+  if (response.status !== 200 || !answer) throw fail('unavailable', '网易云音乐没有正常回答（状态码 ' + response.status + '）')
   return { answer, response }
 }
 
@@ -134,7 +134,7 @@ function track(song) {
     hint: JSON.stringify({ f: int(song.fee), q: qualities }), // 有哪几档、各多大，放歌时给页面列出来
   })
 }
-function tracks(songs) { return list(songs).filter(song => song && int(song.id) && text(song.name)).map(track) }
+function tracks(songs) { return songs.filter(song => song && int(song.id) && text(song.name)).map(track) }
 
 const ALBUM_KINDS = { 专辑: 'album', 'EP/Single': 'ep', EP: 'ep', Single: 'single', 单曲: 'single', 精选集: 'compilation', 合集: 'compilation', 现场版: 'live', Live: 'live', 原声带: 'soundtrack' }
 function album(item) {
@@ -165,7 +165,7 @@ function mv(item) {
     durationMs: int(item.duration) || undefined, releaseDate: /^\d{4}-\d{2}-\d{2}/.test(text(item.publishTime)) ? text(item.publishTime).slice(0, 10) : undefined, playCount: int(item.playCount) || undefined,
   })
 }
-const some = make => items => list(items).filter(item => item && int(item.id) && text(item.name)).map(item => make(item))
+const some = make => items => items.filter(item => item && int(item.id) && text(item.name)).map(item => make(item))
 const albums = some(album), artists = some(artist), playlists = some(playlist), mvs = some(mv)
 
 // ---- 分页 ----
@@ -174,6 +174,8 @@ function offsetOf(q) { return Math.max(int(q.cursor), 0) }
 // paged：more 是上游说还有没有，没说时按有没有给满算。
 function paged(items, q, got, total, more) {
   const next = offsetOf(q) + got
+  if (!got && (more || next < total)) throw incomplete()
+  if (more === false && next < total) throw incomplete()
   const further = more === undefined ? total ? next < total : got >= limitOf(q) : more
   return Object.assign({ items }, compact({ next: got && further ? String(next) : undefined, total: total || undefined }))
 }
@@ -186,35 +188,43 @@ function slice(items, q) {
 
 const KINDS = { track: [1, 'songs', 'songCount', tracks], lyric: [1006, 'songs', 'songCount', tracks], album: [10, 'albums', 'albumCount', albums], artist: [100, 'artists', 'artistCount', artists], playlist: [1000, 'playlists', 'playlistCount', playlists], mv: [1004, 'mvs', 'mvCount', mvs] }
 
-function look(words, type, limit, offset) {
-  return ask('/cloudsearch/pc', { s: words, type, limit, offset, total: true }).result || {}
+function look(words, kind, limit, offset) {
+  const [type, field, count] = kind
+  const found = ask('/cloudsearch/pc', { s: words, type, limit, offset, total: true }).result || {}
+  // 没有命中时有时只给总数，不给列表。不能把缺少总数也当成零。
+  const rows = found[field] === undefined && (found[count] === 0 || found[count] === '0') ? [] : rowsOf(found, field)
+  return { rows, total: int(found[count]) }
 }
 
 function search(q) {
   const kind = KINDS[q.type]
   if (!kind) throw fail('unsupported', '不支持这种搜索')
-  const [type, field, count, make] = kind
-  const found = look(text(q.query), type, limitOf(q), offsetOf(q)), rows = list(found[field])
+  const [, , , make] = kind
+  const { rows, total } = look(text(q.query), kind, limitOf(q), offsetOf(q))
   const items = make(rows)
   // 按歌词找到的，标出命中的那一句。
   if (q.type === 'lyric') for (const item of items) {
     const row = rows.find(one => String(one.id) === item.ref.id), hit = list(row && row.lyrics).find(line => /<b>/.test(line))
     if (hit) item.matched = text(hit.replace(/<\/?b>/g, ''))
   }
-  return paged(items, q, rows.length, int(found[count]))
+  return paged(items, q, rows.length, total)
 }
 
 function suggest(q) {
-  const found = ask('/search/suggest/web', { s: text(q.query), limit: 8 }).result || {}
-  const words = list(found.songs).map(song => text(song.name) + ' ' + text((list(song.artists)[0] || {}).name)).concat(list(found.artists).map(one => text(one.name)), list(found.albums).map(one => text(one.name)))
+  const found = ask('/search/suggest/web', { s: text(q.query), limit: 8 }).result
+  if (!found || typeof found !== 'object' || Array.isArray(found)) throw incomplete()
+  // 提示可以只给一类，列在 order 里的类别才一定要有。
+  const order = found.order === undefined ? [] : rowsOf(found, 'order')
+  const group = key => found[key] === undefined && !order.includes(key) ? [] : rowsOf(found, key)
+  const words = group('songs').map(song => text(song.name) + ' ' + text((list(song.artists)[0] || {}).name)).concat(group('artists').map(one => text(one.name)), group('albums').map(one => text(one.name)))
   return { items: [...new Set(words.map(text).filter(Boolean))].slice(0, 10) }
 }
-function hot() { return { items: list((ask('/search/hot', { type: 1111 }).result || {}).hots).map(one => ({ text: text(one.first) })).filter(one => one.text) } }
+function hot() { return { items: rowsOf(ask('/search/hot', { type: 1111 }).result, 'hots').map(one => ({ text: text(one.first) })).filter(one => one.text) } }
 
 function match(q) {
   return { results: list(q.items).slice(0, 10).map(wanted => {
     const words = text(wanted.title) + ' ' + text(list(wanted.artists)[0])
-    return { items: words.trim() ? tracks(look(words.trim(), 1, 8, 0).songs) : [] }
+    return { items: words.trim() ? tracks(look(words.trim(), KINDS.track, 8, 0).rows) : [] }
   }) }
 }
 
@@ -294,9 +304,9 @@ function children(q) {
       const got = ask('/artist/mvs', { artistId: id, limit, offset, total: true })
       return paged(mvs(rowsOf(got, 'mvs')), q, got.mvs.length, 0, !!got.hasMore)
     }
-    case 'artist similar': return { items: signedIn ? artists(ask('/discovery/simiArtist', { artistid: id }, { account: true }).artists) : [] } // 不登录不给
-    case 'track similar': return { items: tracks(ask('/v1/discovery/simiSong', { songid: id, limit, offset: 0 }).songs) }
-    case 'track playlists': return { items: playlists(ask('/discovery/simiPlaylist', { songid: id, limit, offset: 0 }).playlists) }
+    case 'artist similar': return { items: signedIn ? artists(rowsOf(ask('/discovery/simiArtist', { artistid: id }, { account: true }), 'artists')) : [] } // 不登录不给
+    case 'track similar': return { items: tracks(rowsOf(ask('/v1/discovery/simiSong', { songid: id, limit, offset: 0 }), 'songs')) }
+    case 'track playlists': return { items: playlists(rowsOf(ask('/discovery/simiPlaylist', { songid: id, limit, offset: 0 }), 'playlists')) }
   }
   throw fail('unsupported', '网易云音乐没有这项内容')
 }
@@ -304,7 +314,7 @@ function children(q) {
 // listed 按编号一页页查歌单里歌曲的资料。
 function listed(found, q) {
   const all = rowsOf(found, 'trackIds').map(one => String(one.id || one))
-  if (!all.length && int(found.trackCount)) throw incomplete()
+  if (all.length < int(found.trackCount)) throw incomplete()
   const from = offsetOf(q), ids = all.slice(from, from + limitOf(q))
   return paged(ids.length ? inOrder(ids, songsOf(ids).songs) : [], q, ids.length, all.length)
 }
@@ -334,14 +344,14 @@ function browse(q) {
     case 'artists': {
       const area = pick(q, 'area', AREAS), type = pick(q, 'type', TYPES), initial = pick(q, 'initial', LETTERS)
       const got = ask('/v1/artist/list', { type: int(type), area: int(area), initial: int(initial), limit: limitOf(q), offset: offsetOf(q), total: true })
-      const data = paged(artists(got.artists), q, list(got.artists).length, 0, !!got.more)
+      const data = paged(artists(rowsOf(got, 'artists')), q, got.artists.length, 0, !!got.more)
       if (!q.cursor) data.filters = [filter('area', '地区', AREAS, area), filter('type', '类型', TYPES, type), filter('initial', '首字母', LETTERS, initial)]
       return data
     }
     case 'albums': {
       const area = pick(q, 'area', ALBUM_AREAS)
       const got = ask('/album/new', { area, limit: limitOf(q), offset: offsetOf(q), total: true })
-      const data = paged(albums(got.albums), q, list(got.albums).length, int(got.total))
+      const data = paged(albums(rowsOf(got, 'albums')), q, got.albums.length, int(got.total))
       if (!q.cursor) data.filters = [filter('area', '地区', ALBUM_AREAS, area)]
       return data
     }
@@ -354,7 +364,7 @@ function browse(q) {
   return mine(q)
 }
 
-function newSongs(areaId) { return tracks(ask('/v1/discovery/new/songs', { areaId, total: true }).data) }
+function newSongs(areaId) { return tracks(rowsOf(ask('/v1/discovery/new/songs', { areaId, total: true }), 'data')) }
 
 // home 拼几个分区，一个取不到不影响别的，都取不到才算出错。
 function home() {
@@ -366,15 +376,15 @@ function home() {
       if (items.length) sections.push({ title, layout, items, more: { node } })
     } catch (e) { failure = failure || e }
   }
-  add('推荐歌单', 'cards', 'playlists', () => playlists(ask('/personalized/playlist', { limit: 20, n: 1000, total: true }).result))
+  add('推荐歌单', 'cards', 'playlists', () => playlists(rowsOf(ask('/personalized/playlist', { limit: 20, n: 1000, total: true }), 'result')))
   add('新歌', 'tracks', 'tracks', () => newSongs(0).slice(0, 12))
-  add('新碟', 'cards', 'albums', () => albums(ask('/album/new', { area: 'ALL', limit: 20, offset: 0, total: true }).albums))
+  add('新碟', 'cards', 'albums', () => albums(rowsOf(ask('/album/new', { area: 'ALL', limit: 20, offset: 0, total: true }), 'albums')))
   if (!sections.length) throw failure || fail('unavailable', '网易云音乐没有给出内容')
   return { sections }
 }
 
 function charts() {
-  const rows = list(ask('/toplist/detail', {}).list), official = row => list(row.tracks).length > 0
+  const rows = rowsOf(ask('/toplist/detail', {}), 'list'), official = row => list(row.tracks).length > 0
   const make = row => Object.assign(playlist(row, 'chart'), compact({
     subtitle: text(row.updateFrequency), preview: list(row.tracks).slice(0, 3).map(line => ({ title: text(line.first), artist: text(line.second) })),
   }))
@@ -385,9 +395,9 @@ function charts() {
 function square(q) {
   const cat = text(q.filters && q.filters.cat) || '全部', first = !q.cursor
   const got = ask('/playlist/list', { cat, order: 'hot', limit: limitOf(q), offset: offsetOf(q), total: true })
-  const data = paged(playlists(got.playlists), q, list(got.playlists).length, int(got.total), !!got.more)
+  const data = paged(playlists(rowsOf(got, 'playlists')), q, got.playlists.length, int(got.total), !!got.more)
   if (first) {
-    const names = list(ask('/playlist/catalogue', {}).sub).sort((a, b) => int(a.category) - int(b.category)).filter(one => GROUPS[one.category])
+    const names = rowsOf(ask('/playlist/catalogue', {}), 'sub').sort((a, b) => int(a.category) - int(b.category)).filter(one => GROUPS[one.category])
     data.filters = [filter('cat', '分类', [['全部', '全部'], ...names.map(one => [text(one.name), text(one.name)])], cat)]
   }
   return data
@@ -411,10 +421,10 @@ function likedList() {
 function mine(q) {
   const limit = limitOf(q), offset = offsetOf(q)
   switch (q.node) {
-    case 'my.daily': uid(); return { items: tracks((ask('/v3/discovery/recommend/songs', {}, MINE).data || {}).dailySongs) }
+    case 'my.daily': uid(); return { items: tracks(rowsOf(ask('/v3/discovery/recommend/songs', {}, MINE).data, 'dailySongs')) }
     case 'my.radio': { // 一次只给几首，多要两次
       uid()
-      const songs = [0, 1, 2].flatMap(() => list(ask('/v1/radio/get', {}, MINE).data)), seen = new Set()
+      const songs = [0, 1, 2].flatMap(() => rowsOf(ask('/v1/radio/get', {}, MINE), 'data')), seen = new Set()
       return { items: tracks(songs).filter(item => !seen.has(item.ref.id) && seen.add(item.ref.id)) }
     }
     case 'my.liked': return listed(ask('/v6/playlist/detail', { id: int(likedList().id), n: 0, s: 0 }, MINE).playlist, q)
@@ -451,7 +461,7 @@ function resolve(q) {
   // 要的那一档，加一档 320k 备用。没有权限时上游不报错，直接给低一档的，所以两次可能得到同样的。
   const first = WANTED[q.tier] || 'lossless', levels = first === 'exhigh' ? ['exhigh', 'standard'] : first === 'standard' ? ['standard'] : [first, 'exhigh']
   for (const level of levels) {
-    const [row] = list(ask('/song/enhance/player/url/v1', { ids: '[' + id + ']', level, encodeType: 'flac', ...level === 'sky' ? { immerseType: 'c51' } : {} }, { account: true, bucket: 'play' }).data)
+    const [row] = rowsOf(ask('/song/enhance/player/url/v1', { ids: '[' + id + ']', level, encodeType: 'flac', ...level === 'sky' ? { immerseType: 'c51' } : {} }, { account: true, bucket: 'play' }), 'data')
     if (!row || !text(row.url)) break // 这一档没有，低的也不会有
     const plain = PLAIN[text(row.type).toLowerCase()]
     if (!plain) { locked = true; continue }
@@ -473,7 +483,7 @@ function needs(fee) {
 
 // why 说明为什么没有地址。歌曲资料里的 st 小于 0 表示这次请求不让放，它跟着地区和账号变，不能存。
 function why(id) {
-  const got = songsOf([id], true), privilege = list(got.privileges)[0] || {}, song = list(got.songs)[0]
+  const got = songsOf([id], true), privilege = got.privileges[0] || {}, song = got.songs[0]
   if (!song) return { reason: 'removed', message: '这首歌在网易云音乐已经下架' }
   if (int(privilege.st) === -100) return { reason: 'region', message: REGION_HELP }
   if (int(privilege.st) < 0) return { reason: 'other', message: '网易云音乐暂时不提供这首歌' }
@@ -502,7 +512,7 @@ const MV_LABELS = { 240: '流畅', 480: '标清', 720: '高清', 1080: '蓝光' 
 // mvInfo：真的没有，和不让这个地区看，上游都答 404，分不清。
 function mvInfo(id) {
   try { return whole(ask('/v1/mv/detail', { id: int(id) }).data) } catch (e) {
-    throw e.code === 'not_found' ? fail('not_found', '这个 MV 已经下架，或者不让服务器所在的地区看') : e
+    throw e.code === 'not_found' ? fail('region_blocked', MV_REGION_HELP) : e
   }
 }
 
@@ -510,7 +520,7 @@ function resolveMv(q) {
   const id = int(q.ref.id), excluded = list(q.exclude)
   let info
   try { info = mvInfo(id) } catch (e) {
-    if (e.code !== 'not_found') throw e
+    if (e.code !== 'region_blocked') throw e
     return { variants: [], denied: { reason: 'region', message: MV_REGION_HELP } }
   }
   const all = rowsOf(info, 'brs').map(one => ({ height: int(one.br), size: int(one.size) || undefined })).filter(one => one.height).sort((a, b) => b.height - a.height)
@@ -602,6 +612,7 @@ function change(path, param) {
   const rest = int(store.get('cool:write'))
   if (rest > Date.now()) throw limited(rest)
   const { answer } = send(path, param, WRITE), code = int(answer.code)
+  if (!code) throw incomplete()
   if (code === 200) return answer
   if (code === 405 || code === 429) {
     const until = Date.now() + 5 * MINUTE
@@ -645,6 +656,7 @@ function savedIn(ids, field, read) {
     const got = read(SAVED_PAGE, offset), rows = rowsOf(got, field), told = got.hasMore === undefined ? got.more : got.hasMore
     for (const row of rows) if (field !== 'playlist' || int(row.creator && row.creator.userId) !== uid()) found.add(String(row.id)) // 自己建的歌单不算收藏
     offset += rows.length
+    if (told === false && offset < int(got.count)) throw incomplete()
     const more = told === undefined ? int(got.count) ? offset < int(got.count) : rows.length >= SAVED_PAGE : !!told
     if (!more || ids.every(id => found.has(id))) return found
     if (!rows.length || remaining() < SECOND) throw fail('unavailable', '网易云音乐账号里收藏的太多，没有读完')
@@ -829,7 +841,7 @@ function test() {
   if (signedIn && !user) throw fail('auth_required', '网易云音乐的登录失效了，请重新登录')
   const ids = rowsOf(headOf('3778678', 'chart'), 'trackIds').slice(0, 50).map(one => one.id)
   if (!ids.length) throw fail('unavailable', '连上了，但热歌榜是空的，可能被限制了，请稍后再试')
-  const blocked = list(songsOf(ids, true).privileges).filter(one => int(one.st) === -100).length
+  const blocked = songsOf(ids, true).privileges.filter(one => int(one.st) === -100).length
   const who = user ? '，已登录：' + user.name : ''
   if (blocked * 2 < ids.length) return { message: '连接正常' + who }
   return { message: '连上了' + who + '，但热歌榜前 ' + ids.length + ' 首里有 ' + blocked + ' 首不让这个地区播放。要放这些歌，请在这份配置的「代理」里填一个中国大陆的代理' }

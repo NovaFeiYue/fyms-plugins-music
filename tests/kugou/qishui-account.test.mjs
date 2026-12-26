@@ -19,7 +19,11 @@ const flacHead = text => ({ reply: { bytes: Buffer.from(text.padEnd(200, '.')) }
 function load(routes = {}, options = {}) {
   routes = { '/a/lossless': flacHead('....ftypM4A moov fLaC'), ...routes }
   return loadPlugin('qishui', { ...options, reply: request => {
-    if (request.headers.Cookie) assert.equal(request.url.hostname, 'api.qishui.com')
+    if (request.options.bucket === 'login' && request.body) assert.equal(request.options.redirect, 'manual')
+    if (request.headers.Cookie) {
+      assert.equal(request.url.hostname, 'api.qishui.com')
+      assert.equal(request.options.redirect, 'manual', request.path)
+    }
     const found = routes[request.path], answer = typeof found === 'function' ? found(request) : found
     if (answer === undefined || answer === null) return null
     return answer instanceof Error || answer.reply ? answer.reply || answer : { body: answer }
@@ -114,7 +118,7 @@ test('粘贴 Cookie：几种写法都认，核对过才算', () => {
   for (const cookie of good) assert.equal(paste(cookie).credential?.cookies.sessionid, SESSION, cookie)
   assert.equal(paste(SESSION).credential.expiresAt, undefined, '不知道到期时间就不写')
   const bad = paste('ttwid=abc; foo=bar')
-  assert.deepEqual([bad.step, /ttwid、foo/.test(bad.message), /abc/.test(bad.message)], ['failed', true, false])
+  assert.deepEqual([bad.step, /ttwid/.test(bad.message), /abc|foo/.test(bad.message)], ['failed', true, false])
   assert.equal(paste('你好').step, 'failed')
   const stale = paste(SESSION, { [P.me]: NO_LOGIN })
   assert.deepEqual([stale.step, stale.message.includes(SESSION), stale.message.includes('1000016')], ['failed', false, true])
@@ -122,6 +126,21 @@ test('粘贴 Cookie：几种写法都认，核对过才算', () => {
   assert.deepEqual(Object.keys(long.credential.cookies), ['sessionid'])
   const help = load().account('methods').items.find(item => item.id === 'paste').help
   assert.match(help, /SodaMusic/)
+})
+
+test('导入多站点 Cookie 时，第一次核对账号前就过滤域名、路径和无关字段', () => {
+  const own = { name: 'sessionid', value: SESSION, domain: 'api.qishui.com', path: '/', secure: true }
+  const other = { ...own, value: NEWER }
+  for (const cookie of [
+    JSON.stringify([own, { ...other, domain: 'elsewhere.example' }, { ...other, domain: 'qishui.com', hostOnly: true }, { ...other, path: '/other' }]),
+    ['#HttpOnly_.qishui.com\tTRUE\t/\tTRUE\t0\tsessionid\t' + SESSION, '.elsewhere.example\tTRUE\t/\tTRUE\t0\tsessionid\t' + NEWER].join('\n'),
+    'sessionid=' + SESSION + '; unrelated=discard',
+  ]) {
+    const plugin = load({ [P.device]: DEVICE, [P.me]: ME, [P.plan]: SVIP })
+    const step = plugin.account('poll', { state: plugin.account('start', { method: 'paste' }).state, input: { cookie } })
+    assert.deepEqual(step.credential.cookies, { sessionid: SESSION })
+    assert.equal(sent(plugin, P.me)[0].headers.Cookie, 'sessionid=' + SESSION)
+  }
 })
 
 test('平常的回答里换了登录信息，就交回去存', () => {
@@ -232,6 +251,27 @@ test('登录失效：上游悄悄给试听，要认出来；没登录和核对�
   assert.equal(anonymous.requests[0].headers.Cookie, undefined)
 })
 
+test('备用地址和试听也要检查加密标记，换地址重新核对文件头', () => {
+  const store = new Map()
+  const check = (edit, routes) => signed({ [P.track]: full(edit), ...routes }, { store }).music('resolve', { ref: VIP, tier: 'lossless' })
+  const address = flac().main_url
+  for (const mark of ['auth', 'spade_a']) {
+    const got = check(model => {
+      const row = model.video_list[0]
+      row.main_url = ''
+      row.backup_url = address + '?' + mark + '=x'
+    })
+    assert.ok(got.variants.every(one => !one.url.includes(mark + '=')))
+  }
+  assert.equal(check(model => model.video_list.unshift(flac())).variants[0].key, 'flac')
+  const clip = check(model => {
+    model.video_duration = 30
+    model.video_list.unshift(flac({ main_url: address + '-other' }))
+  }, { '/a/lossless-other': flacHead('....ftypM4A moov enca sinf frma fLaC') })
+  assert.equal(clip.variants[0].media.codec, 'aac')
+  assert.ok(clip.variants[0].preview)
+})
+
 test('续期：给了新的就换上，没给照旧，失效才要重新登录', () => {
   const renewed = signed({ [P.beat]: { reply: { body: { message: 'success', data: {} }, cookies: { sessionid: NEWER, sid_guard: guard(NEWER, 30) } } } }).account('refresh')
   assert.deepEqual([renewed.step, renewed.credential.cookies.sessionid, renewed.credential.uid], ['done', NEWER, UID])
@@ -241,8 +281,19 @@ test('续期：给了新的就换上，没给照旧，失效才要重新登录',
   assert.ok(same.credential.refreshAfter > Date.now() + DAY / 2)
   assert.equal(failure(() => signed({ [P.beat]: { message: 'error', data: {} }, [P.me]: NO_LOGIN }).account('refresh')).code, 'auth_required')
   assert.equal(failure(() => signed({ [P.beat]: new Error('断了'), [P.me]: { reply: { status: 502, body: '' } } }).account('refresh')).code, 'unavailable')
-  const kept = signed({ [P.beat]: { reply: { body: { message: 'success' }, cookies: { sessionid: NEWER } } }, [P.me]: { reply: { status: 502, body: 'x' } } }).account('refresh')
-  assert.equal(kept.credential.cookies.sessionid, NEWER, '新的已经发下来，核对时断网也要留住')
+  const beat = (status, body) => ({ reply: { status, body, cookies: { sessionid: NEWER } } })
+  for (const response of [beat(500, { message: 'success' }), beat(200, { message: 'error' }), beat(200, { message: 'success', data: { error_code: 1 } })]) {
+    const plugin = signed({ [P.beat]: response })
+    assert.equal(plugin.account('refresh').credential.cookies.sessionid, SESSION)
+    assert.ok(!sent(plugin, P.me)[0].headers.Cookie.includes(NEWER))
+  }
+  const fresh = beat(200, { message: 'success' })
+  for (const refused of [NO_LOGIN, { my_info: { id: 'other' } }]) {
+    const plugin = signed({ [P.beat]: fresh, [P.me]: request => request.headers.Cookie.includes(NEWER) ? refused : ME })
+    assert.equal(plugin.account('refresh').credential.cookies.sessionid, SESSION)
+    assert.equal(sent(plugin, P.me).length, 2)
+  }
+  assert.equal(failure(() => signed({ [P.beat]: fresh, [P.me]: { reply: { status: 502, body: 'x' } } }).account('refresh')).code, 'unavailable')
 })
 
 const LISTS = { playlists: [{ id: '7000000000000000001', title: '我喜欢的音乐', type: 1, count_tracks: 2, owner: { id: UID } }, { id: '7000000000000000002', title: '开车听', type: 2, count_tracks: 1, owner: { id: UID } }, { id: '7000000000000000003', title: '抖音收藏的音乐', type: 4, owner: { id: UID } }], has_more: false }
@@ -274,6 +325,7 @@ test('个人内容：空的、看不懂的、失效的、没登录的分得清',
   const albums = answer => signed({ [P.mixed]: answer }).music('browse', { node: 'my.albums' })
   assert.deepEqual(albums({ status_info: {} }), { items: [] })
   assert.equal(failure(() => albums({ total_num: 3 })).code, 'unavailable', '写着有 3 个却没有给，不能当成空的')
+  assert.equal(failure(() => albums({ total_num: 3, mixed_collections: [] })).code, 'unavailable')
   assert.match(failure(() => albums({ mixed_collections: [{ odd: 1, other: 2 }] })).message, /odd、other/)
   assert.equal(failure(() => albums(NO_LOGIN)).code, 'auth_expired')
   assert.equal(failure(() => load().music('browse', { node: 'my.liked' })).code, 'auth_required')
@@ -287,6 +339,23 @@ test('歌单：公开的不带登录信息；读不到的再带上问', () => {
   const secret = signed({ [P.list]: request => request.headers.Cookie ? liked() : { status_code: 1000022 } }), mine = kids(secret)
   assert.deepEqual([mine.data.items.length, mine.cache.scope, secret.requests.length], [2, 'account', 2])
   assert.equal(failure(() => kids(load({ [P.list]: NO_LOGIN }))).code, 'auth_required')
+})
+
+test('声称还有下一页时，游标必须前进，收藏回查也一样', () => {
+  for (const next_cursor of [undefined, 'bad', '40', '040', '20']) {
+    const plugin = signed({ [P.list]: liked({ has_more: true, next_cursor }) })
+    const q = { ref: { type: 'playlist', id: LISTS.playlists[0].id }, relation: 'tracks', cursor: '40' }
+    assert.equal(failure(() => plugin.music('children', q)).code, 'unavailable')
+  }
+  const check = signed({ [P.lists]: LISTS, [P.list]: liked({ has_more: true }) })
+  assert.equal(failure(() => check.music('isFavorite', { items: [{ ref: VIP }] })).code, 'unavailable')
+})
+
+test('收藏响应为空只发一次，交给 FYMS 回查', () => {
+  const path = '/luna/pc/me/collection/media'
+  const plugin = signed({ [path]: { reply: { status: 200, body: '' } } })
+  assert.equal(failure(() => plugin.music('favorite', { items: [{ ref: VIP }], on: true })).code, 'unavailable')
+  assert.equal(sent(plugin, path).length, 1)
 })
 
 test('收藏：四种都写对地方，对方不接受时写明', () => {

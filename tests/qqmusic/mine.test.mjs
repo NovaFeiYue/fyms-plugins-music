@@ -19,6 +19,16 @@ test('我的歌单分成自己建的和收藏的，「我喜欢」不在里面',
   assert.equal(plugin.requests.length, 1)
 })
 
+test('账号里的歌单和我喜欢还没读完时，不能把空页当成到底了', () => {
+  const empty = { code: 0, data: { total: 2, v_list: [] } }
+  const partial = { code: 0, data: { total: 2, v_list: FAVORITE.data.v_list } }
+  const open = page => signedIn({ CgiGetPlaylistFavInfo: q => q.offset ? page : partial }).music('browse', { node: 'my.playlists' })
+  assert.equal(failure(() => open(empty)).code, 'unavailable')
+  assert.equal(open({ code: 0, data: { total: 2, v_list: [{ tid: 7002, name: '第二页' }] } }).sections[1].items.length, 2)
+  const liked = signedIn({ CgiGetDiss: { code: 0, data: { total_song_num: 3, songlist: [] } } })
+  assert.equal(failure(() => liked.music('browse', { node: 'my.liked' })).code, 'unavailable')
+})
+
 test('我喜欢、收藏的专辑、关注的歌手', () => {
   const plugin = signedIn({
     CgiGetAlbumFavInfo: { code: 0, data: { total: 1, v_list: [{ mid: 'albummid', name: '专辑', v_singer: [{ mid: 's', name: '歌手' }], songnum: 9, pubtime: 1245254400 }] } },

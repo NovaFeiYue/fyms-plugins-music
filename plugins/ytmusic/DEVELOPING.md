@@ -37,10 +37,11 @@
 | 手机扫码（电视 App 的登录） | 我喜欢、歌单、收藏、猜你喜欢 | 长期 |
 | 粘贴 Cookie | 同上，加 256k、有年龄限制的歌 | 说不准，几小时到几周。Firefox、Safari 无痕窗口取的活得久，Chrome 的短 |
 
-两种可以都有，凭据是 `{ tv?, cookies?, lost?, refreshAfter }`，一种失效只去掉那一种。
+只有网页的当前账号和电视的选中账号都明确给出相同的 `accountId` 和 `channelId`，才合并两种登录。两个字段能否同时拿到还有待实测。缺少任意一个就只留本次登录，旧版未经核对的组合只用 Cookie。续期先查 Cookie，最后换扫码令牌。
 
 - 扫码：`tvApp` 从电视 App 的网页里取它的编号（不写在代码里）→ `startTV` 要登录码 → `pollTV` 等确认。令牌只有电视 App 的身份认，网页和手机音乐 App 都回答 400。
 - Cookie 不主动续：换 Cookie 的接口不延长寿命，还会让别的副本失效。只接住对方在平常回答里给的（`remember`，要插件接口 1.6）。
+- 退出时用 [Google 的撤销接口](https://developers.google.com/identity/protocols/oauth2/web-server#tokenrevoke)，按 Node.js 示例把参数放在表单正文中。远端没有确认时由 FYMS 记录提示，本地仍会退出。
 - **256k**（`signedPlayer`）：只有登录着的网页身份会给，地址要用 YouTube 当天的播放器脚本解开。脚本约 3 MB，插件里跑不动，所以交给管理员自己装的 yt-cipher（设置里的「解算服务」）。它只收到要解开的两段文字和脚本地址。
 - 给地址之前先取一下结尾（`complete`）：有的账号开头能取，后面是 403。
 - 哪一步不行，都在同一次播放里退回不登录的方式，再歇 5 分钟到 1 小时（`restSigning`）。

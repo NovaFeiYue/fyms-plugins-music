@@ -15,7 +15,7 @@ export function load(name, { reply = () => undefined, config = {}, store = new M
       const host = new URL(url).hostname
       if (!hosts.some(item => item.startsWith('*.') ? host.endsWith(item.slice(1)) : host === item)) throw new Error('清单里没有允许访问 ' + host)
       if (options.bucket && !manifest.limits.buckets[options.bucket]) throw new Error('清单里没有限速桶 ' + options.bucket)
-      const request = { url, method: options.method || 'GET', headers: options.headers || {}, body: options.body, json: options.body && /^\{/.test(options.body) ? JSON.parse(options.body) : undefined }
+      const request = { url, redirect: options.redirect, method: options.method || 'GET', headers: options.headers || {}, body: options.body, json: options.body && /^\{/.test(options.body) ? JSON.parse(options.body) : undefined }
       requests.push(request)
       const got = reply(request)
       if (!got) throw new Error('测试没有准备这个请求：' + url)
