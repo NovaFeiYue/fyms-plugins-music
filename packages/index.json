@@ -7,11 +7,33 @@
       "name": "Audius",
       "description": "听独立音乐人的歌：搜索、热门榜、歌单和整首播放，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.audius-0.1.2.png",
+      "icon": "icons/fyms.audius-0.1.3.png",
       "provides": [
         "music"
       ],
+      "i18n": {
+        "en": {
+          "description": "Songs from independent artists: search, trending charts, playlists and full playback. No sign-in needed"
+        },
+        "zh-TW": {
+          "description": "聽獨立音樂人的歌：搜尋、熱門榜、播放清單和整首播放，不用登入"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.2",
+          "size": 33838,
+          "urls": [
+            "fyms.audius-0.1.3.fyp"
+          ],
+          "sha256": "df17b13133746942b003c10769ed4c5214f0c68c09069967839cbabbbc9f515b",
+          "changelog": "- 支持繁體中文和 English：榜单、流派和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Charts, genres and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：榜單、流派和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
@@ -49,11 +71,35 @@
       "name": "哔哩哔哩音乐",
       "description": "听音乐区视频的声音。搜索、热门榜、按 UP 主浏览，导入公开收藏夹、合集和分 P 视频，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.bilibili-0.1.1.png",
+      "icon": "icons/fyms.bilibili-0.1.2.png",
       "provides": [
         "music"
       ],
+      "i18n": {
+        "en": {
+          "name": "Bilibili Music",
+          "description": "Listen to videos from Bilibili’s music section. Search, charts, browse by uploader, and import public favorites, series and multi-part videos. No sign-in needed"
+        },
+        "zh-TW": {
+          "name": "嗶哩嗶哩音樂",
+          "description": "聽音樂區影片的聲音。搜尋、熱門榜、依 UP 主瀏覽，匯入公開收藏夾、合集和分 P 影片，不用登入"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.3",
+          "size": 44048,
+          "urls": [
+            "fyms.bilibili-0.1.2.fyp"
+          ],
+          "sha256": "dab5568c5f100af0d59e4b18ebb33197af2d299da2242b5bdef1478db4d189ca",
+          "changelog": "- 支持繁體中文和 English：名称、榜单和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, charts and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、榜單和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.1",
           "host": ">=1.3",
@@ -81,11 +127,33 @@
       "name": "Internet Archive",
       "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.internet-archive-0.1.2.png",
+      "icon": "icons/fyms.internet-archive-0.1.3.png",
       "provides": [
         "music"
       ],
+      "i18n": {
+        "en": {
+          "description": "Live recordings, netlabels and old 78 RPM records from the Internet Archive. No sign-in needed"
+        },
+        "zh-TW": {
+          "description": "聽網際網路檔案館的現場錄音、網路廠牌和 78 轉老唱片，不用登入"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.2",
+          "size": 34744,
+          "urls": [
+            "fyms.internet-archive-0.1.3.fyp"
+          ],
+          "sha256": "cea8d1f51d1378c1ac13f0bf6290ee3983ab77a512a4253848132a95e9a0a9c7",
+          "changelog": "- 支持繁體中文和 English：分类、设置和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Categories, settings and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：分類、設定和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.2",
           "host": ">=1.2",
@@ -123,12 +191,36 @@
       "name": "酷狗音乐",
       "description": "测试版。支持酷狗音乐和酷狗概念版扫码登录，按所选版本的账号权限播放",
       "author": "FYMS",
-      "icon": "icons/fyms.kugou-0.2.1.png",
+      "icon": "icons/fyms.kugou-0.2.2.png",
       "provides": [
         "music",
         "account"
       ],
+      "i18n": {
+        "en": {
+          "name": "Kugou Music",
+          "description": "Beta. Sign in by QR code with Kugou Music or Kugou Concept. Playback follows the membership of the account you use"
+        },
+        "zh-TW": {
+          "name": "酷狗音樂",
+          "description": "測試版。支援酷狗音樂和酷狗概念版掃描 QR Code 登入，按所選版本的帳號權限播放"
+        }
+      },
       "versions": [
+        {
+          "version": "0.2.2",
+          "host": ">=1.2",
+          "size": 157652,
+          "urls": [
+            "fyms.kugou-0.2.2.fyp"
+          ],
+          "sha256": "bbe4cc5102a9aa3ec8232158ca99944332811752c4f555974e8103449d9ccb3b",
+          "changelog": "- 支持繁體中文和 English：名称、榜单、筛选、登录、会员名和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, charts, filters, sign-in, membership names and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、榜單、篩選、登入、會員名和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.2.1",
           "host": ">=1.2",
@@ -206,11 +298,35 @@
       "name": "LRCLIB 歌词",
       "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.lrclib-0.1.1.png",
+      "icon": "icons/fyms.lrclib-0.1.2.png",
       "provides": [
         "music"
       ],
+      "i18n": {
+        "en": {
+          "name": "LRCLIB lyrics",
+          "description": "Adds lyrics to songs that have none, some timed word by word. Free, no sign-in needed"
+        },
+        "zh-TW": {
+          "name": "LRCLIB 歌詞",
+          "description": "給沒有歌詞的歌補上歌詞，有的帶逐字時間。免費，不用登入"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.2",
+          "host": ">=1.3",
+          "size": 21455,
+          "urls": [
+            "fyms.lrclib-0.1.2.fyp"
+          ],
+          "sha256": "01f7839e13ca83c05b32b756160b11ad5c2673fbdcc83301bd0adbdcc98e160d",
+          "changelog": "- 支持繁體中文和 English：名称、设置和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, settings and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、設定和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.1",
           "host": ">=1.3",
@@ -238,12 +354,36 @@
       "name": "网易云音乐",
       "description": "搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-0.2.1.png",
+      "icon": "icons/fyms.netease-0.2.2.png",
       "provides": [
         "music",
         "account"
       ],
+      "i18n": {
+        "en": {
+          "name": "NetEase Cloud Music",
+          "description": "Search, charts, playlists, daily picks, lyrics and playback. NetEase playlist links can be imported too"
+        },
+        "zh-TW": {
+          "name": "網易雲音樂",
+          "description": "搜尋、榜單、播放清單、每日推薦、歌詞和播放，也能匯入網易雲的播放清單連結"
+        }
+      },
       "versions": [
+        {
+          "version": "0.2.2",
+          "host": ">=1.2",
+          "size": 94599,
+          "urls": [
+            "fyms.netease-0.2.2.fyp"
+          ],
+          "sha256": "928af27f7a6b6fea3f99866e9e6584c495b6126019b6f95be71b447180b5f4a9",
+          "changelog": "- 支持繁體中文和 English：名称、榜单、筛选、登录和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, charts, filters, sign-in and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、榜單、篩選、登入和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.2.1",
           "host": ">=1.2",
@@ -301,12 +441,36 @@
       "name": "网易云歌单导入",
       "description": "粘贴网易云音乐的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-link-0.1.3.png",
+      "icon": "icons/fyms.netease-link-0.1.4.png",
       "provides": [
         "music"
       ],
       "replacedBy": "fyms.netease",
+      "i18n": {
+        "en": {
+          "name": "NetEase playlist import",
+          "description": "Paste a NetEase Cloud Music playlist link. The song titles are read and matched with songs from your music sources"
+        },
+        "zh-TW": {
+          "name": "網易雲播放清單匯入",
+          "description": "貼上網易雲音樂的播放清單連結，讀出裡面的歌名，再從你的音樂來源裡找到這些歌"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.4",
+          "host": ">=1.2",
+          "size": 19129,
+          "urls": [
+            "fyms.netease-link-0.1.4.fyp"
+          ],
+          "sha256": "cfda20019f4ef59944d20df7d8e15598c7d4a879001fee03e09a82068f7331e2",
+          "changelog": "- 支持繁體中文和 English：名称和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.3",
           "host": ">=1.2",
@@ -344,11 +508,35 @@
       "name": "国外歌单导入",
       "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
       "author": "FYMS",
-      "icon": "icons/fyms.playlist-link-0.1.2.png",
+      "icon": "icons/fyms.playlist-link-0.1.3.png",
       "provides": [
         "music"
       ],
+      "i18n": {
+        "en": {
+          "name": "Playlist importer",
+          "description": "Paste a playlist link from Spotify, Apple Music or Deezer. The song titles are read and matched with songs from your music sources"
+        },
+        "zh-TW": {
+          "name": "國外播放清單匯入",
+          "description": "貼上 Spotify、Apple Music、Deezer 的播放清單連結，讀出裡面的歌名，再從你的音樂來源裡找到這些歌"
+        }
+      },
       "versions": [
+        {
+          "version": "0.1.3",
+          "host": ">=1.3",
+          "size": 37216,
+          "urls": [
+            "fyms.playlist-link-0.1.3.fyp"
+          ],
+          "sha256": "8699eb951e805f766f85f913d67c0c976a480ad93e32e0889018092a085a2506",
+          "changelog": "- 支持繁體中文和 English：名称和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.1.2",
           "host": ">=1.3",
@@ -386,12 +574,36 @@
       "name": "汽水音乐",
       "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录后会员歌按账号的权限放",
       "author": "FYMS",
-      "icon": "icons/fyms.qishui-0.3.2.png",
+      "icon": "icons/fyms.qishui-0.3.3.png",
       "provides": [
         "music",
         "account"
       ],
+      "i18n": {
+        "en": {
+          "name": "Soda Music",
+          "description": "Search, charts, playlists and word-by-word lyrics. Free songs play without signing in; after you sign in, members-only songs follow the account’s membership"
+        },
+        "zh-TW": {
+          "name": "汽水音樂",
+          "description": "搜尋、榜單、播放清單、逐字歌詞，不登入就能放免費的歌；登入後會員歌按帳號的權限放"
+        }
+      },
       "versions": [
+        {
+          "version": "0.3.3",
+          "host": ">=1.2",
+          "size": 158096,
+          "urls": [
+            "fyms.qishui-0.3.3.fyp"
+          ],
+          "sha256": "b3927f361ea84947508097ea51b768a019331ebfad8a214d4c4916104c1f347a",
+          "changelog": "- 支持繁體中文和 English：名称、分区、登录步骤、会员名和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, sections, sign-in steps, membership names and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、分割槽、登入步驟、會員名和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.3.2",
           "host": ">=1.2",
@@ -469,12 +681,36 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.qqmusic-0.3.1.png",
+      "icon": "icons/fyms.qqmusic-0.3.2.png",
       "provides": [
         "music",
         "account"
       ],
+      "i18n": {
+        "en": {
+          "name": "QQ Music",
+          "description": "Search, charts, playlists, lyrics and playback. After you sign in, quality follows the account’s membership"
+        },
+        "zh-TW": {
+          "name": "QQ 音樂",
+          "description": "搜尋、榜單、播放清單、歌詞和播放，登入後按帳號的會員權限取音質"
+        }
+      },
       "versions": [
+        {
+          "version": "0.3.2",
+          "host": ">=1.2",
+          "size": 184855,
+          "urls": [
+            "fyms.qqmusic-0.3.2.fyp"
+          ],
+          "sha256": "919131843bbb81f361052c36ffb4ae3a3a02899cba21be45fb7b55ce0f5d3737",
+          "changelog": "- 支持繁體中文和 English：名称、榜单、筛选、登录、会员名和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, charts, filters, sign-in, membership names and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、榜單、篩選、登入、會員名和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.3.1",
           "host": ">=1.2",
@@ -542,12 +778,35 @@
       "name": "YouTube Music",
       "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放。不登录就能用，登录后能用自己的歌单和收藏",
       "author": "FYMS",
-      "icon": "icons/fyms.ytmusic-0.3.0.png",
+      "icon": "icons/fyms.ytmusic-0.3.1.png",
       "provides": [
         "music",
         "account"
       ],
+      "i18n": {
+        "en": {
+          "name": "YouTube Music",
+          "description": "Listen to music: search, charts, artists, playlists, radio, lyrics and playback. Works without signing in; sign in to use your own playlists and favorites"
+        },
+        "zh-TW": {
+          "description": "聽音樂：搜尋、排行榜、歌手、播放清單、電台、歌詞和播放。不登入就能用，登入後能用自己的播放清單和收藏"
+        }
+      },
       "versions": [
+        {
+          "version": "0.3.1",
+          "host": ">=1.2",
+          "size": 141766,
+          "urls": [
+            "fyms.ytmusic-0.3.1.fyp"
+          ],
+          "sha256": "75f02e7e24d90c7a87143397ca885328a2104a24a9b303bd0126370fb583bcda",
+          "changelog": "- 支持繁體中文和 English：名称、设置、筛选、登录和提示跟着界面语言走。",
+          "changelogI18n": {
+            "en": "- Now available in Traditional Chinese and English. Names, settings, filters, sign-in and messages follow your display language.",
+            "zh-TW": "- 支援繁體中文和 English：名稱、設定、篩選、登入和提示跟著介面語言走。"
+          }
+        },
         {
           "version": "0.3.0",
           "host": ">=1.2",
