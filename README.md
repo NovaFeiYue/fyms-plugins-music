@@ -1,6 +1,6 @@
 # FYMS 音乐插件
 
-给 [FYMS](https://hub.docker.com/r/renzhengfei/fyms) 的「音乐」用的插件。
+给 [FYMS](https://hub.docker.com/r/novafeiyue/fyms) 的「音乐」用的插件。
 
 | 插件 | 用途 |
 | --- | --- |
@@ -19,7 +19,7 @@
 
 ## 需要什么
 
-**带「音乐」的 FYMS**：镜像 `renzhengfei/fyms:nightly`，要 2026-12-24 17:30（UTC）以后的。正式版 1.9.0 和更早的还没有音乐。
+**带「音乐」的 FYMS**：镜像 `novafeiyue/fyms:nightly`，要 2026-12-24 17:30（UTC）以后的。正式版 1.9.0 和更早的还没有音乐。
 
 后台「媒体库」下面有「音乐」这一项，就是能用的版本。哔哩哔哩音乐、LRCLIB 歌词和国外歌单导入要插件接口 1.3，版本不够时「发现」里会提示先更新 FYMS。
 
