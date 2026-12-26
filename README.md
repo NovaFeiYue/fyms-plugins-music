@@ -1,6 +1,6 @@
 # FYMS 音乐插件
 
-给 [FYMS](https://hub.docker.com/r/novafeiyue/fyms) 的「音乐」用的插件。
+给 [FYMS](https://novafeiyue.github.io/) 的「音乐」用的插件。
 
 | 插件 | 用途 |
 | --- | --- |
