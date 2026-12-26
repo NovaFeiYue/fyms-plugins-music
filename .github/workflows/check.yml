@@ -24,4 +24,6 @@ jobs:
             exit 1
           fi
       - name: 检查插件
+        env:
+          FYMS_IMAGE: ${{ secrets.FYMS_IMAGE }} # 没设就用 config.sh 里的，别人提的 PR 也是
         run: bash .github/plugins.sh check

@@ -11,10 +11,13 @@ command="${1:-}" target="${2:-packages}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
+# 先安静地拉好：docker 的输出里有镜像地址，工作流的日志是公开的，密钥里给的地址不能出现在里面。
+docker image inspect "$FYMS_IMAGE" > /dev/null 2>&1 || docker pull --quiet "$FYMS_IMAGE" > /dev/null 2>&1 || { echo "错误  拉不到打包用的镜像。查 .github/config.sh 和仓库密钥 FYMS_IMAGE"; exit 1; }
+
 # 镜像不联网，源码只能读，只写得了 $build/out。
 mkdir "$build/out"
 fyms() {
-  docker run --rm --user "$(id -u):$(id -g)" --network none --cap-drop ALL --security-opt no-new-privileges \
+  docker run --rm --pull never --user "$(id -u):$(id -g)" --network none --cap-drop ALL --security-opt no-new-privileges \
     -v "$PWD:/work:ro" -v "$build/out:/out" -w /work "$FYMS_IMAGE" plugin "$@"
 }
 

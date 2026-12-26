@@ -31,6 +31,8 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: 打包新版本
+        env:
+          FYMS_IMAGE: ${{ secrets.FYMS_IMAGE }} # 没设就用 config.sh 里的
         run: bash .github/plugins.sh pack "$RUNNER_TEMP/packages"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
