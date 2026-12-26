@@ -49,11 +49,21 @@
       "name": "哔哩哔哩音乐",
       "description": "听音乐区视频的声音。搜索、热门榜、按 UP 主浏览，导入公开收藏夹、合集和分 P 视频，不用登录",
       "author": "FYMS",
-      "icon": "icons/fyms.bilibili-0.1.0.png",
+      "icon": "icons/fyms.bilibili-0.1.1.png",
       "provides": [
         "music"
       ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "host": ">=1.3",
+          "size": 35371,
+          "urls": [
+            "fyms.bilibili-0.1.1.fyp"
+          ],
+          "sha256": "9d147de95f52347aff56372a1f30f61abb1406f86c657991bd88489e5d0712f4",
+          "changelog": "- 收藏夹和合集返回不完整时提示稍后再试，避免跟随更新误删歌曲。"
+        },
         {
           "version": "0.1.0",
           "host": ">=1.3",
@@ -113,12 +123,22 @@
       "name": "酷狗音乐",
       "description": "测试版。支持酷狗音乐和酷狗概念版扫码登录，按所选版本的账号权限播放",
       "author": "FYMS",
-      "icon": "icons/fyms.kugou-0.2.0.png",
+      "icon": "icons/fyms.kugou-0.2.1.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.2.1",
+          "host": ">=1.2",
+          "size": 120606,
+          "urls": [
+            "fyms.kugou-0.2.1.fyp"
+          ],
+          "sha256": "69ad265705e213173d62d0d6c2588a43cf4a7e3c5e3685a09bedcabb7382b5c0",
+          "changelog": "- 从概念版改用粘贴凭据登录时，正确切回正式版。续期会核对账号。\n- 列表没有读完时提示稍后再试，更新了后台试听和同步收藏的说明。"
+        },
         {
           "version": "0.2.0",
           "host": ">=1.2",
@@ -216,14 +236,24 @@
     {
       "id": "fyms.netease",
       "name": "网易云音乐",
-      "description": "测试版。搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
+      "description": "搜索、榜单、歌单、每日推荐、歌词和播放，也能导入网易云的歌单链接",
       "author": "FYMS",
-      "icon": "icons/fyms.netease-0.2.0.png",
+      "icon": "icons/fyms.netease-0.2.1.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.2.1",
+          "host": ">=1.2",
+          "size": 64972,
+          "urls": [
+            "fyms.netease-0.2.1.fyp"
+          ],
+          "sha256": "a6d7b5956bb84b95f8d0a6495d10681a7a2dbee2601d5242461d821023225539",
+          "changelog": "- 搜索、歌单和推荐等内容缺少列表时提示稍后再试。部分 MV 在当地无法播放时，仍可尝试其他可用配置。\n- 已用会员账号确认登录和会员歌播放。更新了后台设置说明。"
+        },
         {
           "version": "0.2.0",
           "host": ">=1.2",
@@ -356,12 +386,22 @@
       "name": "汽水音乐",
       "description": "搜索、榜单、歌单、逐字歌词，不登录就能放免费的歌；登录后会员歌按账号的权限放",
       "author": "FYMS",
-      "icon": "icons/fyms.qishui-0.3.1.png",
+      "icon": "icons/fyms.qishui-0.3.2.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.3.2",
+          "host": ">=1.2",
+          "size": 106547,
+          "urls": [
+            "fyms.qishui-0.3.2.fyp"
+          ],
+          "sha256": "a63993d432b46cd1856e5d2de7c76bec8fc242e5872992ec085866613952729e",
+          "changelog": "- 导入登录信息时过滤无关内容，续期时核对账号。带登录信息的请求不再自动跳转。\n- 翻页异常时提示稍后再试，收藏结果不明时先核对，不重复提交。\n- 备用地址和试听也会检查加密标记。"
+        },
         {
           "version": "0.3.1",
           "host": ">=1.2",
@@ -429,12 +469,22 @@
       "name": "QQ 音乐",
       "description": "搜索、榜单、歌单、歌词和播放，登录后按账号的会员权限取音质",
       "author": "FYMS",
-      "icon": "icons/fyms.qqmusic-0.3.0.png",
+      "icon": "icons/fyms.qqmusic-0.3.1.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.3.1",
+          "host": ">=1.2",
+          "size": 144642,
+          "urls": [
+            "fyms.qqmusic-0.3.1.fyp"
+          ],
+          "sha256": "6aaedf2bda3156ea65f3bd948d9a23ccec229abdec55ee425e9efe23795fc5e0",
+          "changelog": "- 歌单等列表没有读完时提示稍后再试。续期会核对账号。\n- 更新后台设置说明和 QQ 音乐 App 扫码的验证进度。"
+        },
         {
           "version": "0.3.0",
           "host": ">=1.2",
@@ -492,12 +542,22 @@
       "name": "YouTube Music",
       "description": "听音乐：搜索、排行榜、歌手、歌单、电台、歌词和播放。不登录就能用，登录后能用自己的歌单和收藏",
       "author": "FYMS",
-      "icon": "icons/fyms.ytmusic-0.2.0.png",
+      "icon": "icons/fyms.ytmusic-0.3.0.png",
       "provides": [
         "music",
         "account"
       ],
       "versions": [
+        {
+          "version": "0.3.0",
+          "host": ">=1.2",
+          "size": 100093,
+          "urls": [
+            "fyms.ytmusic-0.3.0.fyp"
+          ],
+          "sha256": "324c9319a281fd331a66819b72420d7a2104fa53f72e04e2b0d8fda080d471d2",
+          "changelog": "- 重新登录时只有能核对账号和频道一致才会保留两种登录方式。旧版同时登录两种的，升级后先用 Cookie。\n- 修复续期、退出和收藏时的异常处理，带登录信息的请求不再自动跳转。\n- 退出手机扫码登录时，改用 Google 的授权撤销接口。升级时需要确认新增的网站访问权限。\n- 歌单翻页失败时提示稍后再试。更新后台设置说明。"
+        },
         {
           "version": "0.2.0",
           "host": ">=1.2",
