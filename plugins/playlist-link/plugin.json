@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.playlist-link",
   "name": "国外歌单导入",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "粘贴 Spotify、Apple Music、Deezer 的歌单链接，读出里面的歌名，再从你的音乐来源里找到这些歌",
   "author": "FYMS",
   "homepage": "https://github.com/NovaFeiYue/fyms-plugins-music",
@@ -29,5 +29,50 @@
   },
   "limits": { "memoryMb": 128, "buckets": { "default": { "everyMs": 500, "burst": 6 } } },
   "settings": [],
-  "dataVersion": 1
+  "dataVersion": 1,
+  "i18n": {
+    "zh-TW": {
+      "name": "國外播放清單匯入",
+      "description": "貼上 Spotify、Apple Music、Deezer 的播放清單連結，讀出裡面的歌名，再從你的音樂來源裡找到這些歌",
+      "permissions": { "http": ["讀播放清單裡的歌名和歌手", "開啟分享用的短連結", "取播放清單封面"] },
+      "messages": {
+        "site_failed": "{site}（{reason}）",
+        "separator": "；",
+        "broken": "讀不到：{sites}。別的能用",
+        "all_good": "三家都能讀",
+        "no_playlist": "{site} 上沒有這張播放清單，可能刪了，或者沒有公開",
+        "no_album": "{site} 上沒有這張專輯，可能刪了，或者沒有公開",
+        "no_track": "{site} 上沒有這首歌，可能刪了，或者沒有公開",
+        "odd_status": "{site} 的頁面讀不出歌名（狀態碼 {status}），可能是改版了，請更新外掛",
+        "odd": "{site} 的頁面讀不出歌名，可能是改版了，請更新外掛",
+        "bad_status": "{site} 沒有正常回答（狀態碼 {status}）",
+        "incomplete": "Deezer 的回答缺了一部分，稍後再試",
+        "deezer_private": "Deezer 說這張播放清單沒有公開，請先改成公開",
+        "bad_code": "Deezer 沒有正常回答（代碼 {code}）"
+      }
+    },
+    "en": {
+      "name": "Playlist importer",
+      "description": "Paste a playlist link from Spotify, Apple Music or Deezer. The song titles are read and matched with songs from your music sources",
+      "permissions": {
+        "http": ["Read song titles and artists from playlists", "Open short links used for sharing", "Get playlist covers"]
+      },
+      "provides": { "music": "Spotify, Apple Music, Deezer" },
+      "messages": {
+        "site_failed": "{site} ({reason})",
+        "separator": "; ",
+        "broken": "Couldn’t read: {sites}. The others work.",
+        "all_good": "All three sites can be read",
+        "no_playlist": "This playlist isn’t on {site}. It may have been deleted or isn’t public.",
+        "no_album": "This album isn’t on {site}. It may have been deleted or isn’t public.",
+        "no_track": "This song isn’t on {site}. It may have been deleted or isn’t public.",
+        "odd_status": "No song titles could be read from the {site} page (status {status}). The site may have changed. Update the plugin.",
+        "odd": "No song titles could be read from the {site} page. The site may have changed. Update the plugin.",
+        "bad_status": "{site} didn’t respond properly (status {status})",
+        "incomplete": "Part of the Deezer response is missing. Try again later.",
+        "deezer_private": "Deezer says this playlist isn’t public. Make it public first.",
+        "bad_code": "Deezer didn’t respond properly (code {code})"
+      }
+    }
+  }
 }

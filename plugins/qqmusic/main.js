@@ -1,5 +1,8 @@
 // QQ 音乐。用到的常量从哪里来，见 NOTICE.md。
 
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const SECOND = 1000, MINUTE = 60 * SECOND, HOUR = 60 * MINUTE, DAY = 24 * HOUR
 
 let call = {} // 这次调用的 ctx，由 method 填好
@@ -36,7 +39,7 @@ function countOf(data, field) {
   if (!(count >= 0)) throw incomplete()
   return Math.trunc(count)
 }
-function incomplete() { return fail('unavailable', 'QQ 音乐的回答缺了一部分，稍后再试') }
+function incomplete() { return fail('unavailable', t('incomplete', 'QQ 音乐的回答缺了一部分，稍后再试')) }
 function clamp(value, min, max) { return Math.min(Math.max(int(value) || max, min), max) }
 
 // compact 去掉没有值的字段：空文字、null、undefined、空数组。0 和 false 留着。
@@ -299,7 +302,7 @@ function requestQimei(own) {
   const outer = parseJSON(response.body) || {}
   const inner = parseJSON(outer.data) || {}
   const q36 = text(inner.data && inner.data.q36)
-  if (!/^[0-9a-f]{36}$/i.test(q36)) throw fail('unavailable', '申请 QQ 音乐的设备标识失败')
+  if (!/^[0-9a-f]{36}$/i.test(q36)) throw fail('unavailable', t('no_device', '申请 QQ 音乐的设备标识失败'))
   return q36
 }
 
@@ -363,7 +366,7 @@ function ask(requests, options) {
   const { as = 'desktop', login = false, bucket = 'default', comm, lane: kind = bucket } = options || {}
   const lane = kind + (login ? ':login' : '') // 带账号的被拦时，匿名的照常问
   checkCooling(lane)
-  if (login && !signedIn) throw fail('auth_required', '还没有登录 QQ 音乐')
+  if (login && !signedIn) throw fail('auth_required', t('not_signed_in', '还没有登录 QQ 音乐'))
   let answer = send(requests, as, login, bucket, comm)
   if (bucket !== 'write' && as === 'app' && codesOf(answer, requests).includes(NO_QIMEI_CODE)) {
     qimei(true)
@@ -386,9 +389,9 @@ function need(answer, login) {
   const code = int(answer && answer.code)
   if (!code && answer) return answer.data || {}
   if (LOGIN_CODES.includes(code)) {
-    throw login ? fail('auth_expired', 'QQ 音乐的登录过期了') : fail('auth_required', '这项内容要登录 QQ 音乐才能看')
+    throw login ? fail('auth_expired', t('login_expired', 'QQ 音乐的登录过期了')) : fail('auth_required', t('login_needed', '这项内容要登录 QQ 音乐才能看'))
   }
-  throw fail('unavailable', 'QQ 音乐没有正常回答（代码 ' + code + '）')
+  throw fail('unavailable', t('bad_code', 'QQ 音乐没有正常回答（代码 {code}）', { code }))
 }
 
 function codesOf(answer, requests) {
@@ -407,12 +410,12 @@ function send(requests, as, login, bucket, extra) {
   }
   if (login) headers.Cookie = loginCookie()
   const left = remaining()
-  if (left < 300) throw fail('unavailable', 'QQ 音乐回应太慢，时间用完了')
+  if (left < 300) throw fail('unavailable', t('too_slow', 'QQ 音乐回应太慢，时间用完了'))
   const response = http.fetch(GATEWAY + '?sign=' + sign(body), {
     method: 'POST', headers, body, bucket, timeoutMs: Math.min(left, 10 * SECOND), redirect: 'manual', // 请求里有登录信息，不能跟着跳到别的网站
   })
   const answer = response.status === 200 ? parseJSON(response.body) : undefined
-  if (!answer || typeof answer !== 'object') throw fail('unavailable', 'QQ 音乐返回了看不懂的内容（状态码 ' + response.status + '）')
+  if (!answer || typeof answer !== 'object') throw fail('unavailable', t('bad_answer', 'QQ 音乐返回了看不懂的内容（状态码 {status}）', { status: response.status }))
   return answer
 }
 
@@ -440,7 +443,7 @@ function common(as, login) {
 }
 
 function account() {
-  if (!signedIn) throw fail('auth_required', '还没有登录 QQ 音乐')
+  if (!signedIn) throw fail('auth_required', t('not_signed_in', '还没有登录 QQ 音乐'))
   return { uin: text(signedIn.musicid), key: text(signedIn.musickey), type: text(signedIn.loginType) || '2', euin: text(signedIn.euin) }
 }
 
@@ -486,7 +489,7 @@ function coolDown(lane) {
 
 // limited 只影响这一类请求，所以带 notAsked：搜索被拦时照常能播放。
 function limited(until) {
-  return fail('rate_limited', 'QQ 音乐暂时不回应这类请求，稍后会自动恢复', { notAsked: true, retryAfterMs: Math.max(until - Date.now(), SECOND) })
+  return fail('rate_limited', t('limited', 'QQ 音乐暂时不回应这类请求，稍后会自动恢复'), { notAsked: true, retryAfterMs: Math.max(until - Date.now(), SECOND) })
 }
 
 // ---- 把 QQ 音乐的数据换成 FYMS 的实体 ----
@@ -699,7 +702,7 @@ function searchID() {
 
 // askSearch 问一次搜索。上游按 IP 限制匿名搜歌的次数，慢慢搜几次就会被拦几分钟，签名、换设备都没有用；
 // 搜歌手、专辑、歌单不受影响，所以分开冷却。登录过就用账号搜，没登录才匿名搜；被拦了换下一种，最后试手机 App 身份。
-const SONGS_LIMITED = '歌曲搜索暂时受限，约几分钟后恢复'
+const SONGS_LIMITED = t('search_limited', '歌曲搜索暂时受限，约几分钟后恢复')
 const SONG_TYPES = [SEARCH_TYPES.track, SEARCH_TYPES.lyric]
 function askSearch(requests) {
   const songs = Object.values(requests).some(([, , param]) => SONG_TYPES.includes(param.search_type))
@@ -760,7 +763,7 @@ function matchedLine(row, keyword) {
 function search(q) {
   const keyword = text(q.query)
   const type = text(q.type)
-  if (!(type in SEARCH_TYPES)) throw fail('unsupported', '不支持搜索这种内容')
+  if (!(type in SEARCH_TYPES)) throw fail('unsupported', t('no_search', '不支持搜索这种内容'))
   if (!keyword) return { items: [] }
   const [page, size] = /^\d+:\d+$/.test(q.cursor) ? q.cursor.split(':').map(Number) : [1, clamp(q.limit, 1, SEARCH_MAX)]
   const data = need(askSearch({ req: searchRequest(keyword, type, page, size) }).req)
@@ -852,24 +855,24 @@ function knownTrack(ref, hint, fields) {
   const given = readHint(hint)
   if (fields.every(field => given[field] !== undefined)) return given
   const song = rawTracks([ref.id])[0]
-  if (!song) throw fail('not_found', '这首歌已经下架')
+  if (!song) throw fail('not_found', t('song_gone', '这首歌已经下架'))
   return Object.assign(readHint(hintOf(song)), { fresh: hintOf(song) })
 }
 
 const GETTERS = { track: getTrack, album: getAlbum, artist: getArtist, playlist: getPlaylist, chart: getChart, radio: getRadio, mv: getMv }
 function get(q) {
   const getter = GETTERS[q.ref && q.ref.type]
-  if (!getter) throw fail('unsupported', '不支持这种内容')
+  if (!getter) throw fail('unsupported', t('unsupported', '不支持这种内容'))
   return getter(q.ref, q.hint)
 }
 
 // 登录过就用账号查：从海外匿名问时，上游会把 MV 的编号和付费标记抹掉。
 function getTrack(ref) {
   const answer = ask({ req: ['music.pf_song_detail_svr', 'get_song_detail_yqq', { song_mid: ref.id }] }, mineIfAny()).req
-  if (int(answer.code) === 404) throw fail('not_found', '这首歌已经下架')
+  if (int(answer.code) === 404) throw fail('not_found', t('song_gone', '这首歌已经下架'))
   const data = need(answer), song = data.track_info
   const found = track(song)
-  if (!found) throw song && song.mid === '' ? fail('not_found', '这首歌已经下架') : incomplete()
+  if (!found) throw song && song.mid === '' ? fail('not_found', t('song_gone', '这首歌已经下架')) : incomplete()
   const info = data.info || {}
   const words = name => list(info[name] && info[name].content).map(item => plain(item.value)).filter(Boolean)
   return Object.assign(found, compact({ genres: words('genre') }))
@@ -908,8 +911,8 @@ function albumFailure(answer) {
     try { need(answer) } catch (e) { return e }
   }
   const known = ask({ req: albumSongsRequest(KNOWN_ALBUM, 0, 1) }).req
-  if (!known.code && int(known.data && known.data.totalNum)) return fail('not_found', '这张专辑已经下架')
-  return fail('unavailable', 'QQ 音乐现在查不了专辑，稍后再试')
+  if (!known.code && int(known.data && known.data.totalNum)) return fail('not_found', t('album_gone', '这张专辑已经下架'))
+  return fail('unavailable', t('album_unavailable', 'QQ 音乐现在查不了专辑，稍后再试'))
 }
 
 function getArtist(ref) {
@@ -919,7 +922,7 @@ function getArtist(ref) {
     albums: ['music.musichallAlbum.AlbumListServer', 'GetAlbumList', { singerMid: ref.id, order: 0, begin: 0, num: 1 }],
   })
   const found = rowsOf(need(answers.detail), 'singer_list')[0]
-  if (!found) throw fail('not_found', '找不到这位歌手')
+  if (!found) throw fail('not_found', t('no_artist', '找不到这位歌手'))
   if (!text(found.basic_info && found.basic_info.singer_mid)) throw incomplete()
   const more = found.ex_info || {}
   return artist({
@@ -936,8 +939,8 @@ function playlistRequest(id, begin, count, more) {
   }, more)]
 }
 function readPlaylist(data) {
-  if (int(data.code) === PLAYLIST_MISSING) throw fail('not_found', '这张歌单已经删除')
-  if (int(data.code)) throw fail('unavailable', '读不到这张歌单（代码 ' + int(data.code) + '）')
+  if (int(data.code) === PLAYLIST_MISSING) throw fail('not_found', t('playlist_gone', '这张歌单已经删除'))
+  if (int(data.code)) throw fail('unavailable', t('playlist_unreadable', '读不到这张歌单（代码 {code}）', { code: int(data.code) }))
   return data
 }
 
@@ -953,9 +956,9 @@ function getPlaylist(ref) {
 
 function getChart(ref) {
   const answer = ask({ req: chartRequest(ref.id, 0, 3, '') }).req
-  if (int(answer.code) === 10000) throw fail('not_found', '没有这个榜单')
+  if (int(answer.code) === 10000) throw fail('not_found', t('no_chart', '没有这个榜单'))
   const found = chart(need(answer).data || {})
-  if (!found) throw NOT_SONGS.includes(int(ref.id)) ? fail('not_found', '没有这个榜单') : incomplete()
+  if (!found) throw NOT_SONGS.includes(int(ref.id)) ? fail('not_found', t('no_chart', '没有这个榜单')) : incomplete()
   return found
 }
 function chartRequest(id, offset, count, period) {
@@ -964,7 +967,7 @@ function chartRequest(id, offset, count, period) {
 
 function getRadio(ref) {
   const found = radioGroups().flatMap(group => group.items).find(item => item.ref.id === ref.id)
-  if (!found) throw fail('not_found', '没有这个电台')
+  if (!found) throw fail('not_found', t('no_radio', '没有这个电台'))
   return found
 }
 
@@ -978,7 +981,7 @@ const RELATIONS = {
 function children(q) {
   const ref = q.ref || {}
   const read = RELATIONS[ref.type + '.' + q.relation]
-  if (!read) throw fail('unsupported', '不支持这种内容')
+  if (!read) throw fail('unsupported', t('unsupported', '不支持这种内容'))
   return read(ref, q)
 }
 
@@ -1002,10 +1005,10 @@ function albumTracks(ref, q) {
 }
 
 // 歌手的作品按他做什么分开：演唱的谁都能查，作词、作曲这些只有手机 App 身份能问。
-const ARTIST_ROLES = [['', '演唱'], ['song_composing', '作曲'], ['song_lyric', '作词'], ['arranger', '编曲'], ['producer', '制作']]
+const ARTIST_ROLES = [['', t('role_sing', '演唱')], ['song_composing', t('role_compose', '作曲')], ['song_lyric', t('role_lyric', '作词')], ['arranger', t('role_arrange', '编曲')], ['producer', t('role_produce', '制作')]]
 function artistTracks(ref, q) {
   const role = text(q.filters && q.filters.role)
-  const filters = q.cursor ? undefined : [{ key: 'role', label: '参与', value: role, options: ARTIST_ROLES.map(([value, label]) => ({ value, label })) }]
+  const filters = q.cursor ? undefined : [{ key: 'role', label: t('role', '参与'), value: role, options: ARTIST_ROLES.map(([value, label]) => ({ value, label })) }]
   if (role) return Object.assign(artistWorks(ref, role, q), { filters })
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const data = askOne('musichall.song_list_server', 'GetSingerSongList', { singerMid: ref.id, order: 1, begin, num: size })
@@ -1014,7 +1017,7 @@ function artistTracks(ref, q) {
 }
 
 function artistWorks(ref, role, q) {
-  if (!ARTIST_ROLES.some(([value]) => value === role)) throw fail('unsupported', '不支持这种筛选')
+  if (!ARTIST_ROLES.some(([value]) => value === role)) throw fail('unsupported', t('no_filter', '不支持这种筛选'))
   const page = int(q.cursor), size = clamp(q.limit, 1, 50)
   const data = askOne('music.UnifiedHomepage.UnifiedHomepageSrv', 'GetHomepageTabDetail',
     { SingerMid: ref.id, IsQueryTabDetail: 1, TabID: role, PageNum: page, PageSize: size, Order: 0 }, { as: 'app' })
@@ -1057,9 +1060,9 @@ function playlistPage(data, begin, size) {
 function chartTracks(ref, q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, SONG_PAGE)
   const period = text(q.filters && q.filters.period)
-  if (period && !/^[\d_-]{4,12}$/.test(period)) throw fail('unsupported', '没有这一期')
+  if (period && !/^[\d_-]{4,12}$/.test(period)) throw fail('unsupported', t('no_period', '没有这一期'))
   const answer = ask({ req: chartRequest(ref.id, begin, size, period) }).req
-  if (int(answer.code) === 10000) throw fail('not_found', '没有这个榜单')
+  if (int(answer.code) === 10000) throw fail('not_found', t('no_chart', '没有这个榜单'))
   const data = need(answer), top = data.data || {}, total = countOf(top, 'totalNum')
   const places = new Map(list(top.song).map(place => [int(place.songId), place]))
   const songs = rowsOf(data, 'songInfoList', total)
@@ -1083,7 +1086,7 @@ function periodFilter(top, chosen) {
   const options = []
   const history = top.history || {}
   list(history.year).forEach((year, i) => {
-    for (const week of list(list(history.subPeriod)[i])) options.push({ value: year + '_' + String(week).padStart(2, '0'), label: year + ' 年第 ' + week + ' 周' })
+    for (const week of list(list(history.subPeriod)[i])) options.push({ value: year + '_' + String(week).padStart(2, '0'), label: t('week', '{year} 年第 {week} 周', { year, week }) })
   })
   if (!options.length && /^\d{4}-\d{2}-\d{2}$/.test(text(top.updateTime).slice(0, 10)) && /^\d{4}-\d{2}-\d{2}$/.test(now)) {
     const last = chosen ? Date.now() + 8 * HOUR : Date.parse(now + 'T00:00:00Z')
@@ -1095,7 +1098,7 @@ function periodFilter(top, chosen) {
   if (options.length < 2) return undefined
   const current = chosen || now
   if (!options.some(option => option.value === current)) options.unshift({ value: current, label: current })
-  return [{ key: 'period', label: '期数', value: current, options: options.slice(0, 160) }]
+  return [{ key: 'period', label: t('period', '期数'), value: current, options: options.slice(0, 160) }]
 }
 
 function radioTracks(ref, q) {
@@ -1135,7 +1138,7 @@ const NODES = {
 }
 function browse(q) {
   const read = Object.prototype.hasOwnProperty.call(NODES, q.node) && NODES[q.node]
-  if (!read) throw fail('unsupported', '没有这个入口')
+  if (!read) throw fail('unsupported', t('no_entry', '没有这个入口'))
   return read(q)
 }
 function chosen(q, key, fallback) { return text(q.filters && q.filters[key]) || fallback }
@@ -1156,11 +1159,11 @@ function home() {
     try { return read(need(answers[name])) } catch (e) { return [] } // 少一栏不要紧
   }
   const sections = [
-    { title: '推荐歌单', layout: 'cards', items: part('lists', feedItems), more: { node: 'playlists' } },
-    { title: '新歌', layout: 'tracks', items: part('songs', data => tracks(data.songlist).slice(0, 12)), more: { node: 'tracks' } },
-    { title: '新碟', layout: 'cards', items: part('albums', newAlbumItems), more: { node: 'albums' } },
+    { title: t('home_playlists', '推荐歌单'), layout: 'cards', items: part('lists', feedItems), more: { node: 'playlists' } },
+    { title: t('home_songs', '新歌'), layout: 'tracks', items: part('songs', data => tracks(data.songlist).slice(0, 12)), more: { node: 'tracks' } },
+    { title: t('home_albums', '新碟'), layout: 'cards', items: part('albums', newAlbumItems), more: { node: 'albums' } },
   ].filter(section => section.items.length)
-  if (!sections.length) throw fail('unavailable', 'QQ 音乐的首页读不出来')
+  if (!sections.length) throw fail('unavailable', t('home_unreadable', 'QQ 音乐的首页读不出来'))
   return { sections }
 }
 
@@ -1199,12 +1202,12 @@ function playlistSquare(q) {
 
 function categoryFilter(answer, value) {
   const groups = answer && !answer.code ? list(answer.data && answer.data.v_group) : []
-  const options = [option(0, '推荐')]
+  const options = [option(0, t('recommended', '推荐'))]
   for (const group of groups) for (const item of list(group.v_item)) options.push(option(item.id, plain(item.name)))
-  return [{ key: 'category', label: '分类', value, options }]
+  return [{ key: 'category', label: t('category', '分类'), value, options }]
 }
 
-const ARTIST_FILTERS = [['area', '地区'], ['sex', '性别'], ['genre', '风格'], ['index', '首字母']]
+const ARTIST_FILTERS = [['area', t('area', '地区')], ['sex', t('sex', '性别')], ['genre', t('genre', '风格')], ['index', t('initial', '首字母')]]
 const ARTIST_PAGE = 80 // 上游固定的一页
 function artistList(q) {
   const page = Math.max(int(q.cursor), 1)
@@ -1223,7 +1226,7 @@ function artistList(q) {
   }
 }
 
-const ALBUM_AREAS = [option(1, '内地'), option(2, '港台'), option(3, '欧美'), option(4, '韩国'), option(5, '日本')]
+const ALBUM_AREAS = [option(1, t('mainland', '内地')), option(2, t('hktw', '港台')), option(3, t('western', '欧美')), option(4, t('korea', '韩国')), option(5, t('japan', '日本'))]
 function newAlbumItems(data) {
   return list(data.albums).map(row => album({
     mid: row.mid, title: row.name, subtitle: row.trans_name, date: row.release_time, artists: credits(row.singers), count: row.ex && row.ex.track_nums,
@@ -1234,14 +1237,14 @@ function newAlbums(q) {
   const begin = int(q.cursor), size = clamp(q.limit, 1, 60)
   const data = askOne(...NEW_ALBUMS, { area: int(area), start: begin, num: size })
   return Object.assign(paged(newAlbumItems(data), begin, list(data.albums).length, int(data.total)),
-    { filters: q.cursor ? undefined : [{ key: 'area', label: '地区', value: area, options: ALBUM_AREAS }] })
+    { filters: q.cursor ? undefined : [{ key: 'area', label: t('area', '地区'), value: area, options: ALBUM_AREAS }] })
 }
 
-const SONG_AREAS = [option(5, '最新'), option(1, '内地'), option(6, '港台'), option(2, '欧美'), option(4, '韩国'), option(3, '日本')]
+const SONG_AREAS = [option(5, t('newest', '最新')), option(1, t('mainland', '内地')), option(6, t('hktw', '港台')), option(2, t('western', '欧美')), option(4, t('korea', '韩国')), option(3, t('japan', '日本'))]
 function newTracks(q) {
   const area = chosen(q, 'area', '5')
   const items = tracks(askOne(...NEW_SONGS, { type: int(area) }).songlist)
-  return { items, total: items.length, filters: [{ key: 'area', label: '地区', value: area, options: SONG_AREAS }] }
+  return { items, total: items.length, filters: [{ key: 'area', label: t('area', '地区'), value: area, options: SONG_AREAS }] }
 }
 
 const GUESS_RADIO = 99 // 猜你喜欢要登录，单独做成入口
@@ -1274,7 +1277,7 @@ function euin() {
   if (saved) return saved
   // 读自己的歌单时，encrypt_login 是当前登录用户的标识。
   const found = text(askOne(...playlistRequest(0, 0, 1, { dirid: LIKED }), MINE).encrypt_login)
-  if (!found) throw fail('unavailable', '查不到这个 QQ 音乐账号的标识')
+  if (!found) throw fail('unavailable', t('no_account_id', '查不到这个 QQ 音乐账号的标识'))
   store.set(key, found, 30 * DAY / SECOND)
   return found
 }
@@ -1302,7 +1305,7 @@ function myPlaylists() {
   const favorite = rows.map(row => playlist({
     id: row.tid, title: row.name, covers: [row.logo, row.albumPicUrl], owner: row.nickname, count: row.songnum, updated: row.updateTime,
   })).filter(Boolean)
-  return { sections: [{ title: '我建的', layout: 'cards', items: own }, { title: '我收藏的', layout: 'cards', items: favorite }].filter(section => section.items.length) }
+  return { sections: [{ title: t('mine_created', '我建的'), layout: 'cards', items: own }, { title: t('mine_saved', '我收藏的'), layout: 'cards', items: favorite }].filter(section => section.items.length) }
 }
 
 function myAlbums(q) {
@@ -1342,7 +1345,7 @@ const TIER_ORDER = ['low', 'standard', 'high', 'lossless', 'hires', 'spatial']
 
 // 从好到差排好。size 是 hint 里 s 的第几项。
 const QUALITIES = [
-  { key: 'flac', tier: 'lossless', label: '无损', prefix: 'F000', ext: 'flac', codec: 'flac', container: 'flac' },
+  { key: 'flac', tier: 'lossless', label: t('lossless', '无损'), prefix: 'F000', ext: 'flac', codec: 'flac', container: 'flac' },
   { key: 'ogg_640', tier: 'high', label: 'OGG 640k', prefix: 'O801', ext: 'ogg', codec: 'vorbis', container: 'ogg', bitrate: 640000 },
   { key: 'mp3_320', tier: 'high', label: 'MP3 320k', prefix: 'M800', ext: 'mp3', codec: 'mp3', container: 'mp3', bitrate: 320000 },
   { key: 'ogg_320', tier: 'high', label: 'OGG 320k', prefix: 'O800', ext: 'ogg', codec: 'vorbis', container: 'ogg', bitrate: 320000 },
@@ -1357,7 +1360,7 @@ const MISSING_CODE = 101404 // 没有这首歌或这个文件
 
 function resolve(q) {
   const ref = q.ref || {}
-  if (ref.type !== 'track' || !ref.id) throw fail('unsupported', '只能播放歌曲')
+  if (ref.type !== 'track' || !ref.id) throw fail('unsupported', t('songs_only', '只能播放歌曲'))
   let song = knownTrack(ref, q.hint, ['m', 's'])
   let granted = askAddresses(ref.id, song)
   // hint 可能是旧的，媒体文件换过编号。全都说不存在时查一次新的再问。
@@ -1434,16 +1437,16 @@ function variant({ quality, address }, song, expiresAt) {
 function previewVariant(granted, song) {
   const [begin, end] = list(song.b)
   return {
-    key: PREVIEW_KEY, tier: 'standard', label: '试听片段', url: CDN + granted.preview, expiresAt: granted.expiresAt, delivery: DELIVERY,
+    key: PREVIEW_KEY, tier: 'standard', label: t('preview', '试听片段'), url: CDN + granted.preview, expiresAt: granted.expiresAt, delivery: DELIVERY,
     media: { container: 'mp3', codec: 'mp3', bitrate: 128000 }, preview: end > begin ? { startMs: begin, durationMs: end - begin } : {},
   }
 }
 
 function deniedReason(granted, song, ref) {
-  if (granted.missing) return { reason: 'removed', message: '这首歌已经下架' }
+  if (granted.missing) return { reason: 'removed', message: t('song_gone', '这首歌已经下架') }
   if (!signedIn) {
     const paid = song.a === 'vip' || song.a === 'paid'
-    return { reason: 'account', message: paid ? '这首歌要登录有会员的 QQ 音乐账号才能听' : '这首歌要登录 QQ 音乐账号才能听' }
+    return { reason: 'account', message: paid ? t('need_member', '这首歌要登录有会员的 QQ 音乐账号才能听') : t('need_login', '这首歌要登录 QQ 音乐账号才能听') }
   }
   // 登录过期时上游不报错，只是什么都不给，所以确认一次，过期了就让 FYMS 续期后重试。
   // hint 可能是匿名时留下的，不知道要不要会员，一起用账号重新查。
@@ -1451,9 +1454,9 @@ function deniedReason(granted, song, ref) {
   need(answers.user, true)
   const found = list(answers.song.data && answers.song.data.tracks)[0]
   const access = found ? accessOf(found) : song.a
-  if (access === 'vip') return { reason: 'vip', message: '这首歌要开通 QQ 音乐会员才能听' }
-  if (access === 'paid') return { reason: 'purchase', message: '这首歌要在 QQ 音乐单独购买才能听' }
-  return { reason: 'other', message: 'QQ 音乐没有给出这首歌的播放地址，可能是版权或地区限制' }
+  if (access === 'vip') return { reason: 'vip', message: t('vip', '这首歌要开通 QQ 音乐会员才能听') }
+  if (access === 'paid') return { reason: 'purchase', message: t('purchase', '这首歌要在 QQ 音乐单独购买才能听') }
+  return { reason: 'other', message: t('no_address', 'QQ 音乐没有给出这首歌的播放地址，可能是版权或地区限制') }
 }
 
 // ---- MV ----
@@ -1461,7 +1464,7 @@ function deniedReason(granted, song, ref) {
 // 不登录也能放，但从海外匿名问时，有版权限制的放不了；登录以后多半可以。
 
 const MV_HEIGHTS = { 10: 360, 20: 480, 30: 720, 40: 1080 } // 上游的 filetype → 画面高度
-const MV_LABELS = { 360: '流畅', 480: '标清', 720: '高清', 1080: '蓝光' }
+const MV_LABELS = { 360: t('mv_360', '流畅'), 480: t('mv_480', '标清'), 720: t('mv_720', '高清'), 1080: t('mv_1080', '蓝光') }
 const MV_FIELDS = ['vid', 'cover_pic', 'duration', 'singers', 'name', 'playcnt', 'pubdate', 'code', 'msg']
 
 // mineIfAny 登录过就带上账号，没登录就匿名问。
@@ -1508,7 +1511,7 @@ function mvDetails(vids) {
 
 function getMv(ref) {
   const found = mvDetails([ref.id])[ref.id]
-  if (!found) throw fail('not_found', '这个 MV 已经下架')
+  if (!found) throw fail('not_found', t('mv_gone', '这个 MV 已经下架'))
   return found
 }
 
@@ -1534,8 +1537,8 @@ function resolveMv(q) {
     }
   }).filter(file => file.height && file.url).sort((a, b) => b.height - a.height)
   if (!files.length) {
-    const more = signedIn ? '' : '。登录 QQ 音乐账号以后多半可以'
-    return { variants: [], denied: { reason: signedIn ? 'region' : 'account', message: 'QQ 音乐没有给出这个 MV 的地址，可能是版权或地区限制' + more } }
+    return { variants: [], denied: signedIn ? { reason: 'region', message: t('mv_no_address', 'QQ 音乐没有给出这个 MV 的地址，可能是版权或地区限制') }
+      : { reason: 'account', message: t('mv_no_address_guest', 'QQ 音乐没有给出这个 MV 的地址，可能是版权或地区限制。登录 QQ 音乐账号以后多半可以') } }
   }
   const usable = files.filter(file => !excluded.has(file.key))
   const fitting = usable.filter(file => file.height <= int(q.height))
@@ -1553,7 +1556,7 @@ const INSTRUMENTAL = /此歌曲为没有填词的纯音乐/
 
 function lyrics(q) {
   const ref = q.ref || {}
-  if (ref.type !== 'track') throw fail('unsupported', '只有歌曲才有歌词')
+  if (ref.type !== 'track') throw fail('unsupported', t('lyrics_songs_only', '只有歌曲才有歌词'))
   const answer = ask({ req: ['music.musichallSong.PlayLyricInfo', 'GetPlayLyricInfo', {
     songMid: ref.id, crypt: 1, qrc: 1, trans: 1, roma: 1, lrc_t: 0, qrc_t: 0, trans_t: 0, roma_t: 0, type: 0,
   }] }).req
@@ -1581,7 +1584,7 @@ function openLyric(value, decrypt) {
   try {
     return bytes.toText(compress.inflate(packed, 'zlib'))
   } catch (e) {
-    throw fail('unavailable', 'QQ 音乐的歌词解不开，可能换了格式')
+    throw fail('unavailable', t('lyrics_unreadable', 'QQ 音乐的歌词解不开，可能换了格式'))
   }
 }
 
@@ -1701,7 +1704,7 @@ function favorite(q) {
   const items = list(q.items).filter(item => item.ref && item.ref.id).slice(0, 50)
   if (!items.length) return { done: [] }
   const write = FAVORITES[items[0].ref.type]
-  if (!write || items.some(item => item.ref.type !== items[0].ref.type)) throw fail('unsupported', '不支持收藏这种内容')
+  if (!write || items.some(item => item.ref.type !== items[0].ref.type)) throw fail('unsupported', t('no_favorite', '不支持收藏这种内容'))
   return write(items, !!q.on)
 }
 function idsOf(items) { return items.map(item => text(item.ref.id)) }
@@ -1713,11 +1716,11 @@ function change(module, method, param) {
   const code = int(answer.code)
   if (code && !LOGIN_CODES.includes(code)) {
     const reason = plain(answer.data && (answer.data.msg || answer.data.errMsg || answer.data.Msg))
-    throw fail('forbidden', 'QQ 音乐没有接受这次修改（代码 ' + code + (reason ? '，' + reason : '') + '）')
+    throw fail('forbidden', reason ? t('refused_change_note', 'QQ 音乐没有接受这次修改（代码 {code}，{reason}）', { code, reason }) : t('refused_change', 'QQ 音乐没有接受这次修改（代码 {code}）', { code }))
   }
   const data = need(answer, true)
   const inner = int(data.retCode || data.retcode)
-  if (inner) throw fail('forbidden', 'QQ 音乐没有接受这次修改（代码 ' + inner + '）')
+  if (inner) throw fail('forbidden', t('refused_change', 'QQ 音乐没有接受这次修改（代码 {code}）', { code: inner }))
   return data
 }
 
@@ -1744,7 +1747,7 @@ function oneByOne(ids, run) {
   const done = [], failed = []
   const stop = (message, extra) => Object.assign({ done, failed: failed.concat(ids.slice(done.length + failed.length).map(id => ({ id, message, later: true }))) }, extra)
   for (const id of ids) {
-    if (remaining() < WRITE_TIME) return stop('时间不够，还没有轮到，请再试一次')
+    if (remaining() < WRITE_TIME) return stop(t('no_time', '时间不够，还没有轮到，请再试一次'))
     try {
       run(id)
       done.push(id)
@@ -1767,7 +1770,7 @@ function changeSongs(dir, tid, items, add) {
   const unknown = idsOf(items).filter(id => !numbers.has(id))
   if (unknown.length) for (const song of rawTracks(unknown)) numbers.set(song.mid, { songId: int(song.id), songType: int(song.type) })
   const done = idsOf(items).filter(id => numbers.has(id))
-  const failed = idsOf(items).filter(id => !numbers.has(id)).map(id => ({ id, message: '这首歌已经下架' }))
+  const failed = idsOf(items).filter(id => !numbers.has(id)).map(id => ({ id, message: t('song_gone', '这首歌已经下架') }))
   if (done.length) {
     change('music.musicasset.PlaylistDetailWrite', add ? 'AddSonglist' : 'DelSonglist',
       compact({ dirId: dir, tid: tid || undefined, bFmtUtf8: true, v_songInfo: done.map(id => numbers.get(id)) }))
@@ -1804,19 +1807,19 @@ function isFavorite(q) {
       return { ids: ids.filter(id => saved.has(id)) }
     }
   }
-  throw fail('unsupported', '不支持收藏这种内容')
+  throw fail('unsupported', t('no_favorite', '不支持收藏这种内容'))
 }
 
 // ownDir 查自己建的歌单的目录编号，写操作只认它。不是自己建的不给改。
-function ownDir(ref, action) {
+function ownDir(ref, notOwn) {
   const row = rowsOf(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE), 'v_playlist').find(item => text(item.tid) === text(ref && ref.id))
-  if (!row) throw fail('forbidden', '只能' + action + '自己建的歌单')
+  if (!row) throw fail('forbidden', notOwn)
   return int(row.dirId)
 }
 
 function playlistCreate(q) {
   const title = text(q.title)
-  if (!title) throw fail('forbidden', '歌单要有名称')
+  if (!title) throw fail('forbidden', t('title_needed', '歌单要有名称'))
   const data = change('music.musicasset.PlaylistBaseWrite', 'AddPlaylist', { dirName: title })
   const made = data.result || data
   const id = text(made.tid)
@@ -1824,19 +1827,20 @@ function playlistCreate(q) {
   // 返回里没有编号时，从自己的歌单里找刚建的那张。只按名字找的要是这几分钟里建的，免得认成以前同名的。
   const row = ownRows(askOne(...OWN_PLAYLISTS, { uin: account().uin }, MINE)).filter(item => int(item.dirId) === int(made.dirId) || !made.dirId && plain(item.dirName) === title && Date.now() - int(item.createTime) * SECOND < 10 * MINUTE)
     .sort((a, b) => int(b.createTime) - int(a.createTime))[0]
-  if (!row) throw fail('unavailable', '歌单建好了，但还查不到，请稍后刷新')
+  if (!row) throw fail('unavailable', t('created_not_ready', '歌单建好了，但还查不到，请稍后刷新'))
   return { ref: { type: 'playlist', id: text(row.tid) } }
 }
 
 function playlistDelete(q) {
-  const dir = ownDir(q.ref, '删除')
-  if (dir === LIKED) throw fail('forbidden', '「我喜欢」不能删除')
+  const dir = ownDir(q.ref, t('delete_own', '只能删除自己建的歌单'))
+  if (dir === LIKED) throw fail('forbidden', t('keep_liked', '「我喜欢」不能删除'))
   change('music.musicasset.PlaylistBaseWrite', 'DelPlaylist', { dirId: dir })
   return null
 }
 
-function playlistAdd(q) { return changeSongs(ownDir(q.ref, '修改'), int(q.ref.id), list(q.items).slice(0, 100), true) }
-function playlistRemove(q) { return changeSongs(ownDir(q.ref, '修改'), int(q.ref.id), list(q.items).slice(0, 100), false) }
+const EDIT_OWN = t('edit_own', '只能修改自己建的歌单')
+function playlistAdd(q) { return changeSongs(ownDir(q.ref, EDIT_OWN), int(q.ref.id), list(q.items).slice(0, 100), true) }
+function playlistRemove(q) { return changeSongs(ownDir(q.ref, EDIT_OWN), int(q.ref.id), list(q.items).slice(0, 100), false) }
 
 // ---- 登录 ----
 //
@@ -1849,10 +1853,10 @@ const WX_APP = 'wx48db31d50e334801'
 const REDIRECT_PAGE = 'https://y.qq.com/portal/wx_redirect.html'
 
 const LOGIN_METHODS = [
-  { id: 'app', label: 'QQ 音乐扫码', kind: 'qrcode', help: '用手机上的 QQ 音乐 App 扫码，在手机上确认' },
-  { id: 'qq', label: 'QQ 扫码', kind: 'qrcode', help: '用手机 QQ 扫码' },
-  { id: 'wechat', label: '微信扫码', kind: 'qrcode', help: '用微信扫码' },
-  { id: 'paste', label: '粘贴凭据', kind: 'cookie', help: '粘贴网页版的 Cookie（里面要有 uin 和 qm_keyst），或别的工具导出的凭据 JSON。凭据 JSON 里有刷新用的信息时会自动续期。' },
+  { id: 'app', label: t('way_app', 'QQ 音乐扫码'), kind: 'qrcode', help: t('way_app_help', '用手机上的 QQ 音乐 App 扫码，在手机上确认') },
+  { id: 'qq', label: t('way_qq', 'QQ 扫码'), kind: 'qrcode', help: t('way_qq_help', '用手机 QQ 扫码') },
+  { id: 'wechat', label: t('way_wechat', '微信扫码'), kind: 'qrcode', help: t('way_wechat_help', '用微信扫码') },
+  { id: 'paste', label: t('way_paste', '粘贴凭据'), kind: 'cookie', help: t('way_paste_help', '粘贴网页版的 Cookie（里面要有 uin 和 qm_keyst），或别的工具导出的凭据 JSON。凭据 JSON 里有刷新用的信息时会自动续期。') },
 ]
 
 // App 扫码要保持一条连接，旧版 FYMS（插件接口 1.4 以下）没有 ws，那里不列出来。
@@ -1868,12 +1872,12 @@ function start(q) {
     case 'paste': return {
       step: 'form', state: JSON.stringify({ way: 'paste' }),
       form: [
-        { key: 'credential', label: 'Cookie 或凭据 JSON', type: 'secret', placeholder: 'uin=…; qm_keyst=…' },
-        { key: 'device', label: '设备信息 JSON（可以不填）', type: 'secret', placeholder: '凭据来自别的工具时，把那边的设备信息一起填上' },
+        { key: 'credential', label: t('credential', 'Cookie 或凭据 JSON'), type: 'secret', placeholder: 'uin=…; qm_keyst=…' },
+        { key: 'device', label: t('device', '设备信息 JSON（可以不填）'), type: 'secret', placeholder: t('device_hint', '凭据来自别的工具时，把那边的设备信息一起填上') },
       ],
     }
   }
-  throw fail('unsupported', '不支持这种登录方式')
+  throw fail('unsupported', t('no_method', '不支持这种登录方式'))
 }
 
 function poll(q) {
@@ -1884,11 +1888,11 @@ function poll(q) {
     case 'wechat': return pollWechat(state)
     case 'paste': return pollPaste(q.input || {})
   }
-  return failed('登录已经中断，请重新开始')
+  return failed(t('login_cut', '登录已经中断，请重新开始'))
 }
 function failed(message) { return { step: 'failed', message } }
 // outdated 是二维码过期了。写上 expired，FYMS 会自动换一张；旧版不认识它，就显示这句话。
-function outdated(message) { return { step: 'failed', message: message || '二维码已过期，请重新获取', expired: true } }
+function outdated(message) { return { step: 'failed', message: message || t('qr_expired', '二维码已过期，请重新获取'), expired: true } }
 function waiting(state, message, after) { return { step: 'waiting', state: JSON.stringify(state), message, pollAfterMs: after || 2000 } }
 
 function page(address, options) {
@@ -1910,24 +1914,23 @@ const APP_CODE_LIFE = 4 * MINUTE // 二维码自己能用 15 分钟，但 FYMS �
 const APP_EXCHANGE_LIFE = MINUTE
 
 function startApp() {
-  if (!canListen()) throw fail('unsupported', '这个版本的 FYMS 不支持 QQ 音乐扫码，请换一种登录方式')
+  if (!canListen()) throw fail('unsupported', t('app_unsupported', '这个版本的 FYMS 不支持 QQ 音乐扫码，请换一种登录方式'))
   const uid = guestSession()
   const answer = ask({ req: ['music.login.LoginServer', 'CreateQRCode', { tmeAppID: 'qqmusic', ct: 11, cv: APP_VERSION }] },
     { as: 'app', bucket: 'login', comm: Object.assign({ ct: 23, cv: 0 }, uid) }).req
   const data = answer.data || {}, id = text(data.qrcodeID), image = text(data.qrcode)
   if (int(answer.code) || !/^[\w=+/.-]{8,300}$/.test(id) || !image) {
-    throw fail('unavailable', '取二维码失败' + codeNote(answer.code) + '，请稍后再试')
+    const code = int(answer.code)
+    throw fail('unavailable', code ? t('qr_failed_code', '取二维码失败（代码 {code}），请稍后再试', { code }) : t('qr_failed', '取二维码失败，请稍后再试'))
   }
   const box = listen(id)
   const life = Math.min(int(data.expiresIn) * SECOND || APP_CODE_LIFE, APP_CODE_LIFE)
   const state = { way: 'app', id, uid, until: Date.now() + life, box }
   return {
-    step: 'qrcode', state: JSON.stringify(state), message: '请用 QQ 音乐 App 扫码', expiresAt: state.until, pollAfterMs: 1000,
+    step: 'qrcode', state: JSON.stringify(state), message: t('scan_app', '请用 QQ 音乐 App 扫码'), expiresAt: state.until, pollAfterMs: 1000,
     qr: { image: image.startsWith('data:') ? image : 'data:image/png;base64,' + image },
   }
 }
-
-function codeNote(code) { return int(code) ? '（代码 ' + int(code) + '）' : '' }
 
 // guestSession 申请没登录时的会话。App 每次请求都带着它，取码和换登录信息要是同一个；拿不到也能取码，所以不拦。
 function guestSession() {
@@ -1950,7 +1953,7 @@ function listen(id) {
         protocols: ['mqtt'], headers: { Origin: 'https://y.qq.com', 'User-Agent': WEB_AGENT }, timeoutMs: Math.max(Math.min(remaining(), 8 * SECOND), 500),
       })
     } catch (e) {
-      throw fail(e.code || 'unavailable', '二维码取到了，但连不上 QQ 音乐的扫码通知：' + e.message, { reason: e.reason })
+      throw fail(e.code || 'unavailable', t('push_unreachable', '二维码取到了，但连不上 QQ 音乐的扫码通知：{reason}', { reason: e.message }), { reason: e.reason })
     }
     ws.send(box.ws, mqttConnect(id))
     const hello = expect(box, MQTT.CONNACK)
@@ -1958,15 +1961,15 @@ function listen(id) {
       ws.send(box.ws, mqttSubscribe('management.qrcode_login/' + id))
       const agreed = expect(box, MQTT.SUBACK)
       if (agreed.code < 0x80) return box
-      throw fail('unavailable', 'QQ 音乐没有同意接收扫码通知（代码 ' + agreed.code + '），请稍后再试')
+      throw fail('unavailable', t('push_refused', 'QQ 音乐没有同意接收扫码通知（代码 {code}），请稍后再试', { code: agreed.code }))
     }
     ws.close(box.ws)
     if (hello.code !== 0x9c && hello.code !== 0x9d || !/^[\w.-]{1,100}(?::\d{1,5})?$/.test(hello.server)) {
-      throw fail('unavailable', 'QQ 音乐没有接受扫码通知的连接（代码 ' + hello.code + '），请稍后再试')
+      throw fail('unavailable', t('push_rejected', 'QQ 音乐没有接受扫码通知的连接（代码 {code}），请稍后再试', { code: hello.code }))
     }
     server = hello.server
   }
-  throw fail('unavailable', 'QQ 音乐的扫码通知一直要求换服务器，请稍后再试')
+  throw fail('unavailable', t('push_moving', 'QQ 音乐的扫码通知一直要求换服务器，请稍后再试'))
 }
 
 // expect 等指定的那种回应。夹在中间的别的包不要紧：还没订阅，不会有通知。
@@ -1974,7 +1977,7 @@ function expect(box, kind) {
   for (;;) {
     const wait = Math.min(remaining(), 5 * SECOND)
     const packet = wait > 0 ? nextPacket(box, wait) : null
-    if (!packet || packet === LOST) throw fail('unavailable', '等不到 QQ 音乐扫码通知的回应，请稍后再试')
+    if (!packet || packet === LOST) throw fail('unavailable', t('push_silent', '等不到 QQ 音乐扫码通知的回应，请稍后再试'))
     if (packet.kind === kind) return packet
   }
 }
@@ -1985,28 +1988,28 @@ function pollApp(state) {
     const packet = nextPacket(state.box, 0)
     if (!packet) break
     if (packet === LOST || packet.kind === MQTT.DISCONNECT) {
-      return state.scanned ? failed('已经扫过，但没等到手机上的确认，请重新扫码') : outdated('等扫码时和 QQ 音乐的连接断了，请重新获取二维码')
+      return state.scanned ? failed(t('no_confirm', '已经扫过，但没等到手机上的确认，请重新扫码')) : outdated(t('push_lost', '等扫码时和 QQ 音乐的连接断了，请重新获取二维码'))
     }
     if (packet.kind !== MQTT.PUBLISH) continue
     switch (packet.event) {
       case 'scanned': state.scanned = true; break
-      case 'canceled': return failed('你在手机上取消了登录')
+      case 'canceled': return failed(t('canceled', '你在手机上取消了登录'))
       case 'timeout': return outdated()
-      case 'loginFailed': return failed('手机上确认了，但 QQ 音乐没有同意登录，请重新扫码')
+      case 'loginFailed': return failed(t('app_refused', '手机上确认了，但 QQ 音乐没有同意登录，请重新扫码'))
       case 'cookies': {
         const body = bytes.toText(packet.body), cookies = (parseJSON(body) || {}).cookies || {}
         const value = name => text(cookies[name] && typeof cookies[name] === 'object' ? cookies[name].value : cookies[name])
         // 编号直接从原文里取：19 位的写成数字时，解析完就不准了。
         const uin = (/"qqmusic_uin"\s*:\s*(?:\{[^{}]*?"value"\s*:\s*)?"?o?0*(\d{5,20})\b/.exec(body) || [])[1] || '', token = value('qqmusic_key')
-        if (!uin || !token) return failed('手机上确认了，但通知里没有登录信息，请重新扫码')
+        if (!uin || !token) return failed(t('app_no_login', '手机上确认了，但通知里没有登录信息，请重新扫码'))
         ws.close(state.box.ws)
         // 通知只有一次，先记下来再去换：换的时候断了网，下一次还能接着换。
-        return waiting({ way: 'app', id: state.id, uid: state.uid, user: uin, token, since: Date.now() }, '已确认，正在登录', 1000)
+        return waiting({ way: 'app', id: state.id, uid: state.uid, user: uin, token, since: Date.now() }, t('signing_in', '已确认，正在登录'), 1000)
       }
     }
   }
   if (!state.scanned && Date.now() > state.until) return outdated()
-  return waiting(state, state.scanned ? '已扫码，请在手机上确认' : '请用 QQ 音乐 App 扫码', 1000)
+  return waiting(state, state.scanned ? t('scanned', '已扫码，请在手机上确认') : t('scan_app', '请用 QQ 音乐 App 扫码'), 1000)
 }
 
 // exchangeApp 拿确认后给的一次性密钥换登录信息。
@@ -2016,14 +2019,15 @@ function exchangeApp(state) {
     answer = ask({ req: ['music.login.LoginServer', 'Login', { musicid: exact(state.user), qrCodeID: state.id, token: state.token }] },
       { as: 'app', bucket: 'login', comm: Object.assign({ tmeLoginType: APP_LOGIN_TYPE }, state.uid) }).req
   } catch (e) {
-    if (e.code !== 'unavailable' || Date.now() - state.since > APP_EXCHANGE_LIFE) return failed('手机上确认了，但换登录信息时失败：' + e.message)
+    if (e.code !== 'unavailable' || Date.now() - state.since > APP_EXCHANGE_LIFE) return failed(t('swap_failed_why', '手机上确认了，但换登录信息时失败：{reason}', { reason: e.message }))
     throw e
   }
   const code = int(answer.code), data = answer.data || {}
   const made = code ? null : fromLogin(data, { musicid: state.user, way: 'app' })
   if (!made || !text(data.musickey)) {
     log('QQ 音乐扫码：换登录信息没有成功，代码 ' + code)
-    return failed('手机上确认了，但换登录信息时失败' + (code !== 1000 && LOGIN_FAILURES[code] ? '：' + LOGIN_FAILURES[code] : '') + codeNote(code))
+    if (code !== 1000 && LOGIN_FAILURES[code]) return failed(t('swap_refused', '手机上确认了，但换登录信息时失败：{reason}（代码 {code}）', { reason: LOGIN_FAILURES[code], code }))
+    return failed(code ? t('swap_failed_code', '手机上确认了，但换登录信息时失败（代码 {code}）', { code }) : t('swap_failed', '手机上确认了，但换登录信息时失败'))
   }
   let step = finish(made)
   if (!text(data.loginType) && !step.profile) {
@@ -2159,8 +2163,8 @@ function startQQ() {
     appid: QQ_APP, e: 2, l: 'M', s: 3, d: 72, v: 4, t: Math.random(), daid: QQ_DAID, pt_3rd_aid: QQ_CLIENT,
   }), { headers: { Referer: QQ_REFERER }, encoding: 'bytes' })
   const ticket = text(response.cookies.qrsig)
-  if (response.status !== 200 || !ticket) throw fail('unavailable', '取不到 QQ 的二维码，请稍后再试')
-  return { step: 'qrcode', state: JSON.stringify({ way: 'qq', ticket }), message: '请用手机 QQ 扫码', qr: { image: dataURL(response, 'image/png') }, pollAfterMs: 2000 }
+  if (response.status !== 200 || !ticket) throw fail('unavailable', t('no_qq_qr', '取不到 QQ 的二维码，请稍后再试'))
+  return { step: 'qrcode', state: JSON.stringify({ way: 'qq', ticket }), message: t('scan_qq', '请用手机 QQ 扫码'), qr: { image: dataURL(response, 'image/png') }, pollAfterMs: 2000 }
 }
 
 function pollQQ(state) {
@@ -2171,23 +2175,23 @@ function pollQQ(state) {
   const call = /ptuiCB\(([\s\S]*)\)/.exec(response.body)
   const values = call ? (call[1].match(/'(?:[^'\\]|\\.)*'/g) || []).map(value => value.slice(1, -1)) : []
   switch (values[0]) {
-    case '66': return waiting(state, '请用手机 QQ 扫码')
-    case '67': return waiting(state, '已扫码，请在手机上确认')
+    case '66': return waiting(state, t('scan_qq', '请用手机 QQ 扫码'))
+    case '67': return waiting(state, t('scanned', '已扫码，请在手机上确认'))
     case '65': return outdated()
-    case '68': return failed('你在手机上取消了登录')
+    case '68': return failed(t('canceled', '你在手机上取消了登录'))
     case '0': return finishQQ(values[2])
   }
-  if (!values.length) throw fail('unavailable', '查询扫码状态失败，请稍后再试')
-  return failed('QQ 没有同意登录：' + (plain(values[4]) || '代码 ' + values[0]))
+  if (!values.length) throw fail('unavailable', t('scan_unknown', '查询扫码状态失败，请稍后再试'))
+  return failed(plain(values[4]) ? t('qq_refused', 'QQ 没有同意登录：{reason}', { reason: plain(values[4]) }) : t('qq_refused_code', 'QQ 没有同意登录：代码 {code}', { code: values[0] }))
 }
 
 // finishQQ 扫码成功后换凭据：登录地址给出 p_skey，用它向 QQ 要授权码，再拿授权码向 QQ 音乐换凭据。
 function finishQQ(address) {
   const link = text(address).replace(/\\x26/g, '&')
-  if (!/^https:\/\/(?:[a-z0-9-]+\.)*ptlogin2\.(?:graph\.)?qq\.com\/check_sig\?/i.test(link)) return failed('QQ 返回的登录地址不对，请重新扫码')
+  if (!/^https:\/\/(?:[a-z0-9-]+\.)*ptlogin2\.(?:graph\.)?qq\.com\/check_sig\?/i.test(link)) return failed(t('qq_bad_address', 'QQ 返回的登录地址不对，请重新扫码'))
   const signed = page(link, { headers: { Referer: QQ_REFERER } })
   const key = text(signed.cookies.p_skey)
-  if (!key) return failed('QQ 没有给出登录信息，请重新扫码')
+  if (!key) return failed(t('qq_no_login', 'QQ 没有给出登录信息，请重新扫码'))
   // 同名的 Cookie 会先清空再设值，cookies 里留的是最后一个，空的不要。
   const cookie = Object.keys(signed.cookies).filter(name => text(signed.cookies[name])).map(name => name + '=' + signed.cookies[name]).join('; ')
   const authorized = page('https://graph.qq.com/oauth2.0/authorize', {
@@ -2199,7 +2203,7 @@ function finishQQ(address) {
     }),
   })
   const code = query(authorized.headers.Location).code
-  if (!code) return failed('QQ 没有给出授权，请重新扫码')
+  if (!code) return failed(t('qq_no_grant', 'QQ 没有给出授权，请重新扫码'))
   return exchange(['QQConnectLogin.LoginServer', 'QQLogin', { code }], 2)
 }
 
@@ -2216,10 +2220,10 @@ function startWechat() {
     state: 'STATE', href: 'https://y.qq.com/mediastyle/music_v17/src/css/popup_wechat.css',
   })
   const ticket = (/\/connect\/qrcode\/([\w-]+)|uuid=([\w-]+)/.exec(page(entry).body) || []).slice(1).find(Boolean)
-  if (!ticket) throw fail('unavailable', '取不到微信的二维码，请稍后再试')
+  if (!ticket) throw fail('unavailable', t('no_wechat_qr', '取不到微信的二维码，请稍后再试'))
   const response = page('https://open.weixin.qq.com/connect/qrcode/' + ticket, { headers: { Referer: entry }, encoding: 'bytes' })
-  if (response.status !== 200) throw fail('unavailable', '取不到微信的二维码，请稍后再试')
-  return { step: 'qrcode', state: JSON.stringify({ way: 'wechat', ticket }), message: '请用微信扫码', qr: { image: dataURL(response, 'image/jpeg') }, pollAfterMs: 1000 }
+  if (response.status !== 200) throw fail('unavailable', t('no_wechat_qr', '取不到微信的二维码，请稍后再试'))
+  return { step: 'qrcode', state: JSON.stringify({ way: 'wechat', ticket }), message: t('scan_wechat', '请用微信扫码'), qr: { image: dataURL(response, 'image/jpeg') }, pollAfterMs: 1000 }
 }
 
 // pollWechat 是长轮询：没有动静时微信会一直不回答，等 8 秒就先回去。
@@ -2230,30 +2234,30 @@ function pollWechat(state) {
       { headers: { Referer: 'https://open.weixin.qq.com/' }, timeoutMs: Math.min(Math.max(remaining(), 500), 8 * SECOND) }).body
   } catch (e) {
     if (e.reason !== 'timeout') throw e
-    return waiting(state, state.last ? '已扫码，请在手机上确认' : '请用微信扫码', 1000)
+    return waiting(state, state.last ? t('scanned', '已扫码，请在手机上确认') : t('scan_wechat', '请用微信扫码'), 1000)
   }
   const code = (/wx_errcode\s*=\s*(\d+)/.exec(body) || [])[1]
   switch (code) {
-    case '408': return waiting(state, state.last ? '已扫码，请在手机上确认' : '请用微信扫码', 1000)
-    case '404': return waiting(Object.assign(state, { last: 404 }), '已扫码，请在手机上确认', 1000)
-    case '403': return failed('你在手机上取消了登录')
+    case '408': return waiting(state, state.last ? t('scanned', '已扫码，请在手机上确认') : t('scan_wechat', '请用微信扫码'), 1000)
+    case '404': return waiting(Object.assign(state, { last: 404 }), t('scanned', '已扫码，请在手机上确认'), 1000)
+    case '403': return failed(t('canceled', '你在手机上取消了登录'))
     case '402': return outdated()
     case '405': {
       const ticket = (/wx_code\s*=\s*'([^']+)'/.exec(body) || [])[1]
-      if (!ticket) return failed('微信没有给出授权，请重新扫码')
+      if (!ticket) return failed(t('wechat_no_grant', '微信没有给出授权，请重新扫码'))
       return exchange(['music.login.LoginServer', 'Login', { code: ticket, strAppid: WX_APP }], 1)
     }
   }
-  if (!code) throw fail('unavailable', '查询扫码状态失败，请稍后再试')
-  return failed('微信没有同意登录（代码 ' + code + '）')
+  if (!code) throw fail('unavailable', t('scan_unknown', '查询扫码状态失败，请稍后再试'))
+  return failed(t('wechat_refused', '微信没有同意登录（代码 {code}）', { code }))
 }
 
 // ---- 换凭据、刷新、检查 ----
 
 const LOGIN_FAILURES = {
-  1000: '授权已经用过或过期，请重新扫码', 20261: '登录参数不对', 20272: '这个账号的绑定有异常', 20274: '这个账号还没有绑定 QQ 音乐，或登录的设备太多',
-  20277: '这个账号被 QQ 音乐限制登录', 20278: '这个账号被 QQ 音乐限制登录', 20279: '登录的设备太多，请先在 QQ 音乐里退出一些设备',
-  20450: '这个账号被 QQ 音乐停用', 104604: '登录太频繁，请过一会儿再试',
+  1000: t('grant_used', '授权已经用过或过期，请重新扫码'), 20261: t('bad_params', '登录参数不对'), 20272: t('bad_binding', '这个账号的绑定有异常'), 20274: t('not_bound', '这个账号还没有绑定 QQ 音乐，或登录的设备太多'),
+  20277: t('restricted', '这个账号被 QQ 音乐限制登录'), 20278: t('restricted', '这个账号被 QQ 音乐限制登录'), 20279: t('too_many_devices', '登录的设备太多，请先在 QQ 音乐里退出一些设备'),
+  20450: t('disabled', '这个账号被 QQ 音乐停用'), 104604: t('login_too_often', '登录太频繁，请过一会儿再试'),
 }
 
 function exchange(request, type) {
@@ -2261,7 +2265,7 @@ function exchange(request, type) {
   const made = answer.code ? null : fromLogin(answer.data || {}, { loginType: String(type) })
   if (!made) {
     const code = int(answer.code)
-    return failed(LOGIN_FAILURES[code] || 'QQ 音乐没有给出凭据' + (code ? '（代码 ' + code + '）' : ''))
+    return failed(LOGIN_FAILURES[code] || (code ? t('no_credential_code', 'QQ 音乐没有给出凭据（代码 {code}）', { code }) : t('no_credential', 'QQ 音乐没有给出凭据')))
   }
   return finish(made)
 }
@@ -2295,9 +2299,9 @@ function fromLogin(data, base) {
 
 function pollPaste(input) {
   const pasted = readPasted(text(input.credential))
-  if (!pasted) return failed('看不懂粘贴的内容。要么是带 uin 和 qm_keyst 的 Cookie，要么是凭据 JSON')
+  if (!pasted) return failed(t('paste_unknown', '看不懂粘贴的内容。要么是带 uin 和 qm_keyst 的 Cookie，要么是凭据 JSON'))
   const made = fromLogin(pasted.data)
-  if (!made) return failed('粘贴的内容里没有 QQ 音乐的登录信息')
+  if (!made) return failed(t('paste_empty', '粘贴的内容里没有 QQ 音乐的登录信息'))
   const extra = readDevice(parseJSON(text(input.device)) || pasted.device)
   if (extra) made.device = extra
   // 粘贴的不一定还能用，要先确认。连不上时照实报错，让用户再点一次。
@@ -2306,11 +2310,11 @@ function pollPaste(input) {
     return { step: 'done', credential: made, profile: profile() }
   } catch (e) {
     if (e.code !== 'auth_expired') throw e
-    if (!made.refreshKey) return failed('这份凭据已经过期，请重新登录后再复制')
+    if (!made.refreshKey) return failed(t('paste_expired', '这份凭据已经过期，请重新登录后再复制'))
   }
   try { return finish(refresh().credential) } catch (e) {
     if (e.code !== 'auth_required') throw e
-    return failed('这份凭据已经过期，也续不了，请重新登录后再复制')
+    return failed(t('paste_dead', '这份凭据已经过期，也续不了，请重新登录后再复制'))
   }
 }
 
@@ -2361,7 +2365,7 @@ function renew(old, as) {
 
 // refresh 只换凭据，不顺便查账号信息：那一步要是断了网，新凭据就丢了。FYMS 续完会自己调 status。
 function refresh() {
-  if (!signedIn) throw fail('auth_required', '还没有登录 QQ 音乐')
+  if (!signedIn) throw fail('auth_required', t('not_signed_in', '还没有登录 QQ 音乐'))
   const old = signedIn
   let answer = renew(old, old.way === 'app' ? 'app' : 'desktop')
   // App 扫码来的先按 App 续。它说不行时再按电脑版试一次，两边都不行才算失效。
@@ -2370,9 +2374,9 @@ function refresh() {
     answer = renew(old, 'desktop')
   }
   const code = int(answer.code)
-  if (LOGIN_DEAD.includes(code)) throw fail('auth_required', code !== 1000 && LOGIN_FAILURES[code] || 'QQ 音乐的登录已经失效，请重新登录')
+  if (LOGIN_DEAD.includes(code)) throw fail('auth_required', code !== 1000 && LOGIN_FAILURES[code] || t('login_dead', 'QQ 音乐的登录已经失效，请重新登录'))
   const made = fromLogin(need(answer, true), old)
-  if (answer.code !== 0 || !text(answer.data && answer.data.musickey) || !made || made.musicid !== text(old.musicid)) throw fail('unavailable', 'QQ 音乐没有给出新的凭据，稍后再试')
+  if (answer.code !== 0 || !text(answer.data && answer.data.musickey) || !made || made.musicid !== text(old.musicid)) throw fail('unavailable', t('no_renewal', 'QQ 音乐没有给出新的凭据，稍后再试'))
   return { step: 'done', credential: made }
 }
 
@@ -2390,8 +2394,8 @@ function profile() {
   const answers = ask({ user: ['music.UserInfo.userInfoServer', 'GetLoginUserInfo', {}], vip: ['VipLogin.VipLoginInter', 'vip_login_base', {}] }, MINE)
   const info = need(answers.user, true).info || {}
   const level = (answers.vip.data && answers.vip.data.identity) || {}
-  const plans = [[level.HugeVip, '超级会员', level.HugeVipEnd], [level.eight, '豪华绿钻', level.eightEnd], [level.vip, '绿钻', level.overdate]]
-  const [, plan, end] = plans.find(([on]) => int(on)) || [0, '普通用户', '']
+  const plans = [[level.HugeVip, t('plan_super', '超级会员'), level.HugeVipEnd], [level.eight, t('plan_luxury', '豪华绿钻'), level.eightEnd], [level.vip, t('plan_green', '绿钻'), level.overdate]]
+  const [, plan, end] = plans.find(([on]) => int(on)) || [0, t('plan_free', '普通用户'), '']
   return compact({
     id: account().uin, name: plain(info.nick) || 'QQ 音乐用户', avatar: https(info.logo), plan, planExpiresAt: beijing(end),
     access: ['free'].concat(int(level.HugeVip) || int(level.eight) || int(level.vip) ? ['vip'] : [], int(level.HugeVip) ? ['svip'] : []),
@@ -2449,9 +2453,9 @@ definePlugin({
   }),
   account: methodsOf({ methods, start, poll, refresh, status }),
   test: method('test', () => {
-    if (!hot().items.length) throw fail('unavailable', '连上了，但什么都没有返回，可能被限制了') // 不用搜歌来试，匿名的次数很少
-    if (!signedIn) return { message: '连接正常' }
+    if (!hot().items.length) throw fail('unavailable', t('empty', '连上了，但什么都没有返回，可能被限制了')) // 不用搜歌来试，匿名的次数很少
+    if (!signedIn) return { message: t('connected', '连接正常') }
     const user = profile()
-    return { message: '连接正常，已登录：' + user.name + '（' + user.plan + '）' }
+    return { message: t('connected_as', '连接正常，已登录：{name}（{plan}）', { name: user.name, plan: user.plan }) }
   }),
 })

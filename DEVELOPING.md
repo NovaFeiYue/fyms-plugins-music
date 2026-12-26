@@ -6,7 +6,7 @@
 
 - **`plugins/<目录>/main.js` 就是源码。** 纯 JS，没有构建步骤，直接改它。QQ 音乐、酷狗、汽水最早是由几个小文件拼成的，所以文件里有 `// ---- 名字 ----` 这样的分段，现在不再拼了。
 - **推到 `main` 就会发布。** 自动打包、更新索引、部署，用户在插件页马上能升级，发出去的版本收不回来。
-- **已经发布的版本不能再改内容。** `plugin.json`、`main.js`、`README.md`、`CHANGELOG.md`、`icon.png` 这五个文件会打进安装包，改了其中任何一个字，都要换版本号。`DEVELOPING.md`、`NOTICE.md` 和 `tests/` 不进安装包，随时能改。
+- **已经发布的版本不能再改内容。** `plugin.json`、`main.js`、`icon.png`、`README.md`、`CHANGELOG.md` 和后两个的译文会打进安装包，改了其中任何一个字，都要换版本号。`DEVELOPING.md`、`NOTICE.md` 和 `tests/` 不进安装包，随时能改。
 - 接口怎么用、字段什么意思，看官方仓库的[十分钟写一个插件](https://github.com/NovaFeiYue/fyms-plugins/blob/main/docs/quickstart.md)、[接口参考](https://github.com/NovaFeiYue/fyms-plugins/blob/main/docs/api.md)和[类型文件](https://github.com/NovaFeiYue/fyms-plugins/blob/main/sdk/index.d.ts)。FYMS 主仓库里的 `docs/plugins/api.md` 和 `plugins/sdk/index.d.ts` 更新得更早，能看到的话以它为准。
 
 ## 目录
@@ -17,6 +17,7 @@
 | `plugins/<目录>/main.js` | 全部代码 |
 | `plugins/<目录>/README.md` | 插件页「说明」里显示的，写给用户看 |
 | `plugins/<目录>/CHANGELOG.md` | 更新记录，写给用户看，新的在前 |
+| `README.en.md`、`README.zh-TW.md`、`CHANGELOG.en.md`、`CHANGELOG.zh-TW.md` | 上面两份的英文和繁体中文（台湾用语），跟着原文改 |
 | `plugins/<目录>/DEVELOPING.md` | 用了哪些接口、登录怎么走、坑、坏了先查哪里 |
 | `plugins/<目录>/NOTICE.md` | 接口和常量是对照哪些项目来的，许可证 |
 | `icons/` | 图标的 SVG 和生成脚本 |
@@ -34,6 +35,12 @@
 
 先看那个插件的 `DEVELOPING.md`，再在 `main.js` 里按 `// ----` 分段找地方。
 
+给人看的话有三种语言：在 `main.js` 里用 `t('代码', '原文', { 参数 })` 写，英文和繁体中文写在 `plugin.json` 的 `i18n.en.messages` 和 `i18n.zh-TW.messages`，写法见接口参考的「多种语言」。
+
+- 名称、设置、权限用途的译文也在 `i18n` 里。平台和会员的英文名用官方的叫法，查不到的按意思写。
+- `t()` 的结果里带着几种语言，不能拿去比较、当键、算长度或截断；登录步骤的 `state` 里也不要放它，放原来的值，用到时再写成话。
+- 日志、发给对方的内容、对方给的歌名和歌单名不用翻。
+
 ### 2. 跑离线测试
 
 要 Node 22 以上，没有要安装的依赖。在仓库根目录：
@@ -49,7 +56,7 @@ node --test "tests/qqmusic/*.test.mjs"     # 只跑一组
 | `tests/kugou/` | 酷狗、汽水，共用一个 `host.mjs`。`kugou-lite.test.mjs` 是概念版，自带假服务器 |
 | `tests/*.test.mjs` | YouTube Music、哔哩哔哩、Audius、Internet Archive、LRCLIB、国外歌单导入 |
 
-三个 `host.mjs` 都是在 Node 里模拟 FYMS 给插件的函数，写法不同，是历史原因。新插件用 `tests/host.mjs`；要 AES、解压、按字节处理的用 `tests/kugou/host.mjs`，要长连接 `ws` 的看 `tests/qqmusic/host.mjs`。
+三个 `host.mjs` 都是在 Node 里模拟 FYMS 给插件的函数，写法不同，是历史原因。它们共用 `tests/texts.mjs` 里的 `fyms.t`：和正式的一样带着几种语言，没有译文就报错。前面加 `FYMS_OLD=1` 再跑一遍，测的是没有 `fyms` 的旧版。新插件用 `tests/host.mjs`；要 AES、解压、按字节处理的用 `tests/kugou/host.mjs`，要长连接 `ws` 的看 `tests/qqmusic/host.mjs`。
 
 `fixtures/` 是录下来的公开回答和编出来的账号。往里加数据时，先去掉 IP、账号编号、昵称、播放地址里的签名；歌词有版权，不要放真的。
 
@@ -78,7 +85,7 @@ fp dev plugins/netease -call music.resolve -args '{"ref":{"type":"track","id":"3
 
 ### 4. 换版本号，写更新记录
 
-改 `plugin.json` 的 `version`，在 `CHANGELOG.md` 最上面加一段。用户看得懂的话，说有什么变化，不写函数名。再看一眼 `README.md`：里面写了版本号、有什么限制、后台按钮叫什么，要跟着改。它也打进安装包，发布以后就不能单独改了。
+改 `plugin.json` 的 `version`，在 `CHANGELOG.md` 最上面加一段，两份译文也加。用户看得懂的话，说有什么变化，不写函数名。再看一眼 `README.md` 和它的译文：里面写了版本号、有什么限制、后台按钮叫什么，要跟着改。它也打进安装包，发布以后就不能单独改了。
 
 | 改了什么 | 怎么加 |
 | --- | --- |
@@ -95,7 +102,7 @@ fp dev plugins/netease -call music.resolve -args '{"ref":{"type":"track","id":"3
 bash .github/plugins.sh check
 ```
 
-要 Docker。它检查每个清单和语法，并核对已经发布的版本内容有没有变。看到「内容变了，版本号还是已经发布过的」，就是忘了换版本号，或者只想改说明却碰到了那五个文件。
+要 Docker。它检查每个清单、语法和译文，并核对已经发布的版本内容有没有变。看到「内容变了，版本号还是已经发布过的」，就是忘了换版本号，或者只想改说明却碰到了会打进安装包的文件。
 
 ### 6. 推送前再看一遍
 

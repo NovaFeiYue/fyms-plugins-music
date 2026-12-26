@@ -1,4 +1,8 @@
 // 网易云歌单导入。只读歌单里的歌名、歌手和时长，不播放。歌由 FYMS 到别的音乐来源里去找。
+
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const SITE = 'https://music.163.com'
 const PAGE = 100          // 一次读几首的资料。一首约 2 KB，再多容易碰到内存上限
 const MAX_HOPS = 5
@@ -14,7 +18,7 @@ definePlugin({
   },
   test(q, ctx) {
     const list = readList('3778678', 0, ctx) // 热歌榜，一定有
-    return { ok: true, data: { message: '连接正常，读到了「' + list.title + '」' } }
+    return { ok: true, data: { message: t('connected', '连接正常，读到了「{title}」', { title: list.title }) } }
   },
 })
 
@@ -43,10 +47,10 @@ function ask(path, form, ctx) {
   })
   let answer
   try { answer = JSON.parse(response.body) } catch (e) { answer = null }
-  if (response.status !== 200 || !answer) throw fail('unavailable', '网易云音乐没有正常回答（状态码 ' + response.status + '）')
-  if (answer.code === 404) throw fail('not_found', '这张歌单不存在，或者设成了私密')
-  if (answer.code === 401 || answer.code === 20001) throw fail('forbidden', '这张歌单设成了私密，读不到')
-  if (answer.code !== 200) throw fail('unavailable', '网易云音乐没有正常回答（代码 ' + answer.code + '）')
+  if (response.status !== 200 || !answer) throw fail('unavailable', t('bad_status', '网易云音乐没有正常回答（状态码 {status}）', { status: response.status }))
+  if (answer.code === 404) throw fail('not_found', t('gone', '这张歌单不存在，或者设成了私密'))
+  if (answer.code === 401 || answer.code === 20001) throw fail('forbidden', t('private', '这张歌单设成了私密，读不到'))
+  if (answer.code !== 200) throw fail('unavailable', t('bad_code', '网易云音乐没有正常回答（代码 {code}）', { code: answer.code }))
   return answer
 }
 
@@ -68,7 +72,7 @@ function readHead(id, ctx) {
   const saved = store.get(key)
   if (saved) return saved
   const found = ask('/api/v6/playlist/detail', 'id=' + id + '&n=1', ctx).playlist
-  if (!found || !Array.isArray(found.trackIds) || !found.trackIds.length && found.trackCount > 0) throw fail('unavailable', '网易云音乐没有给出歌单内容')
+  if (!found || !Array.isArray(found.trackIds) || !found.trackIds.length && found.trackCount > 0) throw fail('unavailable', t('no_content', '网易云音乐没有给出歌单内容'))
   const list = {
     title: String(found.name || '网易云歌单'), owner: String(found.creator && found.creator.nickname || ''),
     cover: String(found.coverImgUrl || '').replace(/^http:/, 'https:'), ids: found.trackIds.map(item => item.id),
@@ -82,7 +86,7 @@ function readTracks(ids, ctx) {
   const { songs, privileges } = ask('/api/v3/song/detail', 'c=' + encodeURIComponent(JSON.stringify(ids.map(id => ({ id })))), ctx)
   const known = new Map((songs || []).map(song => [song.id, song])), told = new Set((privileges || []).map(one => one.id))
   // 没有了的歌不在 songs 里，但 privileges 里照样有它；两边都没有，就是回答残缺，不能当成歌单变短了。
-  if (ids.some(id => !known.has(id) && !told.has(id))) throw fail('unavailable', '网易云音乐的回答缺了一部分，稍后再试')
+  if (ids.some(id => !known.has(id) && !told.has(id))) throw fail('unavailable', t('incomplete', '网易云音乐的回答缺了一部分，稍后再试'))
   return ids.map(id => known.get(id)).filter(song => song && song.name).map(song => {
     const track = { title: song.name, artists: (song.ar || []).map(artist => artist.name).filter(Boolean) }
     if (song.al && song.al.name) track.album = song.al.name

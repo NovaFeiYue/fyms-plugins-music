@@ -3,6 +3,10 @@
 // ---- 身份：YouTube 改了规则时只改这一段 ----
 
 // 查询用的两种身份。lyrics 是手机 App，只有它给带时间的歌词。
+
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const CLIENTS = {
   web: { clientName: 'WEB_REMIX', clientVersion: '1.20261214.03.00' },
   lyrics: { clientName: 'ANDROID_MUSIC', clientVersion: '7.21.50' },
@@ -100,7 +104,7 @@ function post(address, body, options) {
 const REST = 100000
 function rest(path) {
   const left = (store.get('rest:' + path) || 0) - Date.now()
-  if (left > 0) throw fail('rate_limited', 'YouTube Music 说问得太频繁了，约 ' + Math.ceil(left / 60000) + ' 分钟后再试', { retryAfterMs: left, notAsked: true })
+  if (left > 0) throw fail('rate_limited', t('too_often_wait', 'YouTube Music 说问得太频繁了，约 {minutes} 分钟后再试', { minutes: Math.ceil(left / 60000) }), { retryAfterMs: left, notAsked: true })
 }
 
 // ask 问 YouTube Music 的一个接口，不登录。
@@ -116,7 +120,7 @@ function ask(path, body, query = '', client = 'web', language = 'zh-CN') {
   }
   if (status === 429 || status === 403) { store.set('rest:' + path, Date.now() + REST, REST / 1000); rest(path) }
   if (status === 404 || status === 400) return {} // 编号不对时有的接口这样回答，由调用的地方说明
-  if (status !== 200 || !answer) throw fail('unavailable', 'YouTube Music 没有正常回答（状态码 ' + status + '）')
+  if (status !== 200 || !answer) throw fail('unavailable', t('bad_status', 'YouTube Music 没有正常回答（状态码 {status}）', { status }))
   return answer
 }
 function browseTo(id, params) { return ask('browse', compact({ browseId: id, params })) }
@@ -127,13 +131,13 @@ function nextToken(shelf, current) {
   const marker = find(shelf && shelf.contents, 'continuationItemRenderer')[0]
   const token = dig(old, 'nextContinuationData', 'continuation') || dig(old, 'nextRadioContinuationData', 'continuation') || dig(marker, 'continuationEndpoint', 'continuationCommand', 'token')
   if (token || marker || old.nextContinuationData || old.nextRadioContinuationData) {
-    if (typeof token !== 'string' || !token.trim() || token === current) throw fail('unavailable', 'YouTube Music 没有给出下一页的位置，稍后再试')
+    if (typeof token !== 'string' || !token.trim() || token === current) throw fail('unavailable', t('no_next', 'YouTube Music 没有给出下一页的位置，稍后再试'))
   }
   return token || ''
 }
 
 // missing 是页面里什么都没有。删掉的和这个地区不给看的，回答一模一样，所以不能说成「没有了」。
-function missing(what) { return fail('region_blocked', 'YouTube Music 没有给出' + what + '。可能已经删除，也可能不给服务器所在的地区看') }
+function missing(what) { return fail('region_blocked', t('missing', 'YouTube Music 没有给出{what}。可能已经删除，也可能不给服务器所在的地区看', { what })) }
 
 // ---- 把一行内容转成 FYMS 的写法 ----
 
@@ -261,18 +265,18 @@ function languageOf(query) {
 }
 
 function search(q) {
-  if (!FILTERS[q.type]) throw fail('unsupported', '不支持搜这种内容')
+  if (!FILTERS[q.type]) throw fail('unsupported', t('no_search', '不支持搜这种内容'))
   const language = q.type === 'track' ? languageOf(q.query) : 'zh-CN'
   const page = q.cursor ? ask('search', {}, continued(q.cursor), 'web', language) : ask('search', { query: q.query, params: FILTERS[q.type] }, '', 'web', language)
   const shelf = q.cursor ? dig(page, 'continuationContents', 'musicShelfContinuation') : find(page.contents, 'musicShelfRenderer')[0]
-  if (!shelf && (q.cursor || !page.contents) || shelf && !Array.isArray(shelf.contents)) throw fail('unavailable', 'YouTube Music 的搜索没有正常回答')
+  if (!shelf && (q.cursor || !page.contents) || shelf && !Array.isArray(shelf.contents)) throw fail('unavailable', t('search_failed', 'YouTube Music 的搜索没有正常回答'))
   const items = entries(shelf && shelf.contents).filter(item => item.ref.type === q.type), token = nextToken(shelf, q.cursor)
   return token ? { items, next: token } : { items }
 }
 
 function searchAll(q) {
   const page = ask('search', { query: q.query })
-  if (!page.contents) throw fail('unavailable', 'YouTube Music 的搜索没有正常回答')
+  if (!page.contents) throw fail('unavailable', t('search_failed', 'YouTube Music 的搜索没有正常回答'))
   const top = find(page.contents, 'musicCardShelfRenderer')[0], best = card(top)
   // 最上面是歌手时，下面几首是他的歌，页面上不再写歌手。
   const under = find(top && top.contents, 'musicResponsiveListItemRenderer').map(row).filter(Boolean)
@@ -296,21 +300,21 @@ function get(q) {
   if (type === 'playlist' || type === 'chart') return openPlaylist(id, as => as === 'tv' ? tvPlaylist(type, id) : playlistDetail(type, id, as('browse', { browseId: 'VL' + id })))
   if (type === 'radio') {
     const first = radioPage(id).items[0]
-    return compact({ ref: q.ref, title: first ? first.title + ' 电台' : '电台', cover: first && first.cover })
+    return compact({ ref: q.ref, title: first ? t('radio_of', '{title} 电台', { title: first.title }) : t('radio', '电台'), cover: first && first.cover })
   }
-  throw fail('unsupported', '不支持这种内容')
+  throw fail('unsupported', t('unsupported', '不支持这种内容'))
 }
 
 function trackDetail(id) {
   const found = find(next(id).contents, 'playlistPanelVideoRenderer').map(queued).find(item => item && item.ref.id === id)
   if (found) return found
-  throw gone(id) || missing('这首歌')
+  throw gone(id) || missing(t('this_song', '这首歌'))
 }
 
 // gone 另外问一次，明确说没有这个视频才算没有了。
 function gone(id) {
   const { status } = http.fetch(SITE + '/oembed?format=json&url=' + encodeURIComponent(SITE + '/watch?v=' + id), { bucket: 'default', timeoutMs: Math.min(remaining(), 4000) })
-  return status === 404 || status === 400 ? fail('not_found', 'YouTube 上已经没有这首歌了') : undefined
+  return status === 404 || status === 400 ? fail('not_found', t('song_gone', 'YouTube 上已经没有这首歌了')) : undefined
 }
 
 function headerOf(page) { return find([page.header, page.contents], 'musicResponsiveHeaderRenderer')[0] || find(page.header, 'musicDetailHeaderRenderer')[0] || dig(page, 'header', 'musicHeaderRenderer') || {} }
@@ -318,7 +322,7 @@ function descriptionOf(header) { return plain(dig(header, 'description', 'musicD
 
 function albumPage(id) {
   const page = browseTo(id), header = headerOf(page), title = plain(header.title)
-  if (!title) throw missing('这张专辑')
+  if (!title) throw missing(t('this_album', '这张专辑'))
   const info = describe([...runsOf(header.subtitle), { text: ' • ' }, ...runsOf(header.secondSubtitle)])
   const album = compact({
     ref: { type: 'album', id }, title, artists: credits(runsOf(header.straplineTextOne)), releaseDate: info.year, kind: KINDS[info.kind], trackCount: info.count,
@@ -333,7 +337,7 @@ function albumPage(id) {
 
 function artistPage(id) {
   const page = browseTo(id)
-  if (!plain(dig(page, 'header', 'musicImmersiveHeaderRenderer', 'title') || dig(page, 'header', 'musicVisualHeaderRenderer', 'title'))) throw missing('这位歌手')
+  if (!plain(dig(page, 'header', 'musicImmersiveHeaderRenderer', 'title') || dig(page, 'header', 'musicVisualHeaderRenderer', 'title'))) throw missing(t('this_artist', '这位歌手'))
   return page
 }
 function artistDetail(id, page) {
@@ -343,7 +347,7 @@ function artistDetail(id, page) {
 
 function playlistDetail(type, id, page) {
   const header = headerOf(page), title = plain(header.title)
-  if (!title) throw missing('这张歌单')
+  if (!title) throw missing(t('this_playlist', '这张歌单'))
   const info = describe([...runsOf(header.subtitle), { text: ' • ' }, ...runsOf(header.secondSubtitle)])
   return compact({
     ref: { type, id }, title, owner: text(dig(header, 'facepile', 'avatarStackViewModel', 'text', 'content')) || artistsOf(info).map(one => one.name).join(''),
@@ -366,7 +370,7 @@ function children(q) {
   if (what === 'artist.tracks') return artistTracks(id, q.cursor)
   if (what === 'artist.albums') return artistAlbums(id, dig(q, 'filters', 'kind') === 'single')
   if (what === 'artist.similar') return { items: carousels(artistPage(id).contents).map(shelf => shelf.items).find(items => items.length && items.every(item => item.ref.type === 'artist')) || [] }
-  throw fail('unsupported', '不支持这种内容')
+  throw fail('unsupported', t('unsupported', '不支持这种内容'))
 }
 
 // as 是用哪种身份去问：ask 不登录，signed 用账号的 Cookie。
@@ -374,14 +378,14 @@ function playlistTracks(id, cursor, as = ask) {
   let shelf
   if (cursor) {
     shelf = { contents: find(as('browse', { continuation: cursor }).onResponseReceivedActions, 'continuationItems')[0] }
-    if (!Array.isArray(shelf.contents)) throw fail('unavailable', 'YouTube Music 没有给出后面的歌，稍后再试') // 不能当成到底了
+    if (!Array.isArray(shelf.contents)) throw fail('unavailable', t('no_more_songs', 'YouTube Music 没有给出后面的歌，稍后再试')) // 不能当成到底了
   } else {
     const page = as('browse', { browseId: 'VL' + id })
     shelf = find(page.contents, 'musicPlaylistShelfRenderer')[0]
-    if (!shelf && !plain(headerOf(page).title)) throw missing('这张歌单')
-    if (!shelf && playlistDetail('playlist', id, page).trackCount) throw fail('unavailable', 'YouTube Music 没有给出歌单里的歌，稍后再试')
+    if (!shelf && !plain(headerOf(page).title)) throw missing(t('this_playlist', '这张歌单'))
+    if (!shelf && playlistDetail('playlist', id, page).trackCount) throw fail('unavailable', t('no_playlist_songs', 'YouTube Music 没有给出歌单里的歌，稍后再试'))
   }
-  if (shelf && !Array.isArray(shelf.contents)) throw fail('unavailable', 'YouTube Music 没有给出歌单里的歌，稍后再试')
+  if (shelf && !Array.isArray(shelf.contents)) throw fail('unavailable', t('no_playlist_songs', 'YouTube Music 没有给出歌单里的歌，稍后再试'))
   const items = entries(shelf && shelf.contents).filter(item => item.ref.type === 'track')
   const token = nextToken(shelf, cursor)
   return token ? { items, next: token } : { items }
@@ -400,7 +404,7 @@ function radioPage(id, cursor) {
   const seed = (/^RDAMVM([\w-]{11})$/.exec(id) || [])[1]
   const page = cursor ? ask('next', { isAudioOnly: true, playlistId: id }, continued(cursor)) : next(seed, id)
   const panel = cursor ? dig(page, 'continuationContents', 'playlistPanelContinuation') : find(page.contents, 'playlistPanelRenderer')[0]
-  if (!panel) throw missing('这个电台')
+  if (!panel) throw missing(t('this_radio', '这个电台'))
   const items = unique(find(panel.contents, 'playlistPanelVideoRenderer').map(queued), item => item.ref.id)
   const token = nextToken(panel, cursor)
   return token ? { items, next: token } : { items }
@@ -433,7 +437,7 @@ function artistAlbums(id, single) {
   if (shelf) items = shelf.more ? unique(find(browseTo(shelf.more.id, shelf.more.params).contents, 'musicTwoRowItemRenderer').map(card), item => item.ref.id) : shelf.items
   return {
     items: items.filter(item => item.ref.type === 'album').map(item => ({ ...item, artists: [{ id, name }] })),
-    filters: [{ key: 'kind', label: '类型', options: [{ value: 'album', label: '专辑' }, { value: 'single', label: '单曲和 EP' }], value: single ? 'single' : 'album' }],
+    filters: [{ key: 'kind', label: t('kind', '类型'), options: [{ value: 'album', label: t('albums', '专辑') }, { value: 'single', label: t('singles', '单曲和 EP') }], value: single ? 'single' : 'album' }],
   }
 }
 
@@ -448,9 +452,9 @@ function carousels(contents) {
 // ---- 浏览 ----
 
 const COUNTRIES = [
-  ['ZZ', '全球'], ['US', '美国'], ['JP', '日本'], ['KR', '韩国'], ['TW', '台湾'], ['HK', '香港'], ['SG', '新加坡'], ['MY', '马来西亚'], ['TH', '泰国'], ['VN', '越南'],
-  ['ID', '印尼'], ['PH', '菲律宾'], ['IN', '印度'], ['GB', '英国'], ['DE', '德国'], ['FR', '法国'], ['IT', '意大利'], ['ES', '西班牙'], ['NL', '荷兰'], ['SE', '瑞典'],
-  ['CA', '加拿大'], ['AU', '澳大利亚'], ['NZ', '新西兰'], ['BR', '巴西'], ['MX', '墨西哥'], ['AR', '阿根廷'], ['RU', '俄罗斯'], ['TR', '土耳其'], ['ZA', '南非'],
+  ['ZZ', t('country_zz', '全球')], ['US', t('country_us', '美国')], ['JP', t('country_jp', '日本')], ['KR', t('country_kr', '韩国')], ['TW', t('country_tw', '台湾')], ['HK', t('country_hk', '香港')], ['SG', t('country_sg', '新加坡')], ['MY', t('country_my', '马来西亚')], ['TH', t('country_th', '泰国')], ['VN', t('country_vn', '越南')],
+  ['ID', t('country_id', '印尼')], ['PH', t('country_ph', '菲律宾')], ['IN', t('country_in', '印度')], ['GB', t('country_gb', '英国')], ['DE', t('country_de', '德国')], ['FR', t('country_fr', '法国')], ['IT', t('country_it', '意大利')], ['ES', t('country_es', '西班牙')], ['NL', t('country_nl', '荷兰')], ['SE', t('country_se', '瑞典')],
+  ['CA', t('country_ca', '加拿大')], ['AU', t('country_au', '澳大利亚')], ['NZ', t('country_nz', '新西兰')], ['BR', t('country_br', '巴西')], ['MX', t('country_mx', '墨西哥')], ['AR', t('country_ar', '阿根廷')], ['RU', t('country_ru', '俄罗斯')], ['TR', t('country_tr', '土耳其')], ['ZA', t('country_za', '南非')],
 ]
 
 function browse(q) {
@@ -459,7 +463,7 @@ function browse(q) {
   if (q.node === 'charts') return charts(dig(q, 'filters', 'country'))
   if (q.node === 'playlists') return moods(dig(q, 'filters', 'mood'))
   if (q.node === 'albums') return pageOf(find(browseTo('FEmusic_new_releases_albums').contents, 'musicTwoRowItemRenderer').map(card).filter(item => item && item.ref.type === 'album'), q)
-  throw fail('unsupported', '不支持这个入口')
+  throw fail('unsupported', t('no_entry', '不支持这个入口'))
 }
 
 // pageOf 把一次给全的长列表分几页返回。
@@ -471,9 +475,9 @@ function pageOf(all, q) {
 function home() {
   const sections = carousels(browseTo('FEmusic_home').contents)
   const fresh = carousels(browseTo('FEmusic_new_releases').contents).find(shelf => shelf.items.length && shelf.items.every(item => item.ref.type === 'album'))
-  const shown = sections.filter(shelf => shelf.items.length).map(shelf => ({ title: shelf.title || '推荐', items: shelf.items }))
-  if (fresh) shown.push({ title: '新发行', items: fresh.items, more: { node: 'albums' } })
-  if (!shown.length) throw fail('unavailable', 'YouTube Music 的首页是空的')
+  const shown = sections.filter(shelf => shelf.items.length).map(shelf => ({ title: shelf.title || t('recommended', '推荐'), items: shelf.items }))
+  if (fresh) shown.push({ title: t('new_releases', '新发行'), items: fresh.items, more: { node: 'albums' } })
+  if (!shown.length) throw fail('unavailable', t('home_empty', 'YouTube Music 的首页是空的'))
   const blocked = store.get('blocked')
   if (blocked && blocked.until > Date.now()) warning = blocked.message
   return { sections: shown }
@@ -483,9 +487,9 @@ function charts(country) {
   const wanted = COUNTRIES.some(([code]) => code === country) ? country : region()
   const page = ask('browse', compact({ browseId: 'FEmusic_charts', formData: wanted && { selectedValues: [wanted] } }))
   const sections = carousels(page.contents).filter(shelf => shelf.items.length).map(shelf => ({ title: shelf.title, items: shelf.items }))
-  if (!sections.length) throw fail('unavailable', 'YouTube Music 没有给出排行榜')
+  if (!sections.length) throw fail('unavailable', t('no_charts', 'YouTube Music 没有给出排行榜'))
   const current = wanted || text(dig(find(page.frameworkUpdates, 'musicFormBooleanChoice').find(choice => choice.selected), 'opaqueToken'))
-  return { sections, filters: [compact({ key: 'country', label: '地区', options: COUNTRIES.map(([value, label]) => ({ value, label })), value: current })] }
+  return { sections, filters: [compact({ key: 'country', label: t('area', '地区'), options: COUNTRIES.map(([value, label]) => ({ value, label })), value: current })] }
 }
 
 // moods 是按心情、场景、流派分的官方歌单。
@@ -495,13 +499,13 @@ function moods(chosen) {
     options = find(browseTo('FEmusic_moods_and_genres').contents, 'musicNavigationButtonRenderer').map(button => ({
       value: text(dig(button, 'clickCommand', 'browseEndpoint', 'params')), label: plain(button.buttonText),
     })).filter(option => option.value && option.label)
-    if (!options.length) throw fail('unavailable', 'YouTube Music 没有给出歌单分类')
+    if (!options.length) throw fail('unavailable', t('no_moods', 'YouTube Music 没有给出歌单分类'))
     store.set('moods:' + (region() || ''), options, DAY)
   }
   const value = options.some(option => option.value === chosen) ? chosen : options[0].value
   const page = browseTo('FEmusic_moods_and_genres_category', value)
   const items = unique(find(page.contents, 'musicTwoRowItemRenderer').map(card), item => item.ref.id).filter(item => item.ref.type === 'playlist')
-  return { items, filters: [{ key: 'mood', label: '分类', options, value }] }
+  return { items, filters: [{ key: 'mood', label: t('category', '分类'), options, value }] }
 }
 
 // ---- 歌词 ----
@@ -523,12 +527,12 @@ function lyrics(q) {
 // ---- 播放 ----
 
 const SAY = {
-  blocked: 'YouTube Music 拦住了这台服务器的网络，搜索、榜单、歌词都能用，就是放不了歌。给这份插件配置设一个代理，再点「测试连接」',
-  broken: 'YouTube Music 换了播放方式，这个版本的插件取不到声音。请更新插件；已经是最新的，就要等下一个版本。搜索和浏览不受影响',
-  lost: 'YouTube Music 给了播放地址，但文件下不下来。用了代理的话，要换成出口固定不变的；没用代理就是它换了播放方式，请更新插件',
-  region: '这首歌不在服务器所在的地区提供，可以给这份插件配置设一个别的地区的代理',
-  account: '这首歌要登录 YouTube 才能放（通常是有年龄限制）。粘贴账号的 Cookie，再在设置里填「解算服务」以后可以放',
-  removed: '这首歌现在放不了，可能被上传的人设成了私密',
+  blocked: t('say_blocked', 'YouTube Music 拦住了这台服务器的网络，搜索、榜单、歌词都能用，就是放不了歌。给这份插件配置设一个代理，再点「测试连接」'),
+  broken: t('say_broken', 'YouTube Music 换了播放方式，这个版本的插件取不到声音。请更新插件；已经是最新的，就要等下一个版本。搜索和浏览不受影响'),
+  lost: t('say_lost', 'YouTube Music 给了播放地址，但文件下不下来。用了代理的话，要换成出口固定不变的；没用代理就是它换了播放方式，请更新插件'),
+  region: t('say_region', '这首歌不在服务器所在的地区提供，可以给这份插件配置设一个别的地区的代理'),
+  account: t('say_account', '这首歌要登录 YouTube 才能放（通常是有年龄限制）。粘贴账号的 Cookie，再在设置里填「解算服务」以后可以放'),
+  removed: t('say_removed', '这首歌现在放不了，可能被上传的人设成了私密'),
 }
 
 function resolve(q) {
@@ -628,7 +632,7 @@ function askPlayer(identity, id, visitorData) {
       'X-Goog-Visitor-Id': visitorData, Origin: SITE,
     },
   })
-  if (status >= 500) throw fail('unavailable', 'YouTube 没有正常回答（状态码 ' + status + '）')
+  if (status >= 500) throw fail('unavailable', t('youtube_bad_status', 'YouTube 没有正常回答（状态码 {status}）', { status }))
   if (status === 429) return { verdict: 'blocked', why: '状态码 429' }
   if (status !== 200 || !answer) return { verdict: 'broken', why: '状态码 ' + status }
   const play = answer.playabilityStatus || {}, why = text(play.reason) || text(play.status) || '没有说明'
@@ -658,7 +662,7 @@ function visitor(renew) {
   const response = http.fetch(SITE + '/sw.js_data', { bucket: 'play', timeoutMs: Math.min(remaining(), 5000), headers: { Referer: SITE + '/sw.js' } })
   let id
   try { id = JSON.parse(response.body.slice(response.body.indexOf('\n') + 1))[0][2][0][0][13] } catch (e) { id = undefined }
-  if (response.status !== 200 || typeof id !== 'string' || !id) throw fail('unavailable', 'YouTube 没有给出访客信息，可能是服务器连不上 YouTube')
+  if (response.status !== 200 || typeof id !== 'string' || !id) throw fail('unavailable', t('no_visitor', 'YouTube 没有给出访客信息，可能是服务器连不上 YouTube'))
   store.set('visitor', id, 6 * HOUR)
   return id
 }
@@ -671,10 +675,10 @@ function visitor(renew) {
 // lost 是失效了、已经去掉的那一种，用来提醒管理员。
 
 const LOST = {
-  tv: '手机登录失效了，请重新扫码',
-  cookies: 'Cookie 失效了，请重新粘贴。最好用 Firefox 或 Safari 的无痕窗口取，Chrome 里取的常常几小时就失效',
+  tv: t('lost_tv', '手机登录失效了，请重新扫码'),
+  cookies: t('lost_cookies', 'Cookie 失效了，请重新粘贴。最好用 Firefox 或 Safari 的无痕窗口取，Chrome 里取的常常几小时就失效'),
 }
-const LOGIN_AGAIN = 'YouTube Music 的登录失效了'
+const LOGIN_AGAIN = t('login_again', 'YouTube Music 的登录失效了')
 
 function saved(kind) { return credential && credential[kind] || null }
 function accountKey(name) { return name + ':' + text(call.account && call.account.id) }
@@ -702,8 +706,8 @@ function withCookies(jar, path, body, query = '', bucket = 'default') {
   const got = post(MUSIC + '/youtubei/v1/' + path + '?prettyPrint=false' + query, { ...body, context }, {
     bucket, headers: { Origin: MUSIC, 'X-Origin': MUSIC, 'X-Goog-AuthUser': '0', Cookie: cookieHeader(jar), Authorization: signature(jar) },
   })
-  if (got.status === 429) throw fail('rate_limited', 'YouTube Music 说问得太频繁了，过几分钟再试', { retryAfterMs: 5 * MINUTE * 1000, notAsked: true })
-  if (got.status >= 500) throw fail('unavailable', 'YouTube Music 没有正常回答（状态码 ' + got.status + '）')
+  if (got.status === 429) throw fail('rate_limited', t('too_often', 'YouTube Music 说问得太频繁了，过几分钟再试'), { retryAfterMs: 5 * MINUTE * 1000, notAsked: true })
+  if (got.status >= 500) throw fail('unavailable', t('bad_status', 'YouTube Music 没有正常回答（状态码 {status}）', { status: got.status }))
   const live = got.status !== 401 && got.status !== 403 && loggedIn(got.answer) !== '0' && got.cookies.LOGIN_INFO !== ''
   const accepted = live && got.status === 200 && got.answer && !got.answer.error && loggedIn(got.answer) === '1'
   return { ...got, answer: got.answer || {}, live, jar: accepted ? merged(jar, got.cookies) : jar }
@@ -731,7 +735,7 @@ function signed(path, body, query, bucket) {
   if (!got.live) throw fail('auth_expired', LOGIN_AGAIN)
   remember(got.jar)
   if (got.status === 404 || got.status === 400) return {}
-  if (got.status !== 200) throw fail('unavailable', 'YouTube Music 没有正常回答（状态码 ' + got.status + '）')
+  if (got.status !== 200) throw fail('unavailable', t('bad_status', 'YouTube Music 没有正常回答（状态码 {status}）', { status: got.status }))
   return got.answer
 }
 
@@ -745,9 +749,9 @@ function tv(path, body, query = '', bucket = 'default', login = saved('tv')) {
     bucket, headers: { 'User-Agent': TV.agent, Authorization: 'Bearer ' + login.access },
   })
   if (got.status === 401) throw fail('auth_expired', LOGIN_AGAIN)
-  if (got.status === 429) throw fail('rate_limited', 'YouTube Music 说问得太频繁了，过几分钟再试', { retryAfterMs: 5 * MINUTE * 1000, notAsked: true })
+  if (got.status === 429) throw fail('rate_limited', t('too_often', 'YouTube Music 说问得太频繁了，过几分钟再试'), { retryAfterMs: 5 * MINUTE * 1000, notAsked: true })
   if (got.status === 404) return {}
-  if (got.status !== 200 || !got.answer) throw fail('unavailable', 'YouTube 没有正常回答（状态码 ' + got.status + '）' + (got.status === 400 ? '，可能要更新插件' : ''))
+  if (got.status !== 200 || !got.answer) throw fail('unavailable', got.status === 400 ? t('youtube_outdated', 'YouTube 没有正常回答（状态码 {status}），可能要更新插件', { status: got.status }) : t('youtube_bad_status', 'YouTube 没有正常回答（状态码 {status}）', { status: got.status }))
   return got.answer
 }
 
@@ -758,10 +762,10 @@ function openPlaylist(id, run, cursor) {
   const mark = (kind, page) => page.next ? { ...page, next: kind + '|' + page.next } : page
   const ways = { my: () => mark('my', run(signed, way ? token : '')), tv: () => mark('tv', run('tv', way ? token : '')) }
   if (way) {
-    if (!saved(way === 'my' ? 'cookies' : 'tv')) throw fail('auth_required', '还没有登录 YouTube Music')
+    if (!saved(way === 'my' ? 'cookies' : 'tv')) throw fail('auth_required', t('not_signed_in', '还没有登录 YouTube Music'))
     return ways[way]()
   }
-  let problem = missing('这张歌单')
+  let problem = missing(t('this_playlist', '这张歌单'))
   if (id !== 'LM') {
     try { return run(ask, cursor) } catch (e) { if (cursor || e.code !== 'region_blocked') throw e }
   }
@@ -778,7 +782,7 @@ function openPlaylist(id, run, cursor) {
 
 // either 先用 Cookie 问，内容更全；它失效了或没有时用手机登录的。
 function either(byCookies, byTV) {
-  if (!saved('cookies') && !saved('tv')) throw fail('auth_required', '还没有登录 YouTube Music')
+  if (!saved('cookies') && !saved('tv')) throw fail('auth_required', t('not_signed_in', '还没有登录 YouTube Music'))
   if (saved('cookies')) {
     try { return byCookies() } catch (e) { if (e.code !== 'auth_expired' || !saved('tv')) throw e }
   }
@@ -796,7 +800,7 @@ function mine(q) {
     case 'my.daily': return either(myHome, similarToLiked)
     case 'my.radio': return myRadio()
   }
-  throw fail('unsupported', '不支持这个入口')
+  throw fail('unsupported', t('no_entry', '不支持这个入口'))
 }
 
 // 「我赞过的音乐」有单独的入口，编号还是每个账号都一样的，不能当成一张歌单；播客的两张也不要。
@@ -808,12 +812,12 @@ function library(page, type, cursor) {
     const answer = cursor ? signed('browse', {}, continued(cursor)) : signed('browse', { browseId: page })
     const box = cursor ? find(answer.continuationContents, 'gridContinuation')[0] || find(answer.continuationContents, 'musicShelfContinuation')[0]
       : find(answer.contents, 'gridRenderer')[0] || find(answer.contents, 'musicShelfRenderer')[0]
-    if (box ? !Array.isArray(box.items || box.contents) : cursor || !answer.contents) throw fail('unavailable', 'YouTube Music 没有给出账号里的内容，稍后再试')
+    if (box ? !Array.isArray(box.items || box.contents) : cursor || !answer.contents) throw fail('unavailable', t('no_library', 'YouTube Music 没有给出账号里的内容，稍后再试'))
     return paged(unique(list(box && (box.items || box.contents)).map(entry), item => item.ref.id).filter(kept), nextToken(box, cursor))
   }, () => {
     const answer = cursor ? tv('browse', {}, continued(cursor)) : tv('browse', { browseId: page })
     const box = cursor ? find(answer.continuationContents, 'gridContinuation')[0] : tvTab(answer)
-    if (box ? !Array.isArray(box.items) : cursor || !answer.contents) throw fail('unavailable', 'YouTube Music 没有给出账号里的内容，稍后再试')
+    if (box ? !Array.isArray(box.items) : cursor || !answer.contents) throw fail('unavailable', t('no_library', 'YouTube Music 没有给出账号里的内容，稍后再试'))
     return paged(unique(list(box && box.items).map(tvEntry), item => item.ref.id).filter(kept), nextToken(box, cursor))
   })
 }
@@ -824,8 +828,8 @@ function myHome() {
   const first = signed('browse', { browseId: 'FEmusic_home' })
   const token = nextToken(find(first.contents, 'sectionListRenderer')[0])
   const more = token ? find(signed('browse', {}, continued(token)).continuationContents, 'sectionListContinuation')[0] : undefined
-  const sections = [...carousels(first.contents), ...carousels(more && more.contents)].filter(shelf => shelf.items.length).map(shelf => ({ title: shelf.title || '推荐', items: shelf.items }))
-  if (!sections.length) throw fail('unavailable', 'YouTube Music 没有给出推荐，稍后再试')
+  const sections = [...carousels(first.contents), ...carousels(more && more.contents)].filter(shelf => shelf.items.length).map(shelf => ({ title: shelf.title || t('recommended', '推荐'), items: shelf.items }))
+  if (!sections.length) throw fail('unavailable', t('no_recommendations', 'YouTube Music 没有给出推荐，稍后再试'))
   return { sections }
 }
 
@@ -838,7 +842,7 @@ function similarToLiked() {
     if (sections.length && remaining() < 2500) break
     let items = []
     try { items = radioPage('RDAMVM' + song.ref.id).items.filter(item => item.ref.id !== song.ref.id) } catch (e) { log('找相似的歌没有成功：' + e.message) }
-    if (items.length) sections.push({ title: '和《' + song.title + '》相似', items: items.slice(0, 20) })
+    if (items.length) sections.push({ title: t('similar_to', '和《{title}》相似', { title: song.title }), items: items.slice(0, 20) })
   }
   return { sections }
 }
@@ -880,8 +884,8 @@ function tvEntry(item) {
 function tvPage(id, token) {
   const answer = token ? tv('browse', {}, continued(token)) : tv('browse', { browseId: 'VL' + id })
   const box = token ? find(answer.continuationContents, 'playlistVideoListContinuation')[0] : find(answer.contents, 'playlistVideoListRenderer')[0]
-  if (!box && token) throw fail('unavailable', 'YouTube Music 没有给出后面的歌，稍后再试')
-  if (!box && !find(answer.contents, 'entityMetadataRenderer').length) throw missing('这张歌单')
+  if (!box && token) throw fail('unavailable', t('no_more_songs', 'YouTube Music 没有给出后面的歌，稍后再试'))
+  if (!box && !find(answer.contents, 'entityMetadataRenderer').length) throw missing(t('this_playlist', '这张歌单'))
   return { answer, box }
 }
 
@@ -897,10 +901,10 @@ function tvTracks(id, cursor) {
       if (!items.length) throw e
       break // 前面几页已经有了，从这里接着读
     }
-    if (!box || !Array.isArray(box.contents)) throw fail('unavailable', 'YouTube 没有给出歌单里的歌，稍后再试')
+    if (!box || !Array.isArray(box.contents)) throw fail('unavailable', t('youtube_no_songs', 'YouTube 没有给出歌单里的歌，稍后再试'))
     items.push(...box.contents.map(tvEntry).filter(item => item && item.ref.type === 'track'))
     token = nextToken(box)
-    if (token && seen.has(token)) throw fail('unavailable', 'YouTube 重复返回了同一页，稍后再试')
+    if (token && seen.has(token)) throw fail('unavailable', t('same_page', 'YouTube 重复返回了同一页，稍后再试'))
     if (!token || remaining() < 2500) break
   }
   return paged(unique(items, item => item.ref.id), token)
@@ -925,7 +929,7 @@ function targetOf(ref) {
   if (ref.type === 'playlist') return { playlistId: ref.id }
   const key = 'album-list:' + ref.id, known = store.get(key)
   const id = known || find(browseTo(ref.id), 'playlistId').find(one => /^OLAK5uy_/.test(one))
-  if (!id) throw missing('这张专辑')
+  if (!id) throw missing(t('this_album', '这张专辑'))
   if (!known) store.set(key, id, 30 * DAY)
   return { playlistId: id }
 }
@@ -934,14 +938,14 @@ function favorite(q) {
   const done = [], failed = [], items = list(q.items)
   for (let i = 0; i < items.length; i++) {
     const ref = items[i].ref
-    if (i && remaining() < 2000) { failed.push(...items.slice(i).map(item => ({ id: item.ref.id, message: '来不及写完', later: true }))); break }
+    if (i && remaining() < 2000) { failed.push(...items.slice(i).map(item => ({ id: item.ref.id, message: t('no_time', '来不及写完'), later: true }))); break }
     let sent = false
     try {
       const body = ref.type === 'artist' ? { channelIds: [ref.id] } : { target: targetOf(ref) }
       sent = true
       const answer = write(ref.type === 'artist' ? 'subscription/' + (q.on ? 'subscribe' : 'unsubscribe') : 'like/' + (q.on ? 'like' : 'removelike'), body)
       if (answer.responseContext) done.push(ref.id)
-      else throw fail('unavailable', 'YouTube Music 没有确认收藏结果')
+      else throw fail('unavailable', t('favorite_unconfirmed', 'YouTube Music 没有确认收藏结果'))
     } catch (e) {
       if (e.code === 'rate_limited') return { done, failed: [...failed, ...items.slice(i).map(item => ({ id: item.ref.id, message: e.message, later: true }))], retryAfterMs: e.retryAfterMs || 5 * MINUTE * 1000 }
       if (sent && (e.code === 'unavailable' || e.code === 'timeout') || !done.length && (e.code === 'auth_expired' || items.length === 1 && sent)) throw e
@@ -955,10 +959,10 @@ function favorite(q) {
 function isFavorite(q) {
   const ids = []
   for (const { ref } of list(q.items)) {
-    if (ref.type !== 'track' || remaining() < 1000) throw fail('unavailable', '查不清有没有收藏成功')
+    if (ref.type !== 'track' || remaining() < 1000) throw fail('unavailable', t('favorite_unknown', '查不清有没有收藏成功'))
     const answer = either(() => signed('next', { videoId: ref.id }), () => tv('next', { videoId: ref.id }))
     const state = find(answer, 'likeButtonRenderer').find(button => dig(button, 'target', 'videoId') === ref.id)
-    if (!state || !state.likeStatus) throw fail('unavailable', '查不清有没有收藏成功')
+    if (!state || !state.likeStatus) throw fail('unavailable', t('favorite_unknown', '查不清有没有收藏成功'))
     if (state.likeStatus === 'LIKE') ids.push(ref.id)
   }
   return { ids }
@@ -982,10 +986,10 @@ function solver(path, body) {
   try {
     answer = post(address, body, { bucket: 'solver', headers: config.solver_token ? { Authorization: config.solver_token } : {} })
   } catch (e) {
-    throw fail('solver', '连不上解算服务：' + e.message)
+    throw fail('solver', t('solver_unreachable', '连不上解算服务：{reason}', { reason: e.message }))
   }
-  if (answer.status === 401 || answer.status === 403) throw fail('solver', '解算服务说密码不对')
-  if (answer.status !== 200 || !answer.answer) throw fail('solver', '解算服务没有正常回答（状态码 ' + answer.status + '），可能要更新它')
+  if (answer.status === 401 || answer.status === 403) throw fail('solver', t('solver_password', '解算服务说密码不对'))
+  if (answer.status !== 200 || !answer.answer) throw fail('solver', t('solver_bad_status', '解算服务没有正常回答（状态码 {status}），可能要更新它', { status: answer.status }))
   return answer.answer
 }
 
@@ -995,10 +999,10 @@ function script() {
   if (known) return known
   const response = http.fetch(SITE + '/iframe_api', { bucket: 'play', timeoutMs: Math.min(remaining(), 4000) })
   const version = (/player\\?\/([0-9a-zA-Z_-]{8})\\?\//.exec(response.body) || [])[1]
-  if (!version) throw fail('solver', '看不出 YouTube 现在用的是哪个播放器')
+  if (!version) throw fail('solver', t('no_player', '看不出 YouTube 现在用的是哪个播放器'))
   const address = SITE + '/s/player/' + version + '/player_ias.vflset/en_US/base.js'
   const sts = Number(solver('/get_sts', { player_url: address }).sts)
-  if (!sts) throw fail('solver', '解算服务没有给出播放器的版本，可能要更新它')
+  if (!sts) throw fail('solver', t('solver_no_version', '解算服务没有给出播放器的版本，可能要更新它'))
   const found = { address, sts }
   store.set('script', found, HOUR)
   return found
@@ -1010,7 +1014,7 @@ function unlock(format, address) {
   if (!source) return undefined
   const n = (/[?&]n=([^&]+)/.exec(source) || [])[1]
   const answer = solver('/decrypt_signature', { player_url: address, encrypted_signature: cipher.s || '', n_param: n ? decodeURIComponent(n) : '' })
-  if (cipher.s && !answer.decrypted_signature || n && !answer.decrypted_n_sig) throw fail('solver', '解算服务没有解开地址，可能要更新它')
+  if (cipher.s && !answer.decrypted_signature || n && !answer.decrypted_n_sig) throw fail('solver', t('solver_failed', '解算服务没有解开地址，可能要更新它'))
   let url = source
   if (n) url = url.replace(/([?&]n=)[^&]+/, (all, before) => before + encodeURIComponent(answer.decrypted_n_sig))
   return cipher.s ? url + '&' + (cipher.sp || 'signature') + '=' + encodeURIComponent(answer.decrypted_signature) : url
@@ -1033,7 +1037,7 @@ function signedPlayer(id, all, exclude) {
     const got = withCookies(saved('cookies'), 'player', {
       videoId: id, contentCheckOk: true, racyCheckOk: true, playbackContext: { contentPlaybackContext: { signatureTimestamp: sts } },
     }, '', 'play')
-    if (!got.live) { restSigning('Cookie 失效了', HOUR); return undefined }
+    if (!got.live) { restSigning(t('cookie_dead', 'Cookie 失效了'), HOUR); return undefined }
     remember(got.jar)
     const play = got.answer.playabilityStatus || {}
     if (play.status !== 'OK') { log('用账号也放不了：' + (text(play.reason) || text(play.status))); return undefined }
@@ -1046,7 +1050,7 @@ function signedPlayer(id, all, exclude) {
     const url = unlock(chosen, address)
     if (!url) return undefined
     if (!complete(url, Number(chosen.contentLength))) {
-      if (best) restSigning('256k 只给了开头，后面取不到', 10 * MINUTE)
+      if (best) restSigning(t('best_cut', '256k 只给了开头，后面取不到'), 10 * MINUTE)
       return undefined
     }
     return { formats: { [chosen.itag]: { ...chosen, url } }, expiresAt: Date.now() + (Number(got.answer.streamingData.expiresInSeconds) || 6 * HOUR) * 1000 - 10 * MINUTE * 1000 }
@@ -1060,37 +1064,37 @@ function signedPlayer(id, all, exclude) {
 // accountNote 是「测试连接」里关于账号的那几句。plays 表示用账号放得了。
 function accountNote(id) {
   if (!saved('cookies') && !saved('tv')) return { note: '' }
-  if (!saved('cookies')) return { note: '。已登录。要听 256k 的话，再用「粘贴 Cookie」登录一次' }
-  if (!config.solver) return { note: '。已登录。要听 256k 的话，在设置里填「解算服务」' }
+  if (!saved('cookies')) return { note: t('note_cookie', '。已登录。要听 256k 的话，再用「粘贴 Cookie」登录一次') }
+  if (!config.solver) return { note: t('note_solver', '。已登录。要听 256k 的话，在设置里填「解算服务」') }
   store.delete(accountKey('sign-rest'))
   store.delete(accountKey('no-best'))
   store.delete('script')
   const found = signedPlayer(id, true, [])
-  if (found && found.formats[BEST.itag]) return { note: '。256k 可以用', plays: true }
+  if (found && found.formats[BEST.itag]) return { note: t('note_best', '。256k 可以用'), plays: true }
   const why = (store.get(accountKey('sign-rest')) || {}).why
-  return { note: '。256k 用不了：' + (why || (found ? '这个账号没有 Premium 会员' : 'YouTube Music 没有给出地址')), plays: !!found }
+  return { note: t('note_no_best', '。256k 用不了：{reason}', { reason: why || (found ? t('no_premium', '这个账号没有 Premium 会员') : t('no_address', 'YouTube Music 没有给出地址')) }), plays: !!found }
 }
 
 // ---- 登录 ----
 
 function methods() {
   return { items: [
-    { id: 'tv', label: '手机扫码', kind: 'qrcode', help: '最省事，长期有效。能用我喜欢的歌、我的歌单、猜你喜欢，收藏能同步过去。不能放 256k' },
-    { id: 'cookie', label: '粘贴 Cookie', kind: 'cookie', help: '有 Premium 会员、要听 256k 时用，还要在设置里填「解算服务」。请用 Firefox 或 Safari 的无痕窗口登录 music.youtube.com，按 F12 打开「网络」，随便点一个 browse 请求，复制请求头里的 Cookie，然后马上关掉那个窗口。Chrome 里取的常常几小时就失效。无法确认是同一个账号和频道时，只保留这次登录' },
+    { id: 'tv', label: t('way_tv', '手机扫码'), kind: 'qrcode', help: t('way_tv_help', '最省事，长期有效。能用我喜欢的歌、我的歌单、猜你喜欢，收藏能同步过去。不能放 256k') },
+    { id: 'cookie', label: t('way_cookie', '粘贴 Cookie'), kind: 'cookie', help: t('way_cookie_help', '有 Premium 会员、要听 256k 时用，还要在设置里填「解算服务」。请用 Firefox 或 Safari 的无痕窗口登录 music.youtube.com，按 F12 打开「网络」，随便点一个 browse 请求，复制请求头里的 Cookie，然后马上关掉那个窗口。Chrome 里取的常常几小时就失效。无法确认是同一个账号和频道时，只保留这次登录') },
   ] }
 }
 
 function start(q) {
   if (q.method === 'tv') return startTV()
   if (q.method === 'cookie') return { step: 'form', state: JSON.stringify({ way: 'cookie' }), form: [{ key: 'cookie', label: 'Cookie', type: 'secret', placeholder: 'SID=…; __Secure-3PAPISID=…; LOGIN_INFO=…' }] }
-  throw fail('unsupported', '不支持这种登录方式')
+  throw fail('unsupported', t('no_method', '不支持这种登录方式'))
 }
 function poll(q) {
   let state
   try { state = JSON.parse(q.state) } catch (e) { state = {} }
   if (state.way === 'tv') return pollTV(state)
   if (state.way === 'cookie') return pollCookie(text(dig(q, 'input', 'cookie')))
-  return { step: 'failed', message: '登录已经中断，请重新开始' }
+  return { step: 'failed', message: t('login_cut', '登录已经中断，请重新开始') }
 }
 
 // 只认当前选中的账号和频道，昵称、头像都不能证明两次登录属于同一个人。
@@ -1114,16 +1118,16 @@ function tvApp() {
   if (known) return known
   const page = http.fetch(SITE + '/tv', { bucket: 'login', headers: { 'User-Agent': TV.agent, Referer: SITE + '/tv', 'Accept-Language': 'en-US' } })
   const tag = (/<script[^>]*\bid="base-js"[^>]*>/.exec(page.body) || [''])[0], path = (/\bsrc="(\/[^"]+)"/.exec(tag) || [])[1]
-  if (!path) throw fail('unavailable', 'YouTube 没有给出电视登录的页面，请稍后再试')
+  if (!path) throw fail('unavailable', t('no_tv_page', 'YouTube 没有给出电视登录的页面，请稍后再试'))
   const found = /clientId:"([^"]+)",[^"]*?:"([^"]+)"/.exec(http.fetch(SITE + path.replace(/&amp;/g, '&'), { bucket: 'login' }).body)
-  if (!found) throw fail('unavailable', 'YouTube 换了电视登录的写法，请更新插件')
+  if (!found) throw fail('unavailable', t('tv_changed', 'YouTube 换了电视登录的写法，请更新插件'))
   const app = { id: found[1], key: found[2] }
   store.set('tv-app', app, DAY)
   return app
 }
 function oauth(path, body) {
   const got = post(SITE + '/o/oauth2/' + path, body, { bucket: 'login', headers: { 'User-Agent': TV.agent } })
-  if (!got.answer || (got.status !== 200 && !([400, 403, 428].includes(got.status) && got.answer.error))) throw fail('unavailable', 'YouTube 的登录暂时没有回应（状态码 ' + got.status + '），请稍后再试')
+  if (!got.answer || (got.status !== 200 && !([400, 403, 428].includes(got.status) && got.answer.error))) throw fail('unavailable', t('login_no_answer', 'YouTube 的登录暂时没有回应（状态码 {status}），请稍后再试', { status: got.status }))
   return got.answer
 }
 
@@ -1133,23 +1137,25 @@ function startTV() {
     client_id: tvApp().id, scope: 'http://gdata.youtube.com https://www.googleapis.com/auth/youtube-paid-content',
     device_id: [hex.slice(0, 8), hex.slice(8, 12), '4' + hex.slice(13, 16), 'a' + hex.slice(17, 20), hex.slice(20)].join('-'), device_model: 'ytlr::',
   })
-  if (!answer.device_code || !answer.user_code) { store.delete('tv-app'); throw fail('unavailable', 'YouTube 没有给出登录码，请稍后再试') }
+  if (!answer.device_code || !answer.user_code) { store.delete('tv-app'); throw fail('unavailable', t('no_code', 'YouTube 没有给出登录码，请稍后再试')) }
   const page = /^https:\/\//.test(answer.verification_url) ? answer.verification_url : 'https://www.google.com/device'
-  const message = '用手机扫码，或者打开 ' + page.replace(/^https:\/\/(www\.)?/, '') + '，输入 ' + answer.user_code
   const wait = Math.max(Number(answer.interval) || 5, 3) * 1000, until = Date.now() + (Number(answer.expires_in) || 1800) * 1000
   return {
-    step: 'qrcode', message, qr: { text: page, link: page }, pollAfterMs: wait, expiresAt: until,
-    state: JSON.stringify({ way: 'tv', code: answer.device_code, page, message, wait, until }),
+    step: 'qrcode', message: scanText(page, answer.user_code), qr: { text: page, link: page }, pollAfterMs: wait, expiresAt: until,
+    state: JSON.stringify({ way: 'tv', code: answer.device_code, page, typed: answer.user_code, wait, until }),
   }
 }
+
+// scanText 每次现写：放进 state 的文字带不了几种语言。
+function scanText(page, code) { return t('scan', '用手机扫码，或者打开 {page}，输入 {code}', { page: page.replace(/^https:\/\/(www\.)?/, ''), code }) }
 
 function pollTV(state) {
   const app = tvApp(), answer = oauth('token', { client_id: app.id, client_secret: app.key, code: state.code, grant_type: 'http://oauth.net/grant_type/device/1.0' })
   if (answer.error === 'slow_down') state.wait = Math.min(state.wait + 5000, 30000)
-  if (answer.error === 'authorization_pending' || answer.error === 'slow_down') return { step: 'qrcode', message: state.message, qr: { text: state.page, link: state.page }, pollAfterMs: state.wait, expiresAt: state.until, state: JSON.stringify(state) }
-  if (answer.error === 'access_denied') return { step: 'failed', message: '你在手机上取消了登录' }
-  if (answer.error === 'expired_token') return { step: 'failed', message: '登录码过期了，请重新开始' }
-  if (answer.error || !answer.access_token || !answer.refresh_token) return { step: 'failed', message: 'YouTube 没有同意登录，请重新开始' }
+  if (answer.error === 'authorization_pending' || answer.error === 'slow_down') return { step: 'qrcode', message: scanText(state.page, state.typed), qr: { text: state.page, link: state.page }, pollAfterMs: state.wait, expiresAt: state.until, state: JSON.stringify(state) }
+  if (answer.error === 'access_denied') return { step: 'failed', message: t('canceled', '你在手机上取消了登录') }
+  if (answer.error === 'expired_token') return { step: 'failed', message: t('code_expired', '登录码过期了，请重新开始') }
+  if (answer.error || !answer.access_token || !answer.refresh_token) return { step: 'failed', message: t('login_refused', 'YouTube 没有同意登录，请重新开始') }
   const fresh = tokens(answer, answer.refresh_token)
   let selected
   try { selected = tvAccounts(fresh).find(item => item.isSelected === true) } catch (e) { /* 资料缺失时只保留本次登录 */ }
@@ -1179,9 +1185,9 @@ function readCookies(input) {
 
 function pollCookie(input) {
   const jar = readCookies(input)
-  if (!jar['__Secure-3PAPISID'] && !jar.SAPISID) return { step: 'failed', message: '里面没有登录信息。要在登录以后的 music.youtube.com 里取，复制整行 Cookie' }
+  if (!jar['__Secure-3PAPISID'] && !jar.SAPISID) return { step: 'failed', message: t('paste_empty', '里面没有登录信息。要在登录以后的 music.youtube.com 里取，复制整行 Cookie') }
   const got = withCookies(jar, 'account/account_menu', {}, '', 'login')
-  if (got.status !== 200 || got.answer.error || !got.live || loggedIn(got.answer) !== '1') return { step: 'failed', message: 'YouTube Music 说这个 Cookie 没有登录。请重新登录以后再取，取完马上关掉那个窗口' }
+  if (got.status !== 200 || got.answer.error || !got.live || loggedIn(got.answer) !== '1') return { step: 'failed', message: t('paste_dead', 'YouTube Music 说这个 Cookie 没有登录。请重新登录以后再取，取完马上关掉那个窗口') }
   credential = loginAs({ cookies: got.jar, savedAt: Date.now() }, find(got.answer, 'activeAccountHeaderRenderer')[0])
   return { step: 'done', credential, profile: profile(got.answer) }
 }
@@ -1203,7 +1209,7 @@ function profile(menu, selected) {
     }
   } catch (e) { log('读不到账号的名字：' + e.message) }
   const lost = list(credential && credential.lost)
-  if (lost.length) about.plan = lost.map(kind => LOST[kind]).join('；')
+  if (lost.length) about.plan = lost.map(kind => LOST[kind]).join(t('semicolon', '；'))
   return compact(about)
 }
 
@@ -1216,15 +1222,15 @@ function refresh() {
     const got = withCookies(next.cookies, 'account/account_menu', {}, '', 'login')
     if (got.status === 200 && !got.answer.error && got.live && loggedIn(got.answer) === '1') { next.cookies = got.jar; next.savedAt = Date.now(); store.delete(accountKey('sign-rest')) }
     else if (got.status === 401 || got.status === 200 && loggedIn(got.answer) === '0') { delete next.cookies; lost.add('cookies') }
-    else throw fail('unavailable', 'YouTube Music 没有正常回答（状态码 ' + got.status + '），稍后再试')
+    else throw fail('unavailable', t('bad_status_later', 'YouTube Music 没有正常回答（状态码 {status}），稍后再试', { status: got.status }))
   }
   if (next.tv) {
     const app = tvApp(), answer = oauth('token', { client_id: app.id, client_secret: app.key, refresh_token: next.tv.lasting, grant_type: 'refresh_token' })
     if (!answer.error && answer.access_token) next.tv = tokens(answer, answer.refresh_token || next.tv.lasting)
     else if (answer.error === 'invalid_grant') { delete next.tv; lost.add('tv') }
-    else { store.delete('tv-app'); throw fail('unavailable', 'YouTube 没有给出新的登录令牌，稍后再试') }
+    else { store.delete('tv-app'); throw fail('unavailable', t('no_token', 'YouTube 没有给出新的登录令牌，稍后再试')) }
   }
-  if (!next.tv && !next.cookies) throw fail('auth_required', [...lost].map(kind => LOST[kind]).join('；') || LOGIN_AGAIN)
+  if (!next.tv && !next.cookies) throw fail('auth_required', [...lost].map(kind => LOST[kind]).join(t('semicolon', '；')) || LOGIN_AGAIN)
   next.lost = [...lost]
   credential = next
   return { step: 'done', credential: scheduled(next) }
@@ -1241,7 +1247,7 @@ function logout() {
       method: 'POST', bucket: 'login', redirect: 'manual', timeoutMs: Math.min(remaining(), 5000),
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'token=' + encodeURIComponent(saved('tv').lasting),
     })
-    if (response.status !== 200) throw fail('unavailable', 'YouTube 没有确认撤销登录，请在账号设置里核对授权')
+    if (response.status !== 200) throw fail('unavailable', t('revoke_unconfirmed', 'YouTube 没有确认撤销登录，请在账号设置里核对授权'))
   }
   return null
 }
@@ -1303,12 +1309,12 @@ definePlugin({
   test: method('test', () => {
     store.delete('rest:search')
     const song = search({ type: 'track', query: 'Never Gonna Give You Up Rick Astley', limit: 5 }).items[0]
-    if (!song) throw fail('unavailable', '连上了 YouTube Music，但什么也搜不到')
+    if (!song) throw fail('unavailable', t('nothing_found', '连上了 YouTube Music，但什么也搜不到'))
     store.delete('blocked')
     const found = player(song.ref.id)
     const extra = accountNote(song.ref.id)
-    if (found.verdict === 'ok') return { message: '能搜索，也能播放' + extra.note }
-    if (extra.plays) return { message: '能搜索。不登录放不了，用账号能放' + extra.note }
+    if (found.verdict === 'ok') return { message: t('works', '能搜索，也能播放') + extra.note }
+    if (extra.plays) return { message: t('works_account', '能搜索。不登录放不了，用账号能放') + extra.note }
     throw fail('forbidden', SAY[found.verdict] || SAY.removed)
   }),
 })

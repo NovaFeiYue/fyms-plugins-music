@@ -1,4 +1,8 @@
 // 匿名读取音乐区。每次调用是独立的，跨调用只暂存匿名标识、签名素材、冷却时间和少量目录数据。
+
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const API = 'https://api.bilibili.com/x/'
 const HEADERS = {
   Referer: 'https://www.bilibili.com/',
@@ -9,8 +13,8 @@ const NUMBER = /^[1-9]\d{0,18}$/
 let call = {}
 
 function fail(code, message, extra) { return Object.assign(new Error(message), { code }, extra) }
-function unavailable() { return fail('unavailable', '暂时取不到内容，请稍后再试') }
-function unsupported() { return fail('unsupported', '暂不支持这项操作') }
+function unavailable() { return fail('unavailable', t('unavailable', '暂时取不到内容，请稍后再试')) }
+function unsupported() { return fail('unsupported', t('unsupported', '暂不支持这项操作')) }
 function text(value) { return value == null ? '' : String(value).trim() }
 function list(value) { return Array.isArray(value) ? value : [] }
 function cached(key, seconds, load) {
@@ -22,7 +26,7 @@ function cached(key, seconds, load) {
 }
 
 function limited(until) {
-  return fail('rate_limited', '请求太频繁，请稍后再试', { retryAfterMs: Math.max(1000, until - Date.now()), notAsked: true })
+  return fail('rate_limited', t('too_often', '请求太频繁，请稍后再试'), { retryAfterMs: Math.max(1000, until - Date.now()), notAsked: true })
 }
 function check(lane) {
   const until = store.get('cool:' + lane)
@@ -55,8 +59,8 @@ function read(lane, path, query, cookie) {
   const code = body.code
   if ([-352, -412, -509, -799, -401, -1202].includes(code) || body.data && body.data.v_voucher) cool(lane, res.headers)
   if (code === -403) store.delete('wbi') // 下次再取，当前调用不重发。
-  if (code === -404 || code === 62002) throw fail('not_found', '内容已不存在')
-  if (code === -101 && path !== 'web-interface/nav' || code === -40003 || code === 62012) throw fail('forbidden', '这项内容没有公开')
+  if (code === -404 || code === 62002) throw fail('not_found', t('gone', '内容已不存在'))
+  if (code === -101 && path !== 'web-interface/nav' || code === -40003 || code === 62012) throw fail('forbidden', t('private', '这项内容没有公开'))
   if (res.status !== 200 || code !== 0 && !(code === -101 && path === 'web-interface/nav') || !body.data) throw unavailable()
   return body.data
 }
@@ -244,7 +248,7 @@ function detail(id) {
   const { bvid, cid } = videoOf(id)
   const row = video(bvid)
   const part = cid && row.pages.find(p => text(p.cid) === cid)
-  if (cid && !part) throw fail('not_found', '这一段已被移除')
+  if (cid && !part) throw fail('not_found', t('part_gone', '这一段已被移除'))
   const item = track(row, part)
   if (!item) throw unavailable()
   if (!cid) item.durationMs = seconds(row.duration) * 1000
@@ -294,7 +298,7 @@ function collection(id, page) {
 
 // ---- 排行 ----
 
-const CHARTS = { hot: '音乐热歌榜', videos: '音乐区热门' }
+const CHARTS = { hot: t('hot', '音乐热歌榜'), videos: t('videos', '音乐区热门') }
 function chart(id) {
   if (!Object.prototype.hasOwnProperty.call(CHARTS, id)) throw unsupported()
   return { ref: { type: 'chart', id }, title: CHARTS[id] }
@@ -408,7 +412,7 @@ function resolve(q) {
   try {
     data = ask('play', 'player/wbi/playurl', { bvid, cid: part, fnval: 4048, fourk: 1 }, true)
   } catch (e) {
-    if (e.code === 'forbidden') return { variants: [], denied: { reason: 'account', message: '当前无法匿名播放' } }
+    if (e.code === 'forbidden') return { variants: [], denied: { reason: 'account', message: t('no_anonymous', '当前无法匿名播放') } }
     throw e
   }
   const variants = [], available = [], dash = data.dash || {}
@@ -439,7 +443,7 @@ function resolve(q) {
   }
   if (variants.length) return { variants, available, hint: part }
   if (available.length) throw unavailable()
-  return { variants, denied: { reason: data.accept_quality ? 'other' : 'account', message: '这首歌暂时放不了' } }
+  return { variants, denied: { reason: data.accept_quality ? 'other' : 'account', message: t('not_playable', '这首歌暂时放不了') } }
 }
 
 function method(run) {
@@ -457,6 +461,6 @@ definePlugin({
   test: method(() => {
     const first = ranking('videos')[0]
     if (!resolve(first).variants.length) throw unavailable()
-    return { message: '连接正常，可以读取榜单和播放地址' }
+    return { message: t('connected', '连接正常，可以读取榜单和播放地址') }
   }),
 })

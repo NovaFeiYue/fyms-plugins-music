@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.internet-archive",
   "name": "Internet Archive",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "听互联网档案馆的现场录音、网络厂牌和 78 转老唱片，不用登录",
   "author": "FYMS",
   "homepage": "https://archive.org/details/audio",
@@ -40,5 +40,77 @@
       "help": "关着时放 MP3，点开就响。FLAC 一首常有几十到一百多 MB，archive.org 下载慢，容易卡。打开后仍按各人选的音质来，没有 FLAC 的照样放 MP3"
     }
   ],
-  "dataVersion": 1
+  "dataVersion": 1,
+  "i18n": {
+    "zh-TW": {
+      "description": "聽網際網路檔案館的現場錄音、網路廠牌和 78 轉老唱片，不用登入",
+      "settings": {
+        "lossless": {
+          "label": "放無損的 FLAC",
+          "help": "關著時放 MP3，點開就響。FLAC 一首常有幾十到一百多 MB，archive.org 下載慢，容易卡。開啟後仍按各人選的音質來，沒有 FLAC 的照樣放 MP3"
+        }
+      },
+      "permissions": { "http": ["搜尋、瀏覽、取封面和歌曲檔案"] },
+      "browse": { "home": "推薦", "albums": "全部錄音" },
+      "messages": {
+        "live": "現場錄音",
+        "netlabel": "網路廠牌",
+        "shellac": "78 轉老唱片",
+        "week": "本週常聽",
+        "downloads": "聽得最多",
+        "added": "最近上傳",
+        "too_often": "archive.org 說請求太頻繁了，過兩分鐘再試",
+        "bad_status": "archive.org 沒有正常回答（狀態碼 {status}）",
+        "search_down": "archive.org 的搜尋暫時用不了",
+        "albums_only": "archive.org 只能搜專輯和演出，不能搜單曲",
+        "no_entry": "沒有這個入口",
+        "kind": "類型",
+        "sort": "排序",
+        "no_item": "archive.org 上沒有這一項",
+        "gone": "archive.org 上沒有這一項了",
+        "incomplete": "archive.org 的回答缺了一部分，稍後再試",
+        "flac24": "FLAC 24 位",
+        "mp3": "MP3 約 {rate}k",
+        "song_gone": "archive.org 上這一項裡沒有這首歌了",
+        "no_type": "不支援這種內容",
+        "test_empty": "連上了 archive.org，但什麼也讀不到",
+        "connected": "連線正常"
+      }
+    },
+    "en": {
+      "description": "Live recordings, netlabels and old 78 RPM records from the Internet Archive. No sign-in needed",
+      "settings": {
+        "lossless": {
+          "label": "Play lossless FLAC",
+          "help": "When off, MP3 is played and starts right away. A FLAC song is often tens of MB to over 100 MB, and archive.org downloads are slow, so playback may stutter. When on, each person’s quality setting still applies, and MP3 is played if there is no FLAC"
+        }
+      },
+      "permissions": { "http": ["Search, browse, and get covers and song files"] },
+      "browse": { "home": "For you", "albums": "All recordings" },
+      "messages": {
+        "live": "Live recordings",
+        "netlabel": "Netlabels",
+        "shellac": "78 RPM records",
+        "week": "Popular this week",
+        "downloads": "Most played",
+        "added": "Recently uploaded",
+        "too_often": "archive.org says there are too many requests. Try again in two minutes.",
+        "bad_status": "archive.org didn’t respond properly (status {status})",
+        "search_down": "Search on archive.org is temporarily unavailable",
+        "albums_only": "archive.org can only search albums and shows, not single songs",
+        "no_entry": "This section doesn’t exist",
+        "kind": "Type",
+        "sort": "Sort",
+        "no_item": "This isn’t on archive.org",
+        "gone": "This is no longer on archive.org",
+        "incomplete": "Part of the archive.org response is missing. Try again later.",
+        "flac24": "FLAC 24-bit",
+        "mp3": "MP3 about {rate}k",
+        "song_gone": "This song is no longer part of the item on archive.org",
+        "no_type": "This type of content isn’t supported",
+        "test_empty": "Connected to archive.org, but nothing could be read",
+        "connected": "Connected"
+      }
+    }
+  }
 }

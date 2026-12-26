@@ -1,5 +1,9 @@
 // 国外歌单导入：Spotify、Apple Music、Deezer。只读公开歌单里的歌名、歌手和时长，不播放。
 // 歌由 FYMS 到别的音乐来源里去找。三家各有一段，互不相干。
+
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const MAX_HOPS = 5
 const SPOTIFY_LIMIT = 100 // 嵌入页最多给这么多
 const DEEZER_PAGE = 100
@@ -19,10 +23,10 @@ definePlugin({
       try {
         const found = recognize(samples[name], ctx)
         if (!SITES[found.site](found, '', ctx).tracks.length) broken.push(name)
-      } catch (e) { broken.push(name + '（' + e.message + '）') }
+      } catch (e) { broken.push(t('site_failed', '{site}（{reason}）', { site: name, reason: e.message })) }
     }
-    if (broken.length) throw fail('forbidden', '读不到：' + broken.join('；') + '。别的能用')
-    return { ok: true, data: { message: '三家都能读' } }
+    if (broken.length) throw fail('forbidden', t('broken', '读不到：{sites}。别的能用', { sites: broken.join(t('separator', '；')) }))
+    return { ok: true, data: { message: t('all_good', '三家都能读') } }
   },
 })
 
@@ -67,16 +71,18 @@ function recognize(input, ctx) {
   return null
 }
 
-const WHAT = { playlist: '这张歌单', album: '这张专辑', track: '这首歌' }
-function gone(site, type) { return fail('not_found', site + ' 上没有' + WHAT[type] + '，可能删了，或者没有公开') }
-function odd(site, why) { return fail('unavailable', site + ' 的页面读不出歌名' + (why ? '（' + why + '）' : '') + '，可能是改版了，请更新插件') }
+function gone(site, type) { return fail('not_found', type === 'playlist' ? t('no_playlist', '{site} 上没有这张歌单，可能删了，或者没有公开', { site })
+    : type === 'album' ? t('no_album', '{site} 上没有这张专辑，可能删了，或者没有公开', { site }) : t('no_track', '{site} 上没有这首歌，可能删了，或者没有公开', { site })) }
+function odd(site, status) {
+  return fail('unavailable', status ? t('odd_status', '{site} 的页面读不出歌名（状态码 {status}），可能是改版了，请更新插件', { site, status }) : t('odd', '{site} 的页面读不出歌名，可能是改版了，请更新插件', { site }))
+}
 
 function pageData(address, pattern, site, type, ctx, language = 'en-US,en;q=0.9') {
   const ask = () => http.fetch(address, { timeoutMs: timeout(ctx), headers: { 'Accept-Language': language } })
   let response = ask()
   if (response.status >= 500) response = ask() // 偶尔会这样，再试一次多半就好
   if (response.status === 404 || response.status === 410) throw gone(site, type)
-  if (response.status !== 200) throw fail('unavailable', site + ' 没有正常回答（状态码 ' + response.status + '）')
+  if (response.status !== 200) throw fail('unavailable', t('bad_status', '{site} 没有正常回答（状态码 {status}）', { site, status: response.status }))
   try { return JSON.parse(pattern.exec(response.body)[1]) } catch (e) { throw odd(site) }
 }
 
@@ -129,7 +135,7 @@ function spotify({ type, id }, cursor, ctx) {
   const props = spotifyPage(type, id, ctx)
   const entity = props.state && props.state.data && props.state.data.entity
   if (props.status === 404) throw gone('Spotify', type)
-  if (!entity) throw odd('Spotify', props.status && '状态码 ' + props.status)
+  if (!entity) throw odd('Spotify', props.status)
   const songs = songsIn(props, type)
   if (!Array.isArray(songs)) throw odd('Spotify')
   const others = otherLanguages(type, id, songs, ctx)
@@ -196,7 +202,7 @@ function deezer({ type, id }, cursor, ctx) {
   const path = '/' + type + '/' + id + '/tracks?index=' + start + '&limit=' + DEEZER_PAGE, page = deezerAsk(path, type, ctx)
   // 少了这一页的歌或总数，或者说后面还有却给了空的，都是没有取到，不能当成到底了。
   const items = page.data, total = Number(page.total)
-  if (!Array.isArray(items) || page.total === null || !(total >= 0) || !items.length && start < total) throw fail('unavailable', 'Deezer 的回答缺了一部分，稍后再试')
+  if (!Array.isArray(items) || page.total === null || !(total >= 0) || !items.length && start < total) throw fail('unavailable', t('incomplete', 'Deezer 的回答缺了一部分，稍后再试'))
   const native = nativeSongs(items, path, type, ctx), end = start + items.length
   return compact({
     title: text(head.title) || 'Deezer 歌单', owner: text(head.creator && head.creator.name || head.artist && head.artist.name),
@@ -210,10 +216,10 @@ function deezerAsk(path, type, ctx, language = 'en') {
   const response = http.fetch('https://api.deezer.com' + path, { timeoutMs: timeout(ctx), headers: { 'Accept-Language': language } })
   let answer
   try { answer = JSON.parse(response.body) } catch (e) { answer = null }
-  if (response.status !== 200 || !answer) throw fail('unavailable', 'Deezer 没有正常回答（状态码 ' + response.status + '）')
+  if (response.status !== 200 || !answer) throw fail('unavailable', t('bad_status', '{site} 没有正常回答（状态码 {status}）', { site: 'Deezer', status: response.status }))
   const code = answer.error && answer.error.code
   if (code === 800) throw gone('Deezer', type)
-  if (code === 200) throw fail('forbidden', 'Deezer 说这张歌单没有公开，请先改成公开')
-  if (answer.error) throw fail('unavailable', 'Deezer 没有正常回答（代码 ' + (code || '未知') + '）')
+  if (code === 200) throw fail('forbidden', t('deezer_private', 'Deezer 说这张歌单没有公开，请先改成公开'))
+  if (answer.error) throw fail('unavailable', t('bad_code', 'Deezer 没有正常回答（代码 {code}）', { code: code || '?' }))
   return answer
 }

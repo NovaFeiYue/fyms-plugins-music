@@ -3,6 +3,7 @@ import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import zlib from 'node:zlib'
+import { handed, plain, texts } from '../texts.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const pluginFile = (name, file) => read(`../../plugins/${name}/${file}`)
@@ -22,10 +23,10 @@ export const ACCOUNT = Object.freeze({
 export function load({ credential = null, gateway = {}, reply, store = new Map(), instanceId = 'i-1', patch = code => code, name = 'qqmusic', ws } = {}) {
   const source = pluginFile(name, 'main.js'), limits = manifestOf(name)
   const requests = [], logs = []
-  const sandbox = { console, definePlugin: plugin => { sandbox.plugin = plugin }, credential, config: {}, log: (...parts) => logs.push(parts.join(' ')) }
+  const sandbox = { ...texts(limits), console, definePlugin: plugin => { sandbox.plugin = plugin }, credential, config: {}, log: (...parts) => logs.push(plain(parts.join(' '))) }
   if (ws) sandbox.ws = ws(data => sandbox.wrap(data), limits) // 不给就是没有 ws 的旧版 FYMS
   const fetch = (address, options = {}) => {
-    const request = { url: address, method: options.method || 'GET', headers: options.headers || {}, body: options.body, options }
+    const request = { url: address, method: options.method || 'GET', headers: options.headers || {}, body: plain(options.body), options }
     checkAllowed(address, options, limits)
     requests.push(request)
     const got = address.startsWith('https://u.y.qq.com/cgi-bin/musics.fcg') ? answers(request, gateway) : reply && reply(request)
@@ -60,7 +61,7 @@ export function load({ credential = null, gateway = {}, reply, store = new Map()
   const run = (extension, method, args = {}, ctx = {}) => {
     const target = extension ? sandbox.plugin[extension] : sandbox.plugin
     const full = { purpose: 'interactive', attempt: 1, instanceId, callId: 'c1', deadlineMs: Date.now() + 20000, ...(credential ? { account: { id: 'a1', scope: 'site' } } : {}), ...ctx }
-    return JSON.parse(JSON.stringify(target[method](args, full)))
+    return handed(() => target[method](args, full))
   }
   return {
     requests, logs, store, context, evaluate: code => vm.runInContext(code, context),

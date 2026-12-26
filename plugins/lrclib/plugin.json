@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.lrclib",
   "name": "LRCLIB 歌词",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "给没有歌词的歌补上歌词，有的带逐字时间。免费，不用登录",
   "author": "FYMS",
   "homepage": "https://lrclib.net",
@@ -29,5 +29,42 @@
   "settings": [
     { "key": "server", "type": "url", "label": "服务器地址", "advanced": true, "placeholder": "https://lrclib.net", "help": "自己搭了 LRCLIB 才要填，不填就用官方的" }
   ],
-  "dataVersion": 1
+  "dataVersion": 1,
+  "i18n": {
+    "zh-TW": {
+      "name": "LRCLIB 歌詞",
+      "description": "給沒有歌詞的歌補上歌詞，有的帶逐字時間。免費，不用登入",
+      "settings": {
+        "server": { "label": "伺服器網址", "help": "自己搭了 LRCLIB 才要填，不填就用官方的" }
+      },
+      "permissions": { "http": ["按歌名、歌手和長度找歌詞"] },
+      "messages": {
+        "gone": "LRCLIB 裡沒有這份歌詞了",
+        "test_empty": "連上了，但找不到一定有的歌詞",
+        "connected": "連線正常",
+        "busy_minutes": "LRCLIB 正忙，約 {count} 分鐘後再試",
+        "busy_seconds": "LRCLIB 正忙，約 {count} 秒後再試",
+        "bad_status": "LRCLIB 沒有正常回答（狀態碼 {status}）"
+      }
+    },
+    "en": {
+      "name": "LRCLIB lyrics",
+      "description": "Adds lyrics to songs that have none, some timed word by word. Free, no sign-in needed",
+      "settings": {
+        "server": {
+          "label": "Server URL",
+          "help": "Only needed if you run your own LRCLIB. Leave empty to use the official one"
+        }
+      },
+      "permissions": { "http": ["Find lyrics by song, artist and length"] },
+      "messages": {
+        "gone": "LRCLIB no longer has these lyrics",
+        "test_empty": "Connected, but lyrics that certainly exist weren’t found",
+        "connected": "Connected",
+        "busy_minutes": "LRCLIB is busy. Try again in about {count} {count|minute|minutes}.",
+        "busy_seconds": "LRCLIB is busy. Try again in about {count} {count|second|seconds}.",
+        "bad_status": "LRCLIB didn’t respond properly (status {status})"
+      }
+    }
+  }
 }

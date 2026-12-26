@@ -1,5 +1,8 @@
 // 网易云音乐。接口用的常量从哪里来，见 NOTICE.md。
 
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const SECOND = 1000, MINUTE = 60 * SECOND, HOUR = 60 * MINUTE, DAY = 24 * HOUR
 const PAGE = 60 // 一页最多几首。一首的资料约 2 KB，太多会碰到插件的内存上限
 
@@ -19,7 +22,7 @@ function rowsOf(answer, field) {
   if (!answer || !Array.isArray(answer[field])) throw incomplete()
   return answer[field]
 }
-function incomplete() { return fail('unavailable', '网易云音乐的回答缺了一部分，稍后再试') }
+function incomplete() { return fail('unavailable', t('incomplete', '网易云音乐的回答缺了一部分，稍后再试')) }
 function https(address) { return text(address).replace(/^http:\/\//i, 'https://') }
 function parseJSON(value) {
   try { return JSON.parse(text(value)) } catch (e) { return undefined }
@@ -81,7 +84,7 @@ function send(path, param, options) {
     },
   })
   const answer = parseJSON(response.body)
-  if (response.status !== 200 || !answer) throw fail('unavailable', '网易云音乐没有正常回答（状态码 ' + response.status + '）')
+  if (response.status !== 200 || !answer) throw fail('unavailable', t('bad_status', '网易云音乐没有正常回答（状态码 {status}）', { status: response.status }))
   return { answer, response }
 }
 
@@ -94,13 +97,13 @@ function ask(path, param, options) {
 
 function refused(code, message, account) {
   switch (code) {
-    case 301: case 302: return account ? fail('auth_expired', '网易云音乐的登录失效了，请重新登录') : fail('auth_required', '要先登录网易云音乐')
-    case 404: return fail('not_found', '网易云音乐里没有这项内容')
-    case 401: case 20001: return fail('forbidden', '这项内容设成了私密')
-    case 405: case 429: return fail('rate_limited', '网易云音乐说请求太频繁，请稍后再试', { retryAfterMs: 2 * MINUTE })
-    case -460: case -462: return fail('rate_limited', '网易云音乐认为服务器的网络有风险，暂时不回应', { retryAfterMs: 5 * MINUTE })
+    case 301: case 302: return account ? fail('auth_expired', t('login_expired', '网易云音乐的登录失效了，请重新登录')) : fail('auth_required', t('login_needed', '要先登录网易云音乐'))
+    case 404: return fail('not_found', t('not_found', '网易云音乐里没有这项内容'))
+    case 401: case 20001: return fail('forbidden', t('private', '这项内容设成了私密'))
+    case 405: case 429: return fail('rate_limited', t('too_often', '网易云音乐说请求太频繁，请稍后再试'), { retryAfterMs: 2 * MINUTE })
+    case -460: case -462: return fail('rate_limited', t('risky', '网易云音乐认为服务器的网络有风险，暂时不回应'), { retryAfterMs: 5 * MINUTE })
   }
-  return fail('unavailable', '网易云音乐没有正常回答（代码 ' + code + (message ? '，' + message.slice(0, 60) : '') + '）')
+  return fail('unavailable', message ? t('bad_code_note', '网易云音乐没有正常回答（代码 {code}，{note}）', { code, note: message.slice(0, 60) }) : t('bad_code', '网易云音乐没有正常回答（代码 {code}）', { code }))
 }
 
 // ---- 换成 FYMS 的实体 ----
@@ -115,7 +118,7 @@ function day(ms) { return int(ms) > 0 ? new Date(int(ms) + 8 * HOUR).toISOString
 const ACCESS = { 0: 'free', 8: 'free', 1: 'vip', 4: 'paid' }
 const LEVELS = [ // 从好到差。field 是歌曲资料里新旧两种写法的字段名
   { level: 'hires', tier: 'hires', field: ['hr', 'hrMusic'], label: 'Hi-Res' },
-  { level: 'lossless', tier: 'lossless', field: ['sq', 'sqMusic'], label: '无损' },
+  { level: 'lossless', tier: 'lossless', field: ['sq', 'sqMusic'], label: t('lossless', '无损') },
   { level: 'exhigh', tier: 'high', field: ['h', 'hMusic'], label: 'MP3 320k' },
   { level: 'standard', tier: 'standard', field: ['l', 'lMusic'], label: 'MP3 128k' },
 ]
@@ -198,7 +201,7 @@ function look(words, kind, limit, offset) {
 
 function search(q) {
   const kind = KINDS[q.type]
-  if (!kind) throw fail('unsupported', '不支持这种搜索')
+  if (!kind) throw fail('unsupported', t('no_search', '不支持这种搜索'))
   const [, , , make] = kind
   const { rows, total } = look(text(q.query), kind, limitOf(q), offsetOf(q))
   const items = make(rows)
@@ -257,7 +260,7 @@ function headOf(id, type) {
     if (!signedIn || type === 'chart' || e.code !== 'forbidden' && e.code !== 'not_found' && e.code !== 'auth_required') throw e
     found = read(true)
   }
-  if (!found || !text(found.name)) throw fail('unavailable', '网易云音乐没有给出歌单内容')
+  if (!found || !text(found.name)) throw fail('unavailable', t('no_playlist_content', '网易云音乐没有给出歌单内容'))
   return found
 }
 
@@ -266,7 +269,7 @@ function get(q) {
   switch (q.ref.type) {
     case 'track': {
       const { songs } = songsOf([id]), [item] = tracks(songs)
-      if (!item) throw songs.length ? incomplete() : fail('not_found', '这首歌已经下架')
+      if (!item) throw songs.length ? incomplete() : fail('not_found', t('song_gone', '这首歌已经下架'))
       return item
     }
     case 'album': return album(whole(ask('/v1/album/' + int(id), {}).album))
@@ -274,7 +277,7 @@ function get(q) {
     case 'playlist': case 'chart': return playlist(headOf(id, q.ref.type), q.ref.type)
     case 'mv': return mv(mvInfo(id))
   }
-  throw fail('unsupported', '不支持这种内容')
+  throw fail('unsupported', t('unsupported', '不支持这种内容'))
 }
 
 function whole(item) {
@@ -282,7 +285,7 @@ function whole(item) {
   return item
 }
 
-const ORDERS = [{ value: 'hot', label: '最热' }, { value: 'time', label: '最新' }]
+const ORDERS = [{ value: 'hot', label: t('by_hot', '最热') }, { value: 'time', label: t('by_time', '最新') }]
 
 function children(q) {
   const id = int(q.ref.id), limit = limitOf(q), offset = offsetOf(q)
@@ -293,7 +296,7 @@ function children(q) {
       const order = q.filters && q.filters.order === 'time' ? 'time' : 'hot'
       const got = ask('/v1/artist/songs', { id, order, limit, offset, work_type: 1, private_cloud: true })
       const data = paged(tracks(rowsOf(got, 'songs')), q, got.songs.length, int(got.total), !!got.more)
-      if (!q.cursor) data.filters = [{ key: 'order', label: '排列', value: order, options: ORDERS }]
+      if (!q.cursor) data.filters = [{ key: 'order', label: t('order', '排列'), value: order, options: ORDERS }]
       return data
     }
     case 'artist albums': {
@@ -308,7 +311,7 @@ function children(q) {
     case 'track similar': return { items: tracks(rowsOf(ask('/v1/discovery/simiSong', { songid: id, limit, offset: 0 }), 'songs')) }
     case 'track playlists': return { items: playlists(rowsOf(ask('/discovery/simiPlaylist', { songid: id, limit, offset: 0 }), 'playlists')) }
   }
-  throw fail('unsupported', '网易云音乐没有这项内容')
+  throw fail('unsupported', t('no_content', '网易云音乐没有这项内容'))
 }
 
 // listed 按编号一页页查歌单里歌曲的资料。
@@ -324,11 +327,12 @@ function listed(found, q) {
 function filter(key, label, pairs, picked) {
   return { key, label, value: picked || '', options: pairs.map(([value, name]) => ({ value: String(value), label: name })) }
 }
-const AREAS = [[-1, '全部'], [7, '华语'], [96, '欧美'], [8, '日本'], [16, '韩国'], [0, '其他']]
-const TYPES = [[-1, '全部'], [1, '男歌手'], [2, '女歌手'], [3, '乐队']]
-const SONG_AREAS = [[0, '全部'], [7, '华语'], [96, '欧美'], [8, '日本'], [16, '韩国']]
-const ALBUM_AREAS = [['ALL', '全部'], ['ZH', '华语'], ['EA', '欧美'], ['JP', '日本'], ['KR', '韩国']]
-const LETTERS = [['-1', '全部'], ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => [String(letter.charCodeAt(0)), letter]), ['0', '#']]
+const ALL = t('all', '全部')
+const AREAS = [[-1, ALL], [7, t('chinese', '华语')], [96, t('western', '欧美')], [8, t('japan', '日本')], [16, t('korea', '韩国')], [0, t('other', '其他')]]
+const TYPES = [[-1, ALL], [1, t('male', '男歌手')], [2, t('female', '女歌手')], [3, t('band', '乐队')]]
+const SONG_AREAS = [[0, ALL], [7, t('chinese', '华语')], [96, t('western', '欧美')], [8, t('japan', '日本')], [16, t('korea', '韩国')]]
+const ALBUM_AREAS = [['ALL', ALL], ['ZH', t('chinese', '华语')], ['EA', t('western', '欧美')], ['JP', t('japan', '日本')], ['KR', t('korea', '韩国')]]
+const LETTERS = [['-1', ALL], ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => [String(letter.charCodeAt(0)), letter]), ['0', '#']]
 const GROUPS = ['语种', '风格', '场景', '情感', '主题']
 
 function pick(q, key, pairs) {
@@ -345,19 +349,19 @@ function browse(q) {
       const area = pick(q, 'area', AREAS), type = pick(q, 'type', TYPES), initial = pick(q, 'initial', LETTERS)
       const got = ask('/v1/artist/list', { type: int(type), area: int(area), initial: int(initial), limit: limitOf(q), offset: offsetOf(q), total: true })
       const data = paged(artists(rowsOf(got, 'artists')), q, got.artists.length, 0, !!got.more)
-      if (!q.cursor) data.filters = [filter('area', '地区', AREAS, area), filter('type', '类型', TYPES, type), filter('initial', '首字母', LETTERS, initial)]
+      if (!q.cursor) data.filters = [filter('area', t('area', '地区'), AREAS, area), filter('type', t('type', '类型'), TYPES, type), filter('initial', t('initial', '首字母'), LETTERS, initial)]
       return data
     }
     case 'albums': {
       const area = pick(q, 'area', ALBUM_AREAS)
       const got = ask('/album/new', { area, limit: limitOf(q), offset: offsetOf(q), total: true })
       const data = paged(albums(rowsOf(got, 'albums')), q, got.albums.length, int(got.total))
-      if (!q.cursor) data.filters = [filter('area', '地区', ALBUM_AREAS, area)]
+      if (!q.cursor) data.filters = [filter('area', t('area', '地区'), ALBUM_AREAS, area)]
       return data
     }
     case 'tracks': {
       const area = pick(q, 'area', SONG_AREAS), data = slice(newSongs(int(area)), q)
-      if (!q.cursor) data.filters = [filter('area', '地区', SONG_AREAS, area)]
+      if (!q.cursor) data.filters = [filter('area', t('area', '地区'), SONG_AREAS, area)]
       return data
     }
   }
@@ -376,10 +380,10 @@ function home() {
       if (items.length) sections.push({ title, layout, items, more: { node } })
     } catch (e) { failure = failure || e }
   }
-  add('推荐歌单', 'cards', 'playlists', () => playlists(rowsOf(ask('/personalized/playlist', { limit: 20, n: 1000, total: true }), 'result')))
-  add('新歌', 'tracks', 'tracks', () => newSongs(0).slice(0, 12))
-  add('新碟', 'cards', 'albums', () => albums(rowsOf(ask('/album/new', { area: 'ALL', limit: 20, offset: 0, total: true }), 'albums')))
-  if (!sections.length) throw failure || fail('unavailable', '网易云音乐没有给出内容')
+  add(t('home_playlists', '推荐歌单'), 'cards', 'playlists', () => playlists(rowsOf(ask('/personalized/playlist', { limit: 20, n: 1000, total: true }), 'result')))
+  add(t('home_songs', '新歌'), 'tracks', 'tracks', () => newSongs(0).slice(0, 12))
+  add(t('home_albums', '新碟'), 'cards', 'albums', () => albums(rowsOf(ask('/album/new', { area: 'ALL', limit: 20, offset: 0, total: true }), 'albums')))
+  if (!sections.length) throw failure || fail('unavailable', t('home_empty', '网易云音乐没有给出内容'))
   return { sections }
 }
 
@@ -388,7 +392,7 @@ function charts() {
   const make = row => Object.assign(playlist(row, 'chart'), compact({
     subtitle: text(row.updateFrequency), preview: list(row.tracks).slice(0, 3).map(line => ({ title: text(line.first), artist: text(line.second) })),
   }))
-  return { sections: [['官方榜', rows.filter(official)], ['更多榜单', rows.filter(row => !official(row))]].filter(([, items]) => items.length)
+  return { sections: [[t('official_charts', '官方榜'), rows.filter(official)], [t('more_charts', '更多榜单'), rows.filter(row => !official(row))]].filter(([, items]) => items.length)
     .map(([title, items]) => ({ title, layout: 'cards', items: items.map(make) })) }
 }
 
@@ -398,7 +402,7 @@ function square(q) {
   const data = paged(playlists(rowsOf(got, 'playlists')), q, got.playlists.length, int(got.total), !!got.more)
   if (first) {
     const names = rowsOf(ask('/playlist/catalogue', {}), 'sub').sort((a, b) => int(a.category) - int(b.category)).filter(one => GROUPS[one.category])
-    data.filters = [filter('cat', '分类', [['全部', '全部'], ...names.map(one => [text(one.name), text(one.name)])], cat)]
+    data.filters = [filter('cat', t('category', '分类'), [['全部', ALL], ...names.map(one => [text(one.name), text(one.name)])], cat)]
   }
   return data
 }
@@ -407,14 +411,14 @@ function square(q) {
 
 const MINE = { account: true }
 function uid() {
-  if (!signedIn) throw fail('auth_required', '要先登录网易云音乐')
+  if (!signedIn) throw fail('auth_required', t('login_needed', '要先登录网易云音乐'))
   return int(signedIn.uid)
 }
 function ownRows(limit, offset) { return ask('/user/playlist', { uid: uid(), limit, offset, includeVideo: true }, MINE) }
 // likedList 是「我喜欢」：账号歌单里的第一张。
 function likedList() {
   const row = rowsOf(ownRows(1, 0), 'playlist')[0]
-  if (!row) throw fail('unavailable', '没有找到「我喜欢」')
+  if (!row) throw fail('unavailable', t('no_liked', '没有找到「我喜欢」'))
   return row
 }
 
@@ -443,7 +447,7 @@ function mine(q) {
       return paged(artists(rowsOf(got, 'data')), q, got.data.length, int(got.count), got.hasMore === undefined ? undefined : !!got.hasMore)
     }
   }
-  throw fail('unsupported', '没有这个入口')
+  throw fail('unsupported', t('no_entry', '没有这个入口'))
 }
 
 // ---- 播放 ----
@@ -452,7 +456,7 @@ function mine(q) {
 const WANTED = { low: 'standard', standard: 'standard', high: 'exhigh', lossless: 'lossless', hires: 'hires', spatial: 'sky' }
 const GIVEN = { standard: 'standard', higher: 'standard', exhigh: 'high', lossless: 'lossless', hires: 'hires', jymaster: 'hires', jyeffect: 'spatial', sky: 'spatial', dolby: 'spatial' }
 const PLAIN = { mp3: ['mp3', 'mp3'], flac: ['flac', 'flac'], m4a: ['m4a', 'aac'], aac: ['m4a', 'aac'] } // 只取普通格式，别的多半是加密的
-const REGION_HELP = '网易云音乐不让服务器所在的地区播放这首歌。服务器在海外时，要在插件设置的「代理」里填一个中国大陆的代理'
+const REGION_HELP = t('region', '网易云音乐不让服务器所在的地区播放这首歌。服务器在海外时，要在插件设置的「代理」里填一个中国大陆的代理')
 
 function resolve(q) {
   const id = int(q.ref.id), exclude = list(q.exclude), hint = parseJSON(q.hint) || {}
@@ -473,21 +477,21 @@ function resolve(q) {
   if (variants.length) return compact({ variants, available })
   if (trial) return { variants: exclude.includes(trial.key) ? [] : [trial], denied: needs(hint.f) }
   if (exclude.length) return { variants: [], denied: { reason: 'other' } }
-  if (locked) return { variants: [], denied: { reason: 'other', message: '网易云音乐只给了加密的文件，放不了' } }
+  if (locked) return { variants: [], denied: { reason: 'other', message: t('encrypted', '网易云音乐只给了加密的文件，放不了') } }
   return { variants: [], denied: why(id) }
 }
 
 function needs(fee) {
-  return int(fee) === 4 ? { reason: 'purchase', message: '这首歌要在网易云音乐单独购买' } : { reason: 'vip', message: '这首歌要网易云音乐的会员' }
+  return int(fee) === 4 ? { reason: 'purchase', message: t('purchase', '这首歌要在网易云音乐单独购买') } : { reason: 'vip', message: t('vip', '这首歌要网易云音乐的会员') }
 }
 
 // why 说明为什么没有地址。歌曲资料里的 st 小于 0 表示这次请求不让放，它跟着地区和账号变，不能存。
 function why(id) {
   const got = songsOf([id], true), privilege = got.privileges[0] || {}, song = got.songs[0]
-  if (!song) return { reason: 'removed', message: '这首歌在网易云音乐已经下架' }
+  if (!song) return { reason: 'removed', message: t('removed', '这首歌在网易云音乐已经下架') }
   if (int(privilege.st) === -100) return { reason: 'region', message: REGION_HELP }
-  if (int(privilege.st) < 0) return { reason: 'other', message: '网易云音乐暂时不提供这首歌' }
-  return int(song.fee) === 1 || int(song.fee) === 4 ? needs(song.fee) : { reason: 'other', message: '网易云音乐没有给出播放地址' }
+  if (int(privilege.st) < 0) return { reason: 'other', message: t('song_paused', '网易云音乐暂时不提供这首歌') }
+  return int(song.fee) === 1 || int(song.fee) === 4 ? needs(song.fee) : { reason: 'other', message: t('no_address', '网易云音乐没有给出播放地址') }
 }
 
 function variantOf(row, [container, codec]) {
@@ -507,7 +511,7 @@ function variantOf(row, [container, codec]) {
 
 // ---- MV ----
 
-const MV_LABELS = { 240: '流畅', 480: '标清', 720: '高清', 1080: '蓝光' }
+const MV_LABELS = { 240: t('mv_240', '流畅'), 480: t('mv_480', '标清'), 720: t('mv_720', '高清'), 1080: t('mv_1080', '蓝光') }
 
 // mvInfo：真的没有，和不让这个地区看，上游都答 404，分不清。
 function mvInfo(id) {
@@ -530,14 +534,14 @@ function resolveMv(q) {
   if (!wanted) return { variants: [], available, denied: { reason: 'other' } }
   // 没有权限时上游不报错，直接给低一档的，所以清晰度以它答的为准。
   const got = ask('/song/enhance/play/mv/url', { id, r: wanted.height }, { account: true, bucket: 'play' }).data || {}
-  if (!text(got.url)) return { variants: [], available, denied: int(got.mvFee || got.fee) ? { reason: 'vip', message: '这个 MV 要网易云音乐的会员' } : { reason: 'region', message: MV_REGION_HELP } }
+  if (!text(got.url)) return { variants: [], available, denied: int(got.mvFee || got.fee) ? { reason: 'vip', message: t('mv_vip', '这个 MV 要网易云音乐的会员') } : { reason: 'region', message: MV_REGION_HELP } }
   const height = int(got.r) || wanted.height
   return { available, variants: [compact({
     key: 'mp4_' + wanted.height, height, label: MV_LABELS[height], url: https(got.url), codec: 'h264', size: int(got.size) || undefined,
     expiresAt: Date.now() + Math.max((int(got.expi) || 3600) * SECOND - MINUTE, MINUTE),
   })] }
 }
-const MV_REGION_HELP = '网易云音乐不让服务器所在的地区放这个 MV。服务器在海外时，要在插件设置的「代理」里填一个中国大陆的代理'
+const MV_REGION_HELP = t('mv_region', '网易云音乐不让服务器所在的地区放这个 MV。服务器在海外时，要在插件设置的「代理」里填一个中国大陆的代理')
 
 // ---- 歌词 ----
 
@@ -599,12 +603,12 @@ const WRITE = { account: true, bucket: 'write' }
 
 function targets(q) {
   const items = list(q.items).filter(item => item.ref && item.ref.id).slice(0, 50), type = items.length ? items[0].ref.type : ''
-  if (items.some(item => item.ref.type !== type)) throw fail('unsupported', '一次只能改同一种内容')
+  if (items.some(item => item.ref.type !== type)) throw fail('unsupported', t('one_kind', '一次只能改同一种内容'))
   return { type, ids: items.map(item => text(item.ref.id)) }
 }
 
 // limited 只停写操作：带 notAsked，听歌、看歌单照常。
-function limited(until) { return fail('rate_limited', '网易云音乐说操作太频繁，请过几分钟再试', { notAsked: true, retryAfterMs: Math.max(until - Date.now(), SECOND) }) }
+function limited(until) { return fail('rate_limited', t('write_too_often', '网易云音乐说操作太频繁，请过几分钟再试'), { notAsked: true, retryAfterMs: Math.max(until - Date.now(), SECOND) }) }
 
 // change 发一个写请求。上游不接受时抛 forbidden，登录失效这类照原样抛。
 function change(path, param) {
@@ -620,7 +624,7 @@ function change(path, param) {
     throw limited(until)
   }
   if ([301, 302, -460, -462].includes(code)) throw refused(code, '', true)
-  throw fail('forbidden', text(answer.message || answer.msg) || '网易云音乐没有接受这次修改（代码 ' + code + '）', { upstream: code })
+  throw fail('forbidden', text(answer.message || answer.msg) || t('refused_change', '网易云音乐没有接受这次修改（代码 {code}）', { code }), { upstream: code })
 }
 
 const FAVORITES = {
@@ -633,11 +637,11 @@ const FAVORITES = {
 function favorite(q) {
   const { type, ids } = targets(q), done = [], failed = []
   if (!ids.length) return { done }
-  if (!FAVORITES[type]) throw fail('unsupported', '不支持收藏这种内容')
+  if (!FAVORITES[type]) throw fail('unsupported', t('no_favorite', '不支持收藏这种内容'))
   // 时间不够，或对方说太频繁，就停下来，剩下的标上 later：没有做，FYMS 可以放心接着要。
   const stop = (message, extra) => Object.assign({ done, failed: failed.concat(ids.slice(done.length + failed.length).map(id => ({ id, message, later: true }))) }, extra)
   for (const id of ids) {
-    if (remaining() < WRITE_TIME) return stop('时间不够，还没有轮到，请再试一次')
+    if (remaining() < WRITE_TIME) return stop(t('no_time', '时间不够，还没有轮到，请再试一次'))
     try { FAVORITES[type](id, !!q.on); done.push(id) } catch (e) {
       if (e.code === 'rate_limited') return stop(e.message, { retryAfterMs: e.retryAfterMs })
       if (e.code !== 'forbidden') throw e // 登录失效、连不上，后面的也不用试了
@@ -659,7 +663,7 @@ function savedIn(ids, field, read) {
     if (told === false && offset < int(got.count)) throw incomplete()
     const more = told === undefined ? int(got.count) ? offset < int(got.count) : rows.length >= SAVED_PAGE : !!told
     if (!more || ids.every(id => found.has(id))) return found
-    if (!rows.length || remaining() < SECOND) throw fail('unavailable', '网易云音乐账号里收藏的太多，没有读完')
+    if (!rows.length || remaining() < SECOND) throw fail('unavailable', t('too_many_saved', '网易云音乐账号里收藏的太多，没有读完'))
   }
 }
 
@@ -672,36 +676,36 @@ function isFavorite(q) {
     case 'track': saved = new Set(rowsOf(ask('/song/like/get', { uid: uid() }, MINE), 'ids').map(String)); break
     case 'album': case 'artist': saved = savedIn(ids, 'data', (limit, offset) => ask('/' + type + '/sublist', { limit, offset, total: true }, MINE)); break
     case 'playlist': saved = savedIn(ids, 'playlist', ownRows); break
-    default: throw fail('unsupported', '不支持收藏这种内容')
+    default: throw fail('unsupported', t('no_favorite', '不支持收藏这种内容'))
   }
   return { ids: ids.filter(id => saved.has(id)) }
 }
 
 function playlistCreate(q) {
   const title = text(q.title)
-  if (!title) throw fail('forbidden', '歌单要有名称')
+  if (!title) throw fail('forbidden', t('title_needed', '歌单要有名称'))
   const made = change('/playlist/create', { name: title, privacy: '0', type: 'NORMAL' })
   const id = int(made.id || made.playlist && made.playlist.id)
-  if (!id) throw fail('unavailable', '歌单建好了，但还查不到，请稍后刷新')
+  if (!id) throw fail('unavailable', t('created_not_ready', '歌单建好了，但还查不到，请稍后刷新'))
   return { ref: { type: 'playlist', id: String(id) } }
 }
 
 // ownList 核对是自己建的歌单，不是的不给改。
-function ownList(ref, action) {
+function ownList(ref, notOwn) {
   const rows = rowsOf(ownRows(1000, 0), 'playlist'), at = rows.findIndex(row => String(row.id) === text(ref && ref.id))
-  if (at < 0 || int(rows[at].creator && rows[at].creator.userId) !== uid()) throw fail('forbidden', '只能' + action + '自己建的歌单')
+  if (at < 0 || int(rows[at].creator && rows[at].creator.userId) !== uid()) throw fail('forbidden', notOwn)
   return { id: int(rows[at].id), liked: at === 0 || int(rows[at].specialType) === 5 }
 }
 
 function playlistDelete(q) {
-  const own = ownList(q.ref, '删除')
-  if (own.liked) throw fail('forbidden', '「我喜欢」不能删除')
+  const own = ownList(q.ref, t('delete_own', '只能删除自己建的歌单'))
+  if (own.liked) throw fail('forbidden', t('keep_liked', '「我喜欢」不能删除'))
   change('/playlist/remove', { ids: '[' + own.id + ']' })
   return null
 }
 
 function editList(q, op) {
-  const own = ownList(q.ref, '修改'), { ids } = targets(q)
+  const own = ownList(q.ref, t('edit_own', '只能修改自己建的歌单')), { ids } = targets(q)
   if (!ids.length) return { done: [] }
   try { change('/playlist/manipulate/tracks', { op, pid: own.id, trackIds: '[' + ids.join(',') + ']', imme: true }) } catch (e) {
     if (e.upstream === 502) return { done: ids } // 已经在里面了
@@ -715,30 +719,30 @@ function editList(q, op) {
 
 function methods() {
   return { items: [
-    { id: 'qr', label: '扫码', kind: 'qrcode', help: '用手机上的网易云音乐扫码' },
-    { id: 'paste', label: '粘贴 Cookie', kind: 'cookie', help: '粘贴网页版登录后的 Cookie（里面要有 MUSIC_U），或者只粘贴 MUSIC_U 的值' },
+    { id: 'qr', label: t('qr', '扫码'), kind: 'qrcode', help: t('qr_help', '用手机上的网易云音乐扫码') },
+    { id: 'paste', label: t('paste', '粘贴 Cookie'), kind: 'cookie', help: t('paste_help', '粘贴网页版登录后的 Cookie（里面要有 MUSIC_U），或者只粘贴 MUSIC_U 的值') },
   ] }
 }
 
 function start(q) {
-  if (q.method === 'paste') return { step: 'form', state: JSON.stringify({ way: 'paste' }), form: [{ key: 'cookie', label: 'Cookie 或 MUSIC_U', type: 'secret', placeholder: 'MUSIC_U=…; __csrf=…' }] }
-  if (q.method !== 'qr') throw fail('unsupported', '不支持这种登录方式')
+  if (q.method === 'paste') return { step: 'form', state: JSON.stringify({ way: 'paste' }), form: [{ key: 'cookie', label: t('cookie', 'Cookie 或 MUSIC_U'), type: 'secret', placeholder: 'MUSIC_U=…; __csrf=…' }] }
+  if (q.method !== 'qr') throw fail('unsupported', t('no_method', '不支持这种登录方式'))
   const key = text(ask('/login/qrcode/unikey', { type: 3 }, { bucket: 'login' }).unikey)
-  if (!key) throw fail('unavailable', '取不到二维码，请稍后再试')
-  return { step: 'qrcode', state: JSON.stringify({ way: 'qr', key }), message: '请用网易云音乐扫码', qr: { text: 'https://music.163.com/login?codekey=' + key }, pollAfterMs: 2000 }
+  if (!key) throw fail('unavailable', t('no_qr', '取不到二维码，请稍后再试'))
+  return { step: 'qrcode', state: JSON.stringify({ way: 'qr', key }), message: t('scan', '请用网易云音乐扫码'), qr: { text: 'https://music.163.com/login?codekey=' + key }, pollAfterMs: 2000 }
 }
 
 function poll(q) {
   const state = parseJSON(q.state) || {}
   if (state.way === 'paste') return pollPaste(q.input || {})
-  if (state.way !== 'qr') return failed('登录已经中断，请重新开始')
+  if (state.way !== 'qr') return failed(t('login_cut', '登录已经中断，请重新开始'))
   const { answer, response } = send('/login/qrcode/client/login', { key: state.key, type: 3 }, { bucket: 'login' })
   const waiting = message => ({ step: 'waiting', state: JSON.stringify(state), message, pollAfterMs: 2000 })
   switch (int(answer.code)) {
-    case 801: return waiting('请用网易云音乐扫码')
-    case 802: return waiting('已扫码，请在手机上确认')
-    case 800: return failed('二维码已过期，请重新获取')
-    case 803: return finish(given(response), '网易云音乐没有给出登录信息，请重新扫码')
+    case 801: return waiting(t('scan', '请用网易云音乐扫码'))
+    case 802: return waiting(t('scanned', '已扫码，请在手机上确认'))
+    case 800: return failed(t('qr_expired', '二维码已过期，请重新获取'))
+    case 803: return finish(given(response), t('no_login', '网易云音乐没有给出登录信息，请重新扫码'))
   }
   throw refused(int(answer.code), text(answer.message))
 }
@@ -747,7 +751,7 @@ function failed(message) { return { step: 'failed', message } }
 function pollPaste(input) {
   const pasted = text(input.cookie), pairs = Object.fromEntries(pasted.split(/;\s*|\n/).map(part => part.split(/=(.*)/s).slice(0, 2).map(text)).filter(pair => pair.length === 2))
   const token = pairs.MUSIC_U || (/^[\w%+/=.-]{60,}$/.test(pasted) && !/^\w+=[^=]/.test(pasted) ? pasted : '')
-  if (!token) return failed('里面没有找到 MUSIC_U，请从登录后的网页版重新复制')
+  if (!token) return failed(t('no_music_u', '里面没有找到 MUSIC_U，请从登录后的网页版重新复制'))
   return finish({ token: decodeSafe(token), csrf: text(pairs.__csrf) }, '')
 }
 function decodeSafe(value) {
@@ -767,7 +771,7 @@ function finish(found, reason) {
   if (!found) return failed(reason)
   signedIn = found
   const user = whoami()
-  if (!user) return failed('登录信息不对，或者已经失效，请重新登录')
+  if (!user) return failed(t('bad_login', '登录信息不对，或者已经失效，请重新登录'))
   signedIn = Object.assign({}, found, { uid: String(user.id) })
   return { step: 'done', credential: signedIn, profile: profileOf(user) }
 }
@@ -784,15 +788,15 @@ function profileOf(user) {
   let vip
   try { vip = ask('/music-vip-membership/front/vip/info', { userId: '' }, { account: true, bucket: 'login' }).data } catch (e) { /* 只是显示用 */ }
   const until = part => int(vip && vip[part] && vip[part].expireTime)
-  const [plan, expires] = until('redplus') > Date.now() ? ['黑胶 SVIP', until('redplus')] : until('associator') > Date.now() ? ['黑胶 VIP', until('associator')]
-    : until('musicPackage') > Date.now() ? ['音乐包', until('musicPackage')] : ['没有会员', 0]
+  const [plan, expires] = until('redplus') > Date.now() ? [t('plan_svip', '黑胶 SVIP'), until('redplus')] : until('associator') > Date.now() ? [t('plan_vip', '黑胶 VIP'), until('associator')]
+    : until('musicPackage') > Date.now() ? [t('plan_pack', '音乐包'), until('musicPackage')] : [t('plan_none', '没有会员'), 0]
   return compact({ name: user.name, avatar: user.avatar, plan: vip ? plan : undefined, planExpiresAt: expires || undefined, access: vip ? expires ? ['free', 'vip'] : ['free'] : undefined })
 }
 
 // refresh 续期。上游没有给新的就接着用原来的；明确说失效时才要求重新登录。
 function refresh() {
   const { answer, response } = send('/login/token/refresh', {}, { account: true, bucket: 'login' }), code = int(answer.code)
-  if (code === 301 || code === 302) throw fail('auth_required', '网易云音乐的登录失效了，请重新登录')
+  if (code === 301 || code === 302) throw fail('auth_required', t('login_expired', '网易云音乐的登录失效了，请重新登录'))
   if (code !== 200) throw refused(code, text(answer.message))
   const fresh = given(response)
   // 上一次写的时间不能留到新凭据上。没有给新的，就不知道有没有延长：到期时间照旧，早一点再来。
@@ -838,13 +842,14 @@ function methodsOf(table) { return Object.fromEntries(Object.entries(table).map(
 // test 除了看连不连得上，还拿热歌榜前 50 首看有多少首因为地区放不了，免得用户装好才发现。
 function test() {
   const user = signedIn ? whoami() : null
-  if (signedIn && !user) throw fail('auth_required', '网易云音乐的登录失效了，请重新登录')
+  if (signedIn && !user) throw fail('auth_required', t('login_expired', '网易云音乐的登录失效了，请重新登录'))
   const ids = rowsOf(headOf('3778678', 'chart'), 'trackIds').slice(0, 50).map(one => one.id)
-  if (!ids.length) throw fail('unavailable', '连上了，但热歌榜是空的，可能被限制了，请稍后再试')
+  if (!ids.length) throw fail('unavailable', t('hot_empty', '连上了，但热歌榜是空的，可能被限制了，请稍后再试'))
   const blocked = songsOf(ids, true).privileges.filter(one => int(one.st) === -100).length
-  const who = user ? '，已登录：' + user.name : ''
-  if (blocked * 2 < ids.length) return { message: '连接正常' + who }
-  return { message: '连上了' + who + '，但热歌榜前 ' + ids.length + ' 首里有 ' + blocked + ' 首不让这个地区播放。要放这些歌，请在这份配置的「代理」里填一个中国大陆的代理' }
+  const name = user && user.name
+  if (blocked * 2 < ids.length) return { message: user ? t('connected_as', '连接正常，已登录：{name}', { name }) : t('connected', '连接正常') }
+  return { message: user ? t('blocked_as', '连上了，已登录：{name}，但热歌榜前 {all} 首里有 {blocked} 首不让这个地区播放。要放这些歌，请在这份配置的「代理」里填一个中国大陆的代理', { name, all: ids.length, blocked })
+    : t('blocked', '连上了，但热歌榜前 {all} 首里有 {blocked} 首不让这个地区播放。要放这些歌，请在这份配置的「代理」里填一个中国大陆的代理', { all: ids.length, blocked }) }
 }
 
 definePlugin({

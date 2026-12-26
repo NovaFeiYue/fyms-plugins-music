@@ -1,5 +1,9 @@
 // LRCLIB 歌词。一个免费、开放的歌词库，接口说明 https://lrclib.net/docs。
 // 只用来补歌词：FYMS 先用 match 找到同一首歌，再用 lyrics 取它的歌词。
+
+// 给人看的话用 t(代码, 原文, 参数) 写，译文在 plugin.json 的 i18n 里。旧版 FYMS 没有 fyms，只显示原文。
+const t = typeof fyms === 'undefined' ? (code, text, values) => text.replace(/\{(\w+)\}/g, (slot, name) => [].concat(values[name]).join('、')) : fyms.t
+
 const DEFAULT_SERVER = 'https://lrclib.net'
 const AGENT = 'FYMS-LRCLIB/0.1 (https://github.com/NovaFeiYue/fyms-plugins-music)' // 对方要求写明是什么程序
 const CLOSE_MS = 3000    // 时长差得再多就不是同一个版本，歌词对不上
@@ -14,15 +18,15 @@ definePlugin({
     },
     lyrics(q, ctx) {
       const record = store.get('record:' + q.ref.id) || slim(ask('/api/get/' + encodeURIComponent(q.ref.id), ctx))
-      if (!record.id) throw fail('not_found', 'LRCLIB 里没有这份歌词了')
+      if (!record.id) throw fail('not_found', t('gone', 'LRCLIB 里没有这份歌词了'))
       const documents = documentsOf(record)
       return { ok: true, data: { documents, instrumental: record.instrumental }, cache: { store: 'disk', maxAgeSec: (documents.length || record.instrumental ? 30 : 1) * DAY } }
     },
   },
   test(q, ctx) {
     const found = findSong({ title: 'Creep', artists: ['Radiohead'], durationMs: 239000 }, ctx)
-    if (!found.length) throw fail('unavailable', '连上了，但找不到一定有的歌词')
-    return { ok: true, data: { message: '连接正常' } }
+    if (!found.length) throw fail('unavailable', t('test_empty', '连上了，但找不到一定有的歌词'))
+    return { ok: true, data: { message: t('connected', '连接正常') } }
   },
 })
 
@@ -36,11 +40,11 @@ function ask(path, ctx) {
   if (response.status === 404) return {}
   if (response.status === 429 || response.status === 503) {
     const seconds = Math.min(Math.max(Number(response.headers['Retry-After']) || 60, 1), 600)
-    throw fail('rate_limited', 'LRCLIB 正忙，约 ' + (seconds > 90 ? Math.ceil(seconds / 60) + ' 分钟' : seconds + ' 秒') + '后再试', { retryAfterMs: seconds * 1000, notAsked: true })
+    throw fail('rate_limited', seconds > 90 ? t('busy_minutes', 'LRCLIB 正忙，约 {count} 分钟后再试', { count: Math.ceil(seconds / 60) }) : t('busy_seconds', 'LRCLIB 正忙，约 {count} 秒后再试', { count: seconds }), { retryAfterMs: seconds * 1000, notAsked: true })
   }
   let answer
   try { answer = JSON.parse(response.body) } catch (e) { answer = undefined }
-  if (response.status !== 200 || !answer) throw fail('unavailable', 'LRCLIB 没有正常回答（状态码 ' + response.status + '）')
+  if (response.status !== 200 || !answer) throw fail('unavailable', t('bad_status', 'LRCLIB 没有正常回答（状态码 {status}）', { status: response.status }))
   return answer
 }
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "fyms.bilibili",
   "name": "哔哩哔哩音乐",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "听音乐区视频的声音。搜索、热门榜、按 UP 主浏览，导入公开收藏夹、合集和分 P 视频，不用登录",
   "author": "FYMS",
   "homepage": "https://www.bilibili.com",
@@ -39,5 +39,54 @@
     "memoryMb": 128,
     "buckets": { "default": { "everyMs": 600, "burst": 2 } }
   },
-  "dataVersion": 1
+  "dataVersion": 1,
+  "i18n": {
+    "zh-TW": {
+      "name": "嗶哩嗶哩音樂",
+      "description": "聽音樂區影片的聲音。搜尋、熱門榜、依 UP 主瀏覽，匯入公開收藏夾、合集和分 P 影片，不用登入",
+      "permissions": { "http": ["查詢音樂區影片、UP 主、收藏夾、合集和播放網址", "讀取分享短連結的跳轉目標", "讀取影片封面和頭像", "播放影片的聲音"] },
+      "provides": { "music": "嗶哩嗶哩音樂" },
+      "browse": { "home": "推薦", "charts": "排行榜" },
+      "messages": {
+        "unavailable": "暫時取不到內容，請稍後再試",
+        "unsupported": "暫不支援這項操作",
+        "too_often": "請求太頻繁，請稍後再試",
+        "gone": "內容已不存在",
+        "private": "這項內容沒有公開",
+        "part_gone": "這一段已被移除",
+        "hot": "音樂熱歌榜",
+        "videos": "音樂區熱門",
+        "no_anonymous": "目前無法匿名播放",
+        "not_playable": "這首歌暫時放不了",
+        "connected": "連線正常，可以讀取榜單和播放網址"
+      }
+    },
+    "en": {
+      "name": "Bilibili Music",
+      "description": "Listen to videos from Bilibili’s music section. Search, charts, browse by uploader, and import public favorites, series and multi-part videos. No sign-in needed",
+      "permissions": {
+        "http": [
+          "Look up music videos, uploaders, favorites, series and playback addresses",
+          "Follow short links used for sharing",
+          "Get video covers and avatars",
+          "Play the audio of videos"
+        ]
+      },
+      "provides": { "music": "Bilibili Music" },
+      "browse": { "home": "For you", "charts": "Charts" },
+      "messages": {
+        "unavailable": "Content is temporarily unavailable. Try again later.",
+        "unsupported": "This isn’t supported yet",
+        "too_often": "Too many requests. Try again later.",
+        "gone": "This content no longer exists",
+        "private": "This content isn’t public",
+        "part_gone": "This part has been removed",
+        "hot": "Top songs",
+        "videos": "Popular music videos",
+        "no_anonymous": "Can’t be played without signing in right now",
+        "not_playable": "This song can’t be played right now",
+        "connected": "Connected. Charts and playback addresses can be read."
+      }
+    }
+  }
 }

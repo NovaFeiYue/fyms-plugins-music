@@ -3,6 +3,7 @@ import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import zlib from 'node:zlib'
+import { handed, plain, texts } from '../texts.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 export const fixture = name => JSON.parse(read(`./fixtures/${name}.json`))
@@ -17,10 +18,10 @@ export function allowed(address, manifest) {
 // load 装好一份插件。reply(请求) 返回 { status?, headers?, body?, bytes? }，body 是对象时转成 JSON。
 export function load(name, { credential = null, config = {}, reply = () => null, store = new Map(), instanceId = 'i-1', patch = code => code } = {}) {
   const manifest = manifestOf(name), requests = [], logs = []
-  const sandbox = { console, definePlugin: plugin => { sandbox.plugin = plugin }, credential, config, log: (...parts) => logs.push(parts.join(' ')) }
+  const sandbox = { ...texts(manifest), console, definePlugin: plugin => { sandbox.plugin = plugin }, credential, config, log: (...parts) => logs.push(plain(parts.join(' '))) }
   const fetch = (address, options = {}) => {
     const url = new URL(address)
-    const request = { address, url, path: url.pathname, query: Object.fromEntries(url.searchParams), method: options.method || 'GET', headers: options.headers || {}, body: options.body, options }
+    const request = { address, url, path: url.pathname, query: Object.fromEntries(url.searchParams), method: options.method || 'GET', headers: options.headers || {}, body: plain(options.body), options }
     if (!allowed(address, manifest)) throw new Error('清单里没有允许访问 ' + url.hostname)
     if (options.bucket && !manifest.limits.buckets[options.bucket]) throw new Error('清单里没有限速桶 ' + options.bucket)
     requests.push(request)
@@ -52,7 +53,7 @@ export function load(name, { credential = null, config = {}, reply = () => null,
   const run = (extension, method, args = {}, ctx = {}) => {
     const target = extension ? sandbox.plugin[extension] : sandbox.plugin
     const full = { purpose: 'interactive', attempt: 1, instanceId, callId: 'c1', deadlineMs: Date.now() + 20000, ...(credential ? { account: { id: 'a1', scope: 'site' } } : {}), ...ctx }
-    return JSON.parse(JSON.stringify(target[method](args, full)))
+    return handed(() => target[method](args, full))
   }
   return {
     requests, logs, store, evaluate: code => vm.runInContext(code, context), raw: run,
